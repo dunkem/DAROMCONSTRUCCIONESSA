@@ -1,12 +1,14 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { Container, Row, Col, Button, Carousel, Spinner } from 'react-bootstrap';
-import { FaWhatsapp, FaCheckCircle, FaPlay, FaPause, FaStar, FaGoogle } from 'react-icons/fa';
+import { FaWhatsapp, FaCheckCircle, FaPlay, FaPause, FaStar, FaGoogle, FaCheck } from 'react-icons/fa';
 import { Helmet } from 'react-helmet';
 import './Hormigon.css';
 
 // --------------------------------------------------------
-// 1. DATOS ESTÁTICOS (Fuera del componente, sin useMemo)
+// 1. DATOS ESTÁTICOS 
 // --------------------------------------------------------
+const mainPhone = "542215739000";
+
 const benefits = [
   { 
     src: '/elegirnoslaboratorio.png', 
@@ -33,7 +35,7 @@ const benefits = [
 const suppliers = [
   { src: '/logolomanegra.png', alt: 'Loma Negra' },
   { src: '/LOGOSIKA.png', alt: 'Sika' },
-  { src: '/LOGOACINDAR.png', alt: 'Red Acindar' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar' },
   { src: '/logodafre.jpg', alt: 'Dafre' },
   { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
   { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
@@ -67,45 +69,81 @@ const pumpingEquipment = [
   { src: '/bombapluma.png', alt: 'Bomba pluma' }
 ];
 
+// Reseñas añadidas para mantener coherencia
+const testimonios = [
+  { 
+    text: "Excelente experiencia. Muy organizado, con seguimiento GPS del trayecto del camión, y el conductor, súper amable y muy colaborativo para facilitar la descarga. Recomiendo!", 
+    author: "Sebastian Leis", project: "Cliente Particular", rating: 5
+  },
+  { 
+    text: "Los mejores! Llené la platea y 3 losas de hormigón de ellos, todo 10 puntos! Se destaca la atención, los productos y el servicio de entrega!", 
+    author: "Pablo Laurito", project: "Casa Particular", rating: 5
+  },
+  { 
+    text: "Super puntuales y están siempre al contacto con vos! Ya homigonamos unas 6 veces y siempre llegaron siempre horario, un lujo!", 
+    author: "Ricardo Ramos", project: "Cliente Recurrente", rating: 5
+  },
+  { 
+    text: "Excelente atención y logística. Fueron puntuales y organizados. Salió perfecto el trabajo, volveremos a contratarlos seguramente.", 
+    author: "Construcciones La Plata", project: "Empresa Constructora", rating: 5
+  },
+  { 
+    text: "Un poco ajustado el cálculo del hormigón que llevaba. Y no alcanzo. Pero lo solucionaron con una rapidez increíble. Muy recomendable!! Calidad, cordialidad.", 
+    author: "patri desvoignes", project: "Cliente Particular", rating: 5
+  },
+  { 
+    text: "Excelente servicio de parte de todo el equipo de Darom, desde la recepción del pedido hasta su finalización. El equipo de bombeo muy amable.", 
+    author: "Daniel Bobadilla", project: "Cliente Particular", rating: 5
+  }
+];
+
 // --------------------------------------------------------
-// 2. SUB-COMPONENTES PUROS (Fuera de la función principal)
+// 2. SUB-COMPONENTES PUROS
 // --------------------------------------------------------
-const ContactButton = ({ text = "CONTACTAR ASESOR", variant = "danger", size = "lg", className = "", center = false }) => (
-  <div className={center ? "text-center" : ""}>
+
+const ContactButton = ({ text = "CONTACTAR ASESOR", variant = "danger", size = "lg", className = "", center = false }) => {
+  const btn = (
     <Button 
-      href="https://wa.me/5492215739000?text=Hola%20Darom%20SA,%20vi%20su%20página%20web%20y%20me%20interesa%20solicitar%20información" 
+      href={`https://wa.me/${mainPhone}?text=${encodeURIComponent("Hola Darom SA, vi su página web y me interesa solicitar cotización de Hormigón Elaborado")}`}
       target="_blank"
       rel="noopener noreferrer"
-      className={`hormigon-cta-button my-3 ${variant} ${className}`}
+      className={`hormigon-cta-button fw-bold shadow-sm ${className}`}
+      variant={variant}
       size={size}
     >
-      <FaWhatsapp className="me-2" /> {text}
+      <FaWhatsapp className="me-2" size={20} /> {text}
     </Button>
-  </div>
-);
+  );
 
-const GoogleRatingBadge = () => (
-  <a href="#reviews" className="d-inline-flex align-items-center text-decoration-none py-2 px-3 google-rating-badge">
-    <div className="d-flex align-items-center">
-      <FaGoogle className="text-primary me-2" size={20} />
-      <div className="d-flex align-items-center me-3">
-        {[...Array(5)].map((_, i) => (
-          <FaStar key={i} className="text-warning mx-1" size={14} />
-        ))}
-        <span className="google-rating-score ms-2">4.7</span>
-      </div>
-      <div className="google-rating-details border-start ps-3">
-        <div className="fw-semibold">+50 valoraciones</div>
-        <div className="small">Google Maps</div>
-      </div>
+  return center ? <div className="text-center my-3">{btn}</div> : btn;
+};
+
+// Pastilla de Google Maps (Se le removió el div contenedor global para ahorrar espacio vertical)
+const GoogleRatingBadge = ({ className = "" }) => (
+  <a 
+    href="#reviews" 
+    className={`d-inline-flex align-items-center text-decoration-none py-2 px-4 shadow-sm bg-white rounded-pill google-rating-badge ${className}`} 
+    style={{ transition: 'transform 0.2s', whiteSpace: 'nowrap' }}
+    onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+    onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+  >
+    <FaGoogle className="text-danger me-2" size={20} />
+    <div className="d-flex align-items-center mx-2 border-end border-secondary border-opacity-25 pe-3">
+      <span className="fw-bold fs-5 me-1" style={{ color: '#212529' }}>4.7</span>
+      <FaStar className="text-warning" size={18} />
     </div>
+    <span className="small ms-2 fw-bold" style={{ color: '#495057' }}>50+ Reseñas Verificadas</span>
   </a>
 );
 
-const LomaNegraBadge = () => (
+const QualityBadges = () => (
   <div className="loma-negra-badge">
-    <p className="badge-label">ALIADO ESTRATÉGICO</p>
-    <img src="/logolomanegra.png" alt="Loma Negra Partner" className="loma-negra-logo" loading="lazy" />
+    <p className="badge-label">CALIDAD CIRSOC Y RESPALDO</p>
+    <div className="d-flex align-items-center justify-content-center gap-3">
+      <img src="/logolomanegra.png" alt="Loma Negra Partner" loading="lazy" style={{ height: '40px', objectFit: 'contain' }} />
+      <div className="vr text-white opacity-50" style={{ minHeight: '30px' }}></div>
+      <img src="/CADHE-Logo.png" alt="CADHE Partner" loading="lazy" style={{ height: '40px', objectFit: 'contain' }} />
+    </div>
   </div>
 );
 
@@ -130,7 +168,6 @@ const HormigonTypeCard = ({ type }) => (
   </div>
 );
 
-// Helper para renderizar los items del carrusel agrupados
 const renderCarouselItems = (items, itemsPerSlide, renderItem) => {
   const slides = [];
   for (let i = 0; i < items.length; i += itemsPerSlide) {
@@ -175,7 +212,6 @@ function Hormigon() {
 
   const handleVideoLoadedData = () => {
     setIsVideoLoaded(true);
-    // Intentar auto-reproducir solo en pantallas de escritorio
     if (window.innerWidth > 768 && videoRef.current) {
       videoRef.current.play().catch(e => console.log("Auto-play prevented:", e));
     }
@@ -185,8 +221,8 @@ function Hormigon() {
     <Container fluid className="px-0 hormigon-container">
       <Helmet>
         <title>Hormigón Elaborado de Alta Calidad | Darom SA</title>
-        <meta name="description" content="Hormigón elaborado con garantía de calidad, servicio de bombeo y seguimiento satelital. ¡Solicita tu cotización hoy mismo!" />
-        <meta name="keywords" content="hormigón elaborado, bombeo hormigón, construcción, Darom SA, hormigón premoldeado" />
+        <meta name="description" content="Hormigón elaborado con garantía de calidad CIRSOC 200/2024, servicio de bombeo y seguimiento satelital. ¡Solicita tu cotización hoy mismo!" />
+        <meta name="keywords" content="hormigón elaborado, bombeo hormigón, construcción, Darom SA, hormigón premoldeado, CIRSOC 200/2024" />
         <link rel="canonical" href="https://daromsa.com.ar/services/hormigon" />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -198,7 +234,7 @@ function Hormigon() {
               "name": "Darom SA",
               "url": "https://daromsa.com.ar"
             },
-            "description": "Servicio profesional de hormigón elaborado con control de calidad IRAM y servicio de bombeo",
+            "description": "Servicio profesional de hormigón elaborado con control de calidad CIRSOC 200/2024 y servicio de bombeo",
             "serviceType": "Construction",
             "areaServed": "Buenos Aires - Zona Sur"
           })}
@@ -245,19 +281,20 @@ function Hormigon() {
           <Container>
             <Row className="justify-content-center">
               <Col xs={12} lg={10} className="text-center">
+                {/* NOTA: Márgenes compactados (mb-3 y mb-4 en lugar de mb-4 y mb-5) para evitar cortes en pantallas pequeñas */}
                 <div className="hormigon-hero-content-wrapper">
-                  <h1 className="hormigon-hero-title display-3 fw-bold mb-4">
+                  <h1 className="hormigon-hero-title display-3 fw-bold mb-3">
                     <span className="d-block hero-title-line">POTENCIÁ TUS</span> 
                     <span className="d-block hero-title-line">PROYECTOS CON</span> 
                     <span className="d-block text-red hero-title-line">NUESTRO HORMIGÓN</span>
                   </h1>
                   
-                  <p className="hormigon-hero-subtitle lead mb-4">
+                  <p className="hormigon-hero-subtitle lead mb-3">
                     <strong className="text-red">CONFIANZA, VERSATILIDAD Y GARANTÍA</strong>
                   </p>
                   
-                  <div className="hormigon-benefits-grid mb-5">
-                    {['Producción bajo normas IRAM', 'Bombeo profesional con equipos modernos', 'Control de calidad en tiempo real', 'Seguimiento satelital de cada entrega'].map((benefit, idx) => (
+                  <div className="hormigon-benefits-grid mb-4">
+                    {['Producción bajo normas CIRSOC 200/2024', 'Bombeo profesional con equipos modernos', 'Control de calidad en tiempo real', 'Seguimiento satelital de cada entrega'].map((benefit, idx) => (
                       <div key={idx} className="benefit-item">
                         <FaCheckCircle className="hormigon-check-icon text-red" />
                         <span className="text-white">{benefit}</span>
@@ -265,29 +302,28 @@ function Hormigon() {
                     ))}
                   </div>
                   
-                  <p className="hormigon-hero-discount h5 mb-4">
+                  <p className="hormigon-hero-discount h6 mb-3">
                     <strong className="text-white">¡Comparte tu lista o presupuesto con nosotros!</strong>
                     <br />
                     <span className="fw-normal text-white">Te ofrecemos los mejores precios y condiciones.</span>
                   </p>
                   
-                  <div className="d-flex flex-column flex-sm-row justify-content-center gap-3 mb-4">
-                    <ContactButton text="SOLICITAR PRESUPUESTO" />
-                    <div className="text-center">
-                      <Button 
-                        variant="outline-light" 
-                        size="lg"
-                        href="#tipos-hormigon"
-                        className="hormigon-cta-button outline-light"
-                      >
-                        VER TIPOS DE HORMIGÓN
-                      </Button>
-                    </div>
+                  <div className="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3 mb-3">
+                    <ContactButton text="SOLICITAR PRESUPUESTO" variant="danger" />
+                    <Button 
+                      variant="outline-light" 
+                      size="lg"
+                      href="#tipos-hormigon"
+                      className="hormigon-cta-button outline-light shadow-sm fw-bold"
+                    >
+                      VER TIPOS DE HORMIGÓN
+                    </Button>
                   </div>
 
+                  {/* Eliminamos d-flex flex-column para respetar la estructura CSS original y ahorrar alto */}
                   <div className="hero-badges-container">
-                    <GoogleRatingBadge />
-                    <LomaNegraBadge />
+                    <GoogleRatingBadge className="mb-2" />
+                    <QualityBadges />
                   </div>
                 </div>
               </Col>
@@ -323,7 +359,7 @@ function Hormigon() {
               <h2 className="fw-bold mb-4 text-white">MÁS DE <span className="text-red">3.000.000 m²</span> CONSTRUIDOS</h2>
               <p className="mb-4 fs-5 text-white">Hemos desarrollado un servicio que integra todas las soluciones para tu obra:</p>
               <div className="hormigon-stats-features-grid mb-4">
-                {['Control de calidad en tiempo real', 'Materiales certificados IRAM', 'Responsabilidad total garantizada', 'Asesoramiento técnico especializado'].map((feature, idx) => (
+                {['Control de calidad en tiempo real', 'Materiales con certificación CIRSOC 200/2024', 'Responsabilidad total garantizada', 'Asesoramiento técnico especializado'].map((feature, idx) => (
                   <div key={idx} className="hormigon-stats-feature-item">
                     <FaCheckCircle className="hormigon-stats-check-icon text-red" />
                     <span className="hormigon-stats-feature-text">{feature}</span>
@@ -403,21 +439,88 @@ function Hormigon() {
         </Container>
       </section>
 
+      {/* TESTIMONIALS SECTION */}
+      <section id="reviews" className="testimonials-section py-5 bg-white border-top">
+        <Container>
+          <div className="text-center mb-5">
+            <h2 className="hormigon-section-title display-6 fw-bold mb-3">
+              CONFÍAN EN <span className="hormigon-text-red">NOSOTROS</span>
+            </h2>
+            <div className="d-flex justify-content-center">
+              {/* Esta pastilla está dentro de un flex justify-content-center para que quede bien alineada al centro */}
+              <div className="d-inline-flex align-items-center py-2 px-4 shadow-sm bg-light rounded-pill border">
+                <FaGoogle className="text-danger me-2" size={20} />
+                <div className="d-flex align-items-center mx-2 border-end border-secondary border-opacity-25 pe-3">
+                  <span className="rating-value text-dark fw-bold fs-5 me-1">4.7</span>
+                  <FaStar className="text-warning" size={18} />
+                </div>
+                <span className="text-muted small ms-2 fw-semibold">50+ Reseñas Verificadas</span>
+              </div>
+            </div>
+          </div>
+          <Row>
+            <Col lg={8} className="mx-auto">
+              <Carousel indicators={true} interval={6000} pause="hover" variant="dark" className="pb-5">
+                {testimonios.map((testimonio, index) => (
+                  <Carousel.Item key={index}>
+                    <div className="testimonial-card text-center p-4 p-md-5">
+                      <div className="rating mb-4">
+                        {[...Array(testimonio.rating)].map((_, i) => (
+                          <FaStar key={i} className="text-warning fs-4 mx-1" />
+                        ))}
+                      </div>
+                      <blockquote className="testimonial-text fs-5 mb-4 fst-italic text-muted">
+                        "{testimonio.text}"
+                      </blockquote>
+                      <div className="testimonial-author">
+                        <strong className="fs-5 text-dark">{testimonio.author}</strong>
+                        <div className="text-danger small fw-bold mt-1">
+                          <FaCheck className="me-1" /> {testimonio.project}
+                        </div>
+                      </div>
+                    </div>
+                  </Carousel.Item>
+                ))}
+              </Carousel>
+              
+              <div className="text-center mt-2">
+                <Button 
+                  variant="outline-dark" 
+                  size="lg"
+                  href="https://g.page/r/CYU8aD9k5psMEAE/review" 
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fw-bold px-4 rounded-pill"
+                >
+                  <FaGoogle className="me-2 text-danger" /> Dejar Mi Reseña
+                </Button>
+              </div>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+
       {/* SUPPLIERS SECTION */}
-      <section className="hormigon-suppliers-section py-5">
+      <section className="hormigon-suppliers-section py-5 bg-light border-top">
         <Container>
           <h2 className="text-center mb-5 text-dark">
-            EMPRESAS QUE <span className="text-red">CONFÍAN EN NOSOTROS</span>
+            EMPRESAS QUE <span className="text-red">NOS ELIGEN</span>
           </h2>
           <div className="suppliers-carousel-container">
-            <Carousel indicators={false} interval={3000} pause="hover" touch={true} wrap={true}>
+            <Carousel indicators={false} interval={3000} pause="hover" touch={true} wrap={true} variant="dark">
               {Array.from({ length: Math.ceil(suppliers.length / 6) }).map((_, slideIndex) => (
                 <Carousel.Item key={slideIndex}>
                   <Row className="justify-content-center g-4">
                     {suppliers.slice(slideIndex * 6, (slideIndex + 1) * 6).map((supplier, idx) => (
                       <Col key={`${slideIndex}-${idx}`} md={2} sm={4} xs={6} className="text-center">
-                        <div className="supplier-card">
-                          <img src={supplier.src} alt={supplier.alt} className="supplier-logo img-fluid" loading="lazy" />
+                        <div className="supplier-card bg-white p-3 rounded-3 shadow-sm border border-light h-100 d-flex align-items-center justify-content-center">
+                          <img 
+                            src={supplier.src} 
+                            alt={supplier.alt} 
+                            className="supplier-logo img-fluid opacity-75 hover-opacity-100 transition-all" 
+                            style={{maxHeight: '60px', objectFit: 'contain'}}
+                            loading="lazy" 
+                          />
                         </div>
                       </Col>
                     ))}
@@ -441,7 +544,7 @@ function Hormigon() {
                 Desde 1978, Darom SA ha sido sinónimo de calidad y confiabilidad en el sector de la construcción.
               </p>
               <div className="hormigon-features-grid mb-4">
-                {['Hormigón elaborado bajo normas IRAM', 'Tecnología de última generación', 'Equipo técnico altamente capacitado', 'Soporte integral pre y post venta'].map((feature, idx) => (
+                {['Hormigón elaborado bajo normas CIRSOC 200/2024', 'Tecnología de última generación', 'Equipo técnico altamente capacitado', 'Soporte integral pre y post venta'].map((feature, idx) => (
                   <div key={idx} className="feature-item">
                     <FaCheckCircle className="hormigon-check-icon text-red" />
                     <span className="text-dark">{feature}</span>
@@ -451,7 +554,9 @@ function Hormigon() {
               <ContactButton text="HABLAR CON UN EXPERTO" center={true} />
             </Col>
             <Col md={6}>
-              <img src="/IMG_3139.jpg" alt="Historia Darom SA" className="hormigon-about-img" loading="lazy" />
+              <div className="rounded-4 overflow-hidden shadow-lg mt-4 mt-md-0">
+                <img src="/IMG_3139.jpg" alt="Historia Darom SA" className="img-fluid w-100" style={{objectFit: 'cover'}} loading="lazy" />
+              </div>
             </Col>
           </Row>
         </Container>

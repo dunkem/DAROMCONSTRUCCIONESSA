@@ -5,20 +5,22 @@ import { Helmet } from 'react-helmet';
 import { 
   FaCheckCircle, FaBuilding, FaVials, FaHandshake, 
   FaWhatsapp, FaGoogle, FaStar, FaMapMarkerAlt, 
-  FaTruck, FaIndustry, FaAward, FaUsers
+  FaTruck, FaIndustry, FaAward, FaUsers, FaHeadset
 } from 'react-icons/fa';
 import './Home.css';
 import portada from './portada.webp';
 
 // --------------------------------------------------------
-// 1. DATOS ESTÁTICOS AFUERA (Sin necesidad de useMemo)
+// DATOS ESTÁTICOS 
 // --------------------------------------------------------
+const mainPhone = "542215739000";
+
 const services = [
   {
     src: '/portadaplumamixer.jpg',
     title: 'HORMIGÓN ELABORADO Y BOMBEO',
-    description: 'Calidad certificada IRAM con servicios de bombeo para proyectos de cualquier escala. Dosificación precisa y control de calidad en tiempo real.',
-    features: ['Certificación IRAM', 'Bombeo hasta 100m', 'Control tecnológico', 'Entrega programada'],
+    description: 'Calidad certificada CIRSOC 200/2024 con servicios de bombeo para proyectos de cualquier escala. Dosificación precisa y control de calidad en tiempo real.',
+    features: ['Certificación CIRSOC 200/2024', 'Bombeo hasta 100m', 'Control tecnológico', 'Entrega programada'],
     backup: { text: 'ALIADO ESTRATÉGICO', logo: '/logolomanegra.png' },
     link: '/services/hormigon'
   },
@@ -78,168 +80,145 @@ const featuredProducts = [
 ];
 
 const suppliers = [
-  { src: '/logolomanegra.png', alt: 'Loma Negra', category: 'Materiales' },
-  { src: '/LOGOSIKA.png', alt: 'Sika', category: 'Tecnología' },
-  { src: '/LOGOACINDAR.png', alt: 'Red Acindar', category: 'Aceros' },
-  { src: '/logodafre.jpg', alt: 'Dafre', category: 'Materiales' },
-  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia', category: 'Desarrollo' },
-  { src: '/LOGOTECMA.PNG', alt: 'Tecma', category: 'Tecnología' },
-  { src: '/logoeleprint.png', alt: 'Eleprint', category: 'Innovación' },
-  { src: '/logogoldir.png', alt: 'Goldir', category: 'Constructora' },
-  { src: '/dycasalogo.jpg', alt: 'Ieb Construcciones', category: 'Constructora' },
-  { src: '/logoaubasa.png', alt: 'Aubasa', category: 'Infraestructura' },
-  { src: '/logopfisterer.png', alt: 'Pfisterer', category: 'Tecnología' },
-  { src: '/logoweber.png', alt: 'Weber', category: 'Materiales' },
-  { src: '/logofanelli.png', alt: 'Fanelli', category: 'Materiales' },
-  { src: '/posesalogo.jpg', alt: 'Pose sa', category: 'Constructora' },
-  { src: '/logoctibor.png', alt: 'Ctibor', category: 'Tecnología' }
+  { src: '/logolomanegra.png', alt: 'Loma Negra' },
+  { src: '/LOGOSIKA.png', alt: 'Sika' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar' },
+  { src: '/logodafre.jpg', alt: 'Dafre' },
+  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
+  { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
+  { src: '/logoeleprint.png', alt: 'Eleprint' },
+  { src: '/logogoldir.png', alt: 'Goldir' },
+  { src: '/dycasalogo.jpg', alt: 'Ieb Construcciones' },
+  { src: '/logoaubasa.png', alt: 'Aubasa' },
+  { src: '/logopfisterer.png', alt: 'Pfisterer' },
+  { src: '/logoweber.png', alt: 'Weber' },
+  { src: '/logofanelli.png', alt: 'Fanelli' },
+  { src: '/posesalogo.jpg', alt: 'Pose sa' },
+  { src: '/logoctibor.png', alt: 'Ctibor' }
 ];
 
 const testimonios = [
   { 
     text: "Excelente experiencia. Muy organizado, con seguimiento GPS del trayecto del camión, y el conductor, súper amable y muy colaborativo para facilitar la descarga. Recomiendo!", 
-    author: "Sebastian Leis",
-    project: "Cliente Particular",
-    rating: 5
+    author: "Sebastian Leis", project: "Cliente Particular", rating: 5
   },
   { 
     text: "Excelente desde la atención del vendedor hasta la logística. Muy profesionales! Recomiendo. Compromiso y Puntualidad eso genera la confianza!", 
-    author: "Adriana Rosende",
-    project: "Cliente Particular",
-    rating: 5
+    author: "Adriana Rosende", project: "Cliente Particular", rating: 5
   },
   { 
     text: "Excelente atención y logística. Fueron puntuales y organizados. Salió perfecto el trabajo, volveremos a contratarlos seguramente.", 
-    author: "Construcciones La Plata",
-    project: "Empresa Constructora",
-    rating: 5
+    author: "Construcciones La Plata", project: "Empresa Constructora", rating: 5
   },
   { 
     text: "Empresa muy profesional. Excelente atención y cumplimiento de lo pautado. La recomiendo.", 
-    author: "Magda Cibei",
-    project: "Cliente Particular",
-    rating: 5
+    author: "Magda Cibei", project: "Cliente Particular", rating: 5
   },
   { 
     text: "Los super recomiendo. Tan amables desde el inicio de compra hasta el fin de obra. Te asesoran en todo y te responden todas tus dudas sin problemas. Gracias Darom.", 
-    author: "Carina Zeiss",
-    project: "Cliente Particular",
-    rating: 5
+    author: "Carina Zeiss", project: "Cliente Particular", rating: 5
   },
   { 
     text: "Los mejores! Compré todo el hierro, ladrillos, materiales para mi casa, llené la platea y 3 losas de hormigón de ellos, todo 10 puntos! Se destaca la atención, los productos y el servicio de entrega!", 
-    author: "Pablo Laurito",
-    project: "Casa Particular",
-    rating: 5
+    author: "Pablo Laurito", project: "Casa Particular", rating: 5
   },
   { 
     text: "Super puntuales y están siempre al contacto con vos! Ya homigonamos unas 6 veces y siempre llegaron siempre horario, un lujo!", 
-    author: "Ricardo Ramos",
-    project: "Cliente Recurrente",
-    rating: 5
+    author: "Ricardo Ramos", project: "Cliente Recurrente", rating: 5
   },
   { 
     text: "Muy buena atención. Eficaces y rapidez. Y sobre todo puntualidad y calidad. Excelente logística para una buena atención a sus clientes. Gracias…", 
-    author: "Sebastian Godoy",
-    project: "Empresa Constructora",
-    rating: 5
+    author: "Sebastian Godoy", project: "Empresa Constructora", rating: 5
   },
   { 
     text: "Excelente servicio de atención, no demoran las entregas, y hay seguimiento de los pedidos. Respuesta inmediata siempre y asesoramiento sobre materiales. Muy conforme!", 
-    author: "Leonardo Yanson",
-    project: "Cliente Particular",
-    rating: 5
+    author: "Leonardo Yanson", project: "Cliente Particular", rating: 5
   },
   { 
     text: "Excelente servicio, cumplieron con los tiempos y todo lo pactado. Quiero destacar la buena predisposición y atención de Guillermo y su impecable programación. Los recomiendo!", 
-    author: "Laura Scandroglio",
-    project: "Reforma Integral",
-    rating: 5
+    author: "Laura Scandroglio", project: "Reforma Integral", rating: 5
   },
   { 
     text: "La atención y la comunicación con sus clientes es impecable. Destaco la predisposición permanente al servicio de la resolución de problemas. Muy recomendable.", 
-    author: "Arq. De los Santos",
-    project: "Proyecto Arquitectónico",
-    rating: 5
+    author: "Arq. De los Santos", project: "Proyecto Arquitectónico", rating: 5
   }
 ];
 
 const stats = [
   { value: '45+', label: 'Años de Experiencia', icon: FaAward },
   { value: '3000+', label: 'Proyectos Completados', icon: FaBuilding },
-  { value: '3M+', label: 'm² Construidos', icon: FaUsers },
+  { value: '3M+', label: 'm² Construidos', icon: FaIndustry },
   { value: '60+', label: 'Profesionales', icon: FaUsers }
 ];
 
 // --------------------------------------------------------
-// 2. SUB-COMPONENTES AFUERA (Sin necesidad de useCallback)
+// COMPONENTES REUTILIZABLES
 // --------------------------------------------------------
+
+// Pastilla de Google Maps aislada y con estilos forzados
+const GoogleRatingBadge = () => (
+  <div className="d-flex justify-content-center w-100 mt-4">
+    <a 
+      href="#reviews" 
+      className="d-inline-flex align-items-center text-decoration-none py-2 px-4 shadow-lg bg-white rounded-pill" 
+      style={{ transition: 'transform 0.2s', width: 'auto', whiteSpace: 'nowrap' }}
+    >
+      <FaGoogle className="text-danger me-2" size={20} />
+      <div className="d-flex align-items-center mx-2 border-end border-secondary border-opacity-25 pe-3">
+        <span className="fw-bold fs-5 me-1" style={{ color: '#212529' }}>4.7</span>
+        <FaStar className="text-warning" size={18} />
+      </div>
+      <span className="small ms-2 fw-bold" style={{ color: '#495057' }}>50+ Reseñas Verificadas</span>
+    </a>
+  </div>
+);
+
 const ServiceCard = ({ service }) => (
-  <Card className="home-service-card shadow-lg h-100">
+  <Card className="home-service-card shadow-lg h-100 border-0">
     <div className="service-image-container position-relative">
-      <Card.Img 
-        variant="top" 
-        src={service.src} 
-        alt={service.title} 
-        loading="lazy"
-        className="service-img"
-      />
+      <Card.Img variant="top" src={service.src} alt={service.title} loading="lazy" className="service-img" />
       {service.backup && (
-        <div className="backup-badge">
-          <small className="text-muted">{service.backup.text}</small>
-          <img 
-            src={service.backup.logo} 
-            alt="Logo proveedor" 
-            loading="lazy"
-            className="supplier-logo-small"
-          />
+        <div className="backup-badge bg-white p-2 rounded shadow-sm d-flex flex-column align-items-center">
+          <small className="text-dark fw-bold mb-1" style={{fontSize: '0.65rem'}}>{service.backup.text}</small>
+          <img src={service.backup.logo} alt="Logo proveedor" loading="lazy" style={{maxHeight: '25px'}} />
         </div>
       )}
     </div>
-    <Card.Body className="d-flex flex-column position-relative" style={{ zIndex: 10 }}>
-      <Card.Title className="h5">{service.title}</Card.Title>
-      <Card.Text className="flex-grow-1">{service.description}</Card.Text>
+    <Card.Body className="d-flex flex-column position-relative p-4" style={{ zIndex: 10 }}>
+      <Card.Title className="h5 fw-bold mb-3">{service.title}</Card.Title>
+      <Card.Text className="flex-grow-1 text-muted small">{service.description}</Card.Text>
       
-      <ul className="service-features list-unstyled small mb-3">
+      <ul className="service-features list-unstyled small mb-4 border-top pt-3">
         {service.features?.map((feature, idx) => (
-          <li key={idx} className="mb-1">
-            <FaCheckCircle className="text-warning me-2" size={12} />
+          <li key={idx} className="mb-2 d-flex align-items-center text-dark">
+            <FaCheckCircle className="text-danger me-2" size={14} />
             {feature}
           </li>
         ))}
       </ul>
       
-      <Button 
-        as={Link}
-        to={service.link}
-        variant="warning" 
-        className="w-100 mt-auto position-relative"
-        style={{ zIndex: 20 }}
-      >
-        VER MÁS DETALLES
+      <Button as={Link} to={service.link} variant="outline-danger" className="w-100 mt-auto fw-bold py-2 shadow-sm">
+        VER DETALLES
       </Button>
     </Card.Body>
   </Card>
 );
 
 const ProductCard = ({ product }) => (
-  <Card className="product-card text-center h-100 shadow-sm">
-    <Card.Img 
-      variant="top" 
-      src={product.src} 
-      alt={product.name} 
-      loading="lazy"
-      className="product-img"
-    />
-    <Card.Body className="d-flex flex-column">
-      <Badge bg="outline-danger" className="mb-2 align-self-center">{product.category}</Badge>
-      <Card.Title className="h6">{product.name}</Card.Title>
-      <div className="product-price mb-2">
+  <Card className="product-card text-center h-100 shadow-sm border-0">
+    <div className="overflow-hidden">
+      <Card.Img variant="top" src={product.src} alt={product.name} loading="lazy" className="product-img p-3" />
+    </div>
+    <Card.Body className="d-flex flex-column p-4">
+      <Badge bg="danger" className="mb-3 align-self-center">{product.category}</Badge>
+      <Card.Title className="h6 fw-bold mb-3">{product.name}</Card.Title>
+      <div className="product-price mb-3">
+        <strong className="text-dark">Precio: </strong>
         <strong className="text-danger">{product.price}</strong>
       </div>
-      <Link to={product.link} className="mt-auto">
-        <Button variant="outline-danger" size="sm" className="w-100">
-          COTIZAR PRODUCTO
+      <Link to={product.link} className="mt-auto text-decoration-none">
+        <Button variant="outline-dark" size="sm" className="w-100 fw-bold py-2">
+          AGREGAR A COTIZACIÓN
         </Button>
       </Link>
     </Card.Body>
@@ -249,16 +228,16 @@ const ProductCard = ({ product }) => (
 const StatsCard = ({ stat }) => {
   const IconComponent = stat.icon;
   return (
-    <div className="text-center text-white">
-      <IconComponent size={48} className="mb-3 opacity-75" />
+    <div className="text-center text-white p-3">
+      <IconComponent size={48} className="mb-3 text-danger opacity-75" />
       <h3 className="display-6 fw-bold mb-2">{stat.value}</h3>
-      <p className="mb-0 opacity-90">{stat.label}</p>
+      <p className="mb-0 opacity-90 text-uppercase tracking-wider" style={{fontSize: '0.9rem'}}>{stat.label}</p>
     </div>
   );
 };
 
 // --------------------------------------------------------
-// 3. COMPONENTE PRINCIPAL
+// COMPONENTE PRINCIPAL (HOME)
 // --------------------------------------------------------
 function Home() {
   useEffect(() => {
@@ -269,106 +248,106 @@ function Home() {
     <Container fluid className="px-0">
       <Helmet>
         <title>Darom SA - Líderes en Hormigón y Materiales para Construcción | Zona Sur</title>
-        <meta name="description" content="Darom SA: 45 años liderando el mercado de hormigón elaborado, materiales de construcción y pisos industriales. Calidad certificada, entrega inmediata en Zona Sur." />
-        <meta name="keywords" content="hormigón elaborado, materiales construcción, pisos industriales, estudio suelos, construcción Buenos Aires, Darom SA" />
+        <meta name="description" content="Darom SA: 45 años liderando el mercado de hormigón elaborado, materiales de construcción y pisos industriales. Calidad certificada CIRSOC 200/2024, entrega inmediata en Zona Sur." />
+        <meta name="keywords" content="hormigón elaborado, materiales construcción, pisos industriales, estudio suelos, construcción Buenos Aires, Darom SA, CADHE, CIRSOC 200/2024" />
+        
+        {/* BLOQUE SEO JSON-LD PRINCIPAL DE LA EMPRESA */}
         <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ConstructionBusiness",
-            "name": "Darom SA",
-            "url": "https://www.daromsa.com.ar",
-            "logo": "https://www.daromsa.com.ar/logo-darom.png",
-            "description": "Líderes en hormigón elaborado, materiales de construcción y pisos industriales con 45 años de experiencia",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": "Florencio Varela",
-              "addressRegion": "Buenos Aires",
-              "addressCountry": "Argentina"
-            },
-            "geo": {
-              "@type": "GeoCoordinates",
-              "latitude": "-34.814249",
-              "longitude": "-58.307373"
-            },
-            "telephone": "+542215739000",
-            "openingHours": "Mo-Fr 07:00-18:00, Sa 07:00-13:00",
-            "areaServed": "Buenos Aires - Zona Sur",
-            "knowsAbout": ["Hormigón Elaborado", "Materiales de Construcción", "Pisos Industriales", "Estudio de Suelos"]
-          })}
+            {`{
+                "@context": "https://schema.org",
+                "@type": "LocalBusiness",
+                "name": "Darom SA",
+                "image": "https://daromsa.com.ar/portada.webp",
+                "description": "Líderes en hormigón elaborado y distribución de materiales de construcción en la Zona Sur del Gran Buenos Aires.",
+                "url": "https://daromsa.com.ar",
+                "telephone": "+54-221-573-9000",
+                "address": {
+                    "@type": "PostalAddress",
+                    "addressLocality": "Florencio Varela",
+                    "addressRegion": "Buenos Aires",
+                    "addressCountry": "AR"
+                },
+                "areaServed": ["Berazategui", "La Plata", "Florencio Varela", "Quilmes", "Avellaneda"],
+                "priceRange": "$$"
+            }`}
         </script>
       </Helmet>
 
-      {/* Hero Section */}
+      {/* Hero Section con CTA Simplificado */}
       <section className="hero-section">
-        <div 
-          className="hero-background"
-          style={{ backgroundImage: `url(${portada})` }}
-        ></div>
+        <div className="hero-background" style={{ backgroundImage: `url(${portada})` }}></div>
         <div className="hero-overlay">
           <Container>
             <Row className="align-items-center min-vh-80 py-5">
-              <Col lg={7} className="text-center text-lg-start">
-                <Badge bg="light" text="dark" className="mb-3 px-3 py-2">
-                  <FaAward className="me-2 text-danger" />LÍDERES DESDE 1978
+              <Col lg={7} className="text-center text-lg-start mb-5 mb-lg-0">
+                <Badge bg="danger" className="mb-3 px-3 py-2 tracking-wider">
+                  <FaAward className="me-2" />LÍDERES DESDE 1978
                 </Badge>
-                <h1 className="hero-title mb-4 text-white">
+                <h1 className="hero-title mb-3 text-white fw-bold">
                   CONSTRUIMOS LAS <span className="text-warning">BASES</span> DE TU PROYECTO
                 </h1>
-                <p className="hero-subtitle lead mb-4 text-white">
+                <p className="hero-subtitle lead mb-4 text-white opacity-90">
                   Más de 45 años proporcionando soluciones integrales en hormigón, materiales y pisos industriales para obras de cualquier escala en Zona Sur.
                 </p>
                 
-                <div className="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start align-items-center">
-                  <Button 
-                    variant="warning" 
-                    size="lg" 
-                    href="https://wa.me/542215739000?text=Hola%20Darom%20SA,%20vi%20su%20página%20web%20y%20me%20interesa%20solicitar%20información" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="whatsapp-btn fw-bold px-4"
-                  >
-                    <FaWhatsapp className="me-2" /> COTIZAR PROYECTO
-                  </Button>
-                  
-                  <a 
-                    href="#reviews" 
-                    className="google-rating-badge d-flex align-items-center text-decoration-none py-2 px-3"
-                  >
-                    <div className="d-flex align-items-center me-2">
-                      <svg width="20" height="20" viewBox="0 0 24 24">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                      </svg>
-                    </div>
+                {/* CTA Compacto */}
+                <div className="d-flex justify-content-center justify-content-lg-start">
+                  <div className="bg-black bg-opacity-50 p-4 rounded-4 border border-light border-opacity-25 backdrop-blur shadow-lg w-100" style={{maxWidth: '400px'}}>
                     
-                    <div className="d-flex align-items-center me-3">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#FFD700">
-                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                      </svg>
-                      <span className="rating-value">4.7</span>
-                    </div>
+                    {/* Botón de WhatsApp en Rojo institucional */}
+                    <Button 
+                      variant="danger"
+                      size="lg"
+                      href={`https://wa.me/${mainPhone}?text=Hola%20Darom%20SA,%20me%20interesa%20solicitar%20un%20presupuesto`}
+                      target="_blank"
+                      className="px-4 py-3 fw-bold shadow-lg w-100 d-flex align-items-center justify-content-center mb-3 text-white"
+                    >
+                      <FaWhatsapp className="me-2" size={24} />
+                      COTIZAR AHORA
+                    </Button>
                     
-                    <div className="rating-details">
-                      <div className="rating-count">+50 valoraciones</div>
-                      <div className="rating-source">Google Maps</div>
+                    <div className="text-center">
+                      <div className="d-flex justify-content-center align-items-center gap-2 mb-1">
+                        <FaHeadset className="text-danger" size={14} />
+                        <span className="text-light fw-bold" style={{fontSize: '0.75rem', letterSpacing: '1px'}}>LÍNEA COMERCIAL ÚNICA</span>
+                      </div>
+                      <a href={`tel:+${mainPhone}`} className="text-decoration-none text-white fs-4 fw-bold contact-phone-hover">
+                        +54 221 573-9000
+                      </a>
                     </div>
-                  </a>
+                  </div>
                 </div>
               </Col>
               
-              <Col lg={5} className="text-center mt-5 mt-lg-0">
-                <div className="partner-logo-container">
-                  <p className="text-white mb-3 small fw-bold">ALIADO ESTRATÉGICO</p>
-                  <img 
-                    src="/logolomanegra.png" 
-                    alt="Loma Negra - Partner estratégico" 
-                    className="partner-logo-img"
-                    loading="lazy" 
-                  />
-                  <p className="text-white mt-2 small">Calidad certificada con los más altos estándares</p>
+              <Col lg={5} className="text-center">
+                {/* Panel de Logos */}
+                <div className="partner-logo-container p-4 rounded-4 bg-black bg-opacity-25 backdrop-blur border border-white border-opacity-10 d-inline-block">
+                  <p className="text-white mb-3 small fw-bold tracking-wider">CALIDAD CERTIFICADA Y RESPALDO</p>
+                  
+                  <div className="d-flex justify-content-center align-items-center gap-4 my-3">
+                    <img 
+                      src="/logolomanegra.png" 
+                      alt="Loma Negra" 
+                      className="img-fluid"
+                      style={{ maxHeight: '90px', objectFit: 'contain' }}
+                      loading="lazy" 
+                    />
+                    <div className="vr text-white opacity-25" style={{ minHeight: '60px' }}></div>
+                    <img 
+                      src="/CADHE-Logo.png" 
+                      alt="CADHE" 
+                      className="img-fluid"
+                      style={{ maxHeight: '95px', objectFit: 'contain' }}
+                      loading="lazy" 
+                    />
+                  </div>
+                  <p className="text-white mt-2 small mb-0 opacity-75">
+                    Operamos bajo normativas CADHE y altos estándares CIRSOC 200/2024.
+                  </p>
                 </div>
+                
+                {/* Google Reviews Badge (Componente reutilizable arreglado) */}
+                <GoogleRatingBadge />
               </Col>
             </Row>
           </Container>
@@ -378,7 +357,7 @@ function Home() {
       {/* Stats Section */}
       <section className="py-4 bg-dark">
         <Container>
-          <Row className="g-4">
+          <Row className="g-4 border-bottom border-secondary border-opacity-25 pb-4">
             {stats.map((stat, index) => (
               <Col key={index} xs={6} md={3}>
                 <StatsCard stat={stat} />
@@ -393,68 +372,68 @@ function Home() {
         <Container>
           <Row className="align-items-center">
             <Col md={6} className="mb-4 mb-md-0">
-              <div className="ratio ratio-16x9 rounded overflow-hidden shadow-lg">
+              <div className="ratio ratio-16x9 rounded overflow-hidden shadow-lg border border-white border-4">
                 <iframe 
                   src="https://www.youtube.com/embed/--7y8f63ZPk" 
-                  title="Video institucional Darom SA - 45 años de experiencia en construcción"
+                  title="Video institucional Darom SA"
                   allowFullScreen
                   loading="lazy"
                   className="video-embed"
                 ></iframe>
               </div>
               <div className="text-center mt-3">
-                <small className="text-muted">Conoce nuestra planta y procesos de calidad</small>
+                <small className="text-muted fw-bold">Conocé nuestra planta y procesos de calidad</small>
               </div>
             </Col>
             
             <Col md={6}>
-              <div className="text-center mb-4">
-                <Badge bg="outline-danger" className="mb-3">NUESTRO COMPROMISO</Badge>
-              </div>
-              
-              <h2 className="section-title-custom mb-4 text-center text-md-start">
-                Calidad que Perdura por Generaciones
-              </h2>
-              
-              <div className="commitment-grid">
-                <div className="commitment-item">
-                  <div className="commitment-icon">
-                    <FaCheckCircle className="text-white" />
-                  </div>
-                  <div>
-                    <h5>Calidad Certificada IRAM</h5>
-                    <p className="small">Materiales con certificación nacional e internacional para resultados duraderos</p>
-                  </div>
-                </div>
+              <div className="text-center text-md-start mb-4 ps-md-4">
+                <Badge bg="danger" className="mb-3 px-3 py-2">NUESTRO COMPROMISO</Badge>
+                <h2 className="section-title-custom mb-4 display-6 fw-bold">
+                  Calidad que Perdura por Generaciones
+                </h2>
                 
-                <div className="commitment-item">
-                  <div className="commitment-icon">
-                    <FaHandshake className="text-white" />
+                <div className="commitment-grid">
+                  <div className="commitment-item mb-4 d-flex align-items-start">
+                    <div className="commitment-icon bg-danger p-3 rounded-circle shadow-sm me-3 flex-shrink-0">
+                      <FaCheckCircle className="text-white" size={24} />
+                    </div>
+                    <div>
+                      <h5 className="fw-bold mb-1">Calidad Certificada CIRSOC 200/2024</h5>
+                      <p className="small text-muted mb-0">Materiales con certificación nacional e internacional.</p>
+                    </div>
                   </div>
-                  <div>
-                    <h5>Asesoría Técnica Especializada</h5>
-                    <p className="small">Ingenieros y técnicos disponibles para optimizar cada etapa de tu proyecto</p>
+                  
+                  <div className="commitment-item mb-4 d-flex align-items-start">
+                    <div className="commitment-icon bg-danger p-3 rounded-circle shadow-sm me-3 flex-shrink-0">
+                      <FaHandshake className="text-white" size={24} />
+                    </div>
+                    <div>
+                      <h5 className="fw-bold mb-1">Asesoría Técnica Especializada</h5>
+                      <p className="small text-muted mb-0">Ingenieros disponibles para optimizar tu proyecto.</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="commitment-item">
-                  <div className="commitment-icon">
-                    <FaBuilding className="text-white" />
+                  
+                  <div className="commitment-item mb-4 d-flex align-items-start">
+                    <div className="commitment-icon bg-danger p-3 rounded-circle shadow-sm me-3 flex-shrink-0">
+                      <FaBuilding className="text-white" size={24} />
+                    </div>
+                    <div>
+                      <h5 className="fw-bold mb-1">Experiencia Comprobada</h5>
+                      <p className="small text-muted mb-0">+3000 proyectos ejecutados con éxito en la región.</p>
+                    </div>
                   </div>
-                  <div>
-                    <h5>Experiencia Comprobada</h5>
-                    <p className="small">+3000 proyectos ejecutados con éxito en múltiples industrias y escalas</p>
+                  
+                  <div className="commitment-item d-flex align-items-start">
+                    <div className="commitment-icon bg-danger p-3 rounded-circle shadow-sm me-3 flex-shrink-0">
+                      <FaVials className="text-white" size={24} />
+                    </div>
+                    <div>
+                      <h5 className="fw-bold mb-1">Control de Calidad Riguroso</h5>
+                      <p className="small text-muted mb-0">Pruebas de laboratorio bajo norma CIRSOC 200/2024 en cada fase de producción y entrega.</p>
+                    </div>
                   </div>
-                </div>
-                
-                <div className="commitment-item">
-                  <div className="commitment-icon">
-                    <FaVials className="text-white" />
-                  </div>
-                  <div>
-                    <h5>Control de Calidad Riguroso</h5>
-                    <p className="small">Pruebas de laboratorio en cada fase de producción y entrega</p>
-                  </div>
+                  
                 </div>
               </div>
             </Col>
@@ -463,22 +442,20 @@ function Home() {
       </section>
 
       {/* Servicios Section */}
-      <section id="servicios" className="py-5">
+      <section id="servicios" className="py-5 bg-white">
         <Container>
           <Row className="text-center mb-5">
             <Col>
-              <div className="text-center mb-4">
-                <Badge bg="outline-danger" className="mb-3">NUESTROS SERVICIOS</Badge>
+              <div className="text-center mb-3">
+                <Badge bg="danger" className="px-3 py-2">NUESTROS SERVICIOS</Badge>
               </div>
-              <h2 className="section-title-custom mb-3">
-                Soluciones Integrales para Cada Etapa Constructiva
-              </h2>
-              <p className="lead">Desde la cimentación hasta los acabados finales</p>
+              <h2 className="section-title-custom mb-3 display-5 fw-bold">Soluciones Integrales</h2>
+              <p className="lead text-muted">Acompañamos tu obra desde la cimentación hasta los acabados finales.</p>
             </Col>
           </Row>
-          <Row>
+          <Row className="g-4">
             {services.map((service, index) => (
-              <Col key={index} lg={3} md={6} className="mb-4">
+              <Col key={index} lg={3} md={6}>
                 <ServiceCard service={service} />
               </Col>
             ))}
@@ -487,73 +464,74 @@ function Home() {
       </section>
 
       {/* Proveedores Section */}
-      <section className="py-5 bg-light">
+      <section className="py-5 bg-light border-top">
         <Container>
-          <h2 className="section-title-custom text-center mb-5">ALIANZAS ESTRATÉGICAS DE <span className="text-danger">PRIMER NIVEL</span></h2>
-          
-          <div className="suppliers-section">
-            <Row className="justify-content-center g-4">
-              {suppliers.map((supplier, index) => (
-                <Col key={index} xs={4} sm={3} md={2} className="text-center">
-                  <div className="supplier-card">
-                    <img 
-                      src={supplier.src} 
-                      alt={supplier.alt} 
-                      className="supplier-logo img-fluid" 
-                      loading="lazy"
-                      title={supplier.alt}
-                    />
-                  </div>
-                </Col>
-              ))}
-            </Row>
-          </div>
+          <h2 className="section-title-custom text-center mb-5 display-6 fw-bold">
+            ALIANZAS ESTRATÉGICAS DE <span className="text-danger">PRIMER NIVEL</span>
+          </h2>
+          <Row className="justify-content-center g-4">
+            {suppliers.map((supplier, index) => (
+              <Col key={index} xs={4} sm={3} md={2} className="text-center">
+                <div className="bg-white p-3 rounded-3 shadow-sm border border-light h-100 d-flex align-items-center justify-content-center">
+                  <img 
+                    src={supplier.src} 
+                    alt={supplier.alt} 
+                    className="img-fluid opacity-75 hover-opacity-100 transition-all" 
+                    loading="lazy"
+                    style={{maxHeight: '60px', objectFit: 'contain'}}
+                  />
+                </div>
+              </Col>
+            ))}
+          </Row>
         </Container>
       </section>
 
       {/* Testimonios Section */}
-      <section id="reviews" className="py-5 bg-white">
+      <section id="reviews" className="py-5 bg-white border-top">
         <Container>
           <Row className="text-center mb-5">
             <Col>
-              <div className="text-center mb-4">
-                <Badge bg="outline-danger" className="mb-3">OPINIONES VERIFICADAS</Badge>
+              <div className="text-center mb-3">
+                <Badge bg="danger" className="px-3 py-2">OPINIONES VERIFICADAS</Badge>
               </div>
-              <h2 className="section-title-custom">Lo que Dicen Nuestros Clientes</h2>
+              <h2 className="section-title-custom display-6 fw-bold">Lo que Dicen Nuestros Clientes</h2>
             </Col>
           </Row>
           
           <Row>
             <Col lg={8} className="mx-auto">
-              <Carousel indicators={true} interval={6000} pause="hover">
+              <Carousel indicators={true} interval={6000} pause="hover" variant="dark" className="pb-5">
                 {testimonios.map((testimonio, index) => (
                   <Carousel.Item key={index}>
-                    <div className="testimonial-card text-center p-5">
-                      <div className="rating mb-3">
+                    <div className="testimonial-card text-center p-4 p-md-5">
+                      <div className="rating mb-4">
                         {[...Array(testimonio.rating)].map((_, i) => (
-                          <FaStar key={i} className="text-warning" />
+                          <FaStar key={i} className="text-warning fs-4 mx-1" />
                         ))}
                       </div>
-                      <blockquote className="testimonial-text fs-5 mb-4">
+                      <blockquote className="testimonial-text fs-5 mb-4 fst-italic text-muted">
                         "{testimonio.text}"
                       </blockquote>
                       <div className="testimonial-author">
-                        <strong>{testimonio.author}</strong>
-                        <div className="text-muted small">{testimonio.project}</div>
+                        <strong className="fs-5 text-dark">{testimonio.author}</strong>
+                        <div className="text-danger small fw-bold mt-1">{testimonio.project}</div>
                       </div>
                     </div>
                   </Carousel.Item>
                 ))}
               </Carousel>
               
-              <div className="text-center mt-4">
+              <div className="text-center mt-2">
                 <Button 
-                  variant="outline-danger" 
+                  variant="outline-dark" 
+                  size="lg"
                   href="https://g.page/r/CYU8aD9k5psMEAE/review" 
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="fw-bold px-4 rounded-pill"
                 >
-                  <FaGoogle className="me-2" /> Dejar Mi Reseña
+                  <FaGoogle className="me-2 text-danger" /> Dejar Mi Reseña
                 </Button>
               </div>
             </Col>
@@ -562,18 +540,18 @@ function Home() {
       </section>
 
       {/* Productos Destacados */}
-      <section className="py-5 bg-light">
+      <section className="py-5 bg-light border-top">
         <Container>
           <Row className="text-center mb-5">
             <Col>
-              <div className="text-center mb-4">
-                <Badge bg="outline-danger" className="mb-3">PRODUCTOS DESTACADOS</Badge>
+              <div className="text-center mb-3">
+                <Badge bg="danger" className="px-3 py-2">CATÁLOGO</Badge>
               </div>
-              <h2 className="section-title-custom">Materiales de Primera Calidad</h2>
+              <h2 className="section-title-custom display-6 fw-bold">Materiales de Primera Calidad</h2>
             </Col>
           </Row>
           
-          <Row className="g-4">
+          <Row className="g-4 mb-5">
             {featuredProducts.map((product, index) => (
               <Col key={index} lg={3} md={6}>
                 <ProductCard product={product} />
@@ -581,10 +559,10 @@ function Home() {
             ))}
           </Row>
           
-          <Row className="mt-4">
+          <Row>
             <Col className="text-center">
               <Link to="/services/materiales">
-                <Button variant="outline-danger" size="lg">
+                <Button variant="danger" size="lg" className="fw-bold px-5 py-3 shadow-sm">
                   VER CATÁLOGO COMPLETO
                 </Button>
               </Link>
@@ -593,78 +571,57 @@ function Home() {
         </Container>
       </section>
 
-      {/* CTA Final */}
-      <section className="py-5 bg-gradient-custom text-white">
-        <Container>
-          <Row className="align-items-center text-center text-lg-start">
-            <Col lg={8} className="mb-4 mb-lg-0">
-              <h2 className="mb-3">¿Listo para Iniciar tu Proyecto?</h2>
-              <p className="lead mb-0">
-                Nuestro equipo de ingenieros y especialistas está listo para asesorarte 
-                y garantizar el éxito de tu construcción
-              </p>
-            </Col>
-            <Col lg={4} className="text-lg-end">
-              <Button 
-                variant="light" 
-                size="lg" 
-                href="https://wa.me/542215739000?text=Hola%20Darom%20SA,%20me%20interesa%20cotizar%20un%20proyecto%20y%20necesito%20asesoramiento%20" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fw-bold px-4"
-              >
-                <FaWhatsapp className="me-2" /> COTIZAR AHORA
-              </Button>
-            </Col>
-          </Row>
-        </Container>
-      </section>
-
       {/* Zona de Cobertura */}
-      <section className="py-5 bg-dark text-white">
+      <section className="py-5 bg-dark text-white border-top border-5 border-danger">
         <Container>
-          <Row className="align-items-center">
-            <Col lg={6} className="mb-4 mb-lg-0">
+          <Row className="align-items-center g-5">
+            <Col lg={6}>
               <div className="text-center text-lg-start mb-4">
-                <Badge bg="outline-light" className="mb-3">COBERTURA GARANTIZADA</Badge>
+                <Badge bg="danger" className="mb-3 px-3 py-2 text-uppercase tracking-wider">Logística Propia</Badge>
               </div>
               
-              <h2 className="section-title-custom mb-4 text-white text-center text-lg-start">
+              <h2 className="section-title-custom mb-4 text-white text-center text-lg-start display-5 fw-bold">
                 Entregas en Toda Zona Sur
               </h2>
               
-              <p className="mb-4 text-white">
-                Desde nuestro Parque Industrial Tecnológico en Florencio Varela, cubrimos 
-                eficientemente toda Zona Sur del Gran Buenos Aires con nuestra flota propia.
+              <p className="mb-4 text-white fs-5 opacity-90 text-center text-lg-start">
+                Desde nuestro Parque Industrial en Florencio Varela, cubrimos 
+                eficientemente toda Zona Sur del GBA con flota equipada y monitoreo GPS.
               </p>
               
-              <div className="coverage-list">
-                <div className="coverage-item text-white">
-                  <FaMapMarkerAlt className="text-warning me-3" />
+              <div className="coverage-list bg-white bg-opacity-10 p-4 rounded-4 border border-white border-opacity-25">
+                <div className="coverage-item d-flex align-items-center mb-4">
+                  <div className="bg-danger p-3 rounded-circle me-3">
+                    <FaMapMarkerAlt className="text-white" size={24} />
+                  </div>
                   <div>
-                    <strong className="text-white">Área Principal de Cobertura</strong>
-                    <div className="text-light small">
-                      Berazategui, La Plata, Florencio Varela, Quilmes, Avellaneda, Puerto Madero
+                    <strong className="text-white fs-5">Área de Cobertura</strong>
+                    <div className="text-light small mt-1">
+                      Berazategui, La Plata, Florencio Varela, Quilmes, Avellaneda, Puerto Madero.
                     </div>
                   </div>
                 </div>
                 
-                <div className="coverage-item text-white">
-                  <FaTruck className="text-info me-3" />
+                <div className="coverage-item d-flex align-items-center mb-4">
+                  <div className="bg-warning p-3 rounded-circle me-3">
+                    <FaTruck className="text-dark" size={24} />
+                  </div>
                   <div>
-                    <strong className="text-white">Logística Optimizada</strong>
-                    <div className="text-light small">
-                      Flota propia - Entregas programadas - Seguimiento en tiempo real
+                    <strong className="text-white fs-5">Logística Optimizada</strong>
+                    <div className="text-light small mt-1">
+                      Flota propia · Entregas programadas · Seguimiento en tiempo real.
                     </div>
                   </div>
                 </div>
                 
-                <div className="coverage-item text-white">
-                  <FaIndustry className="text-success me-3" />
+                <div className="coverage-item d-flex align-items-center">
+                  <div className="bg-success p-3 rounded-circle me-3">
+                    <FaIndustry className="text-white" size={24} />
+                  </div>
                   <div>
-                    <strong className="text-white">Planta Central</strong>
-                    <div className="text-light small">
-                      Parque Industrial Tecnológico - Florencio Varela
+                    <strong className="text-white fs-5">Planta Central</strong>
+                    <div className="text-light small mt-1">
+                      Parque Industrial Tecnológico, Florencio Varela, Buenos Aires.
                     </div>
                   </div>
                 </div>
@@ -672,12 +629,12 @@ function Home() {
             </Col>
             
             <Col lg={6}>
-              <div className="coverage-map-container position-relative">
+              <div className="coverage-map-container position-relative rounded-4 overflow-hidden shadow-lg border border-white border-opacity-25 p-2 bg-white">
                 <Image 
                   src="/mapaoficial.png" 
-                  alt="Zona de cobertura Darom SA - Florencio Varela, La Plata, Puerto Madero" 
+                  alt="Zona de cobertura Darom SA" 
                   fluid 
-                  className="coverage-map-sm rounded shadow"
+                  className="coverage-map-sm rounded-3 w-100"
                   loading="lazy"
                 />
               </div>
@@ -685,6 +642,45 @@ function Home() {
           </Row>
         </Container>
       </section>
+
+      {/* CTA Final Integrado y Simplificado */}
+      <section className="cta-section py-5 bg-danger text-white">
+        <Container>
+          <Row className="align-items-center justify-content-center text-center text-lg-start g-4">
+            <Col lg={7}>
+              <h2 className="display-5 fw-bold mb-3">¿Necesitás asesoramiento urgente?</h2>
+              <p className="fs-5 opacity-90 mb-0">
+                Contactate ahora mismo con nuestra área comercial. Tenemos un equipo preparado para armar la logística de tu obra hoy mismo.
+              </p>
+            </Col>
+            <Col lg={5}>
+              <div className="bg-white p-4 rounded-4 shadow-lg text-center">
+                <FaHeadset className="text-danger mb-3" size={40}/>
+                <h4 className="fw-bold text-dark mb-4">Atención Comercial Única</h4>
+                
+                <Button 
+                  variant="danger" 
+                  size="lg"
+                  className="w-100 py-3 fw-bold shadow-sm d-flex justify-content-center align-items-center mb-4"
+                  href={`https://wa.me/${mainPhone}?text=Hola,%20me%20interesa%20solicitar%20un%20presupuesto`}
+                  target="_blank"
+                >
+                  <FaWhatsapp className="me-2" size={24} />
+                  COTIZAR POR WHATSAPP
+                </Button>
+                
+                <hr className="text-muted opacity-25" />
+                
+                <p className="text-muted small fw-bold mb-1 mt-3">O llamanos directamente:</p>
+                <a href={`tel:+${mainPhone}`} className="text-dark text-decoration-none fs-2 fw-bold d-block contact-phone-hover">
+                  +54 221 573-9000
+                </a>
+              </div>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+
     </Container>
   );
 }

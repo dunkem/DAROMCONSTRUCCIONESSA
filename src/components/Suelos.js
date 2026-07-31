@@ -1,30 +1,56 @@
 import React, { useEffect } from 'react';
 import { Container, Button, Row, Col, Carousel } from 'react-bootstrap';
-import { FaWhatsapp, FaCheck, FaRuler, FaTruck, FaChartLine, FaUsers, FaCompressArrowsAlt, FaTimes, FaShieldAlt } from 'react-icons/fa';
+import { 
+  FaWhatsapp, FaCheck, FaRuler, FaTruck, FaChartLine, 
+  FaUsers, FaCompressArrowsAlt, FaTimes, FaShieldAlt, 
+  FaGoogle, FaStar 
+} from 'react-icons/fa';
 import { Helmet } from 'react-helmet';
 import './Suelos.css';
 
 // --------------------------------------------------------
 // 1. COMPONENTES PUROS (Afuera de la función principal)
 // --------------------------------------------------------
+const mainPhone = "542215739000";
+
 const ContactButton = ({ text = "HABLA CON UN ASESOR", variant = "danger", className = "" }) => (
   <Button 
-    href="https://wa.me/send/?phone=5492216394407&text=Hola%20Darom%20SA,%20estoy%20interesado%20en%20sus%20servicios%20de%20suelos%20industriales.%20%C2%BFPodr%C3%ADan%20brindarme%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20soluciones%20DRM%20360%E2%84%A2?"  
+    href={`https://wa.me/${mainPhone}?text=${encodeURIComponent("Hola Darom SA, estoy interesado en sus servicios de suelos industriales. ¿Podrían brindarme más información sobre sus soluciones DRM 360™?")}`}  
     target="_blank"
     rel="noopener noreferrer"
-    className={`darom-cta-button ${variant} darom-track-button ${className}`}
+    className={`darom-cta-button ${variant} darom-track-button fw-bold ${className}`}
   >
-    <FaWhatsapp className="me-2" /> {text}
+    <FaWhatsapp className="me-2" size={20} /> {text}
   </Button>
 );
 
+// Pastilla de Google Maps estandarizada con el resto de la web
+const GoogleRatingBadge = () => (
+  <div className="d-flex justify-content-center w-100 mt-4 animate__animated animate__fadeInUp">
+    <a 
+      href="#reviews" 
+      className="d-inline-flex align-items-center text-decoration-none py-2 px-4 shadow-lg bg-white rounded-pill" 
+      style={{ transition: 'transform 0.2s', width: 'auto', whiteSpace: 'nowrap' }}
+      onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+      onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+    >
+      <FaGoogle className="text-danger me-2" size={20} />
+      <div className="d-flex align-items-center mx-2 border-end border-secondary border-opacity-25 pe-3">
+        <span className="fw-bold fs-5 me-1" style={{ color: '#212529' }}>4.7</span>
+        <FaStar className="text-warning" size={18} />
+      </div>
+      <span className="small ms-2 fw-bold" style={{ color: '#495057' }}>50+ Reseñas Verificadas</span>
+    </a>
+  </div>
+);
+
 // --------------------------------------------------------
-// 2. DATOS ESTÁTICOS (Afuera de la función principal)
+// 2. DATOS ESTÁTICOS
 // --------------------------------------------------------
 const suppliers = [
   { src: '/logolomanegra.png', alt: 'Loma Negra' },
   { src: '/LOGOSIKA.png', alt: 'Sika' },
-  { src: '/LOGOACINDAR.png', alt: 'Red Acindar' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar' },
   { src: '/logodafre.jpg', alt: 'Dafre' },
   { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
   { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
@@ -87,12 +113,30 @@ function Suelos() {
       <Helmet>
         <title>Suelos Industriales | Estudio y Movimiento Profesional | Darom SA</title>
         <meta name="description" content="Paquete SUELO DRM: estudio geotécnico completo y movimiento de suelos con garantía de compactación. Optimiza tus proyectos desde la base." />
-        <meta name="keywords" content="estudio de suelos, movimiento de tierras, compactación, cimentación, geotecnia, construcción" />
+        <meta name="keywords" content="estudio de suelos, movimiento de tierras, compactación, cimentación, geotecnia, construcción, Darom SA" />
         <meta property="og:title" content="Suelos Industriales | Darom SA" />
         <meta property="og:description" content="Soluciones profesionales para estudio y movimiento de suelos con garantía de calidad." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.darom.com.ar/suelos" />
+        <meta property="og:url" content="https://daromsa.com.ar/services/suelos" />
         <meta property="og:image" content="/portadamov1.jpg" />
+        <link rel="canonical" href="https://daromsa.com.ar/services/suelos" />
+        
+        {/* BLOQUE SEO JSON-LD */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            "name": "Estudio y Movimiento de Suelos",
+            "provider": {
+              "@type": "Organization",
+              "name": "Darom SA",
+              "url": "https://daromsa.com.ar"
+            },
+            "description": "Estudio geotécnico completo y movimiento de suelos con garantía de compactación en la Zona Sur del Gran Buenos Aires.",
+            "serviceType": "Construction",
+            "areaServed": "Buenos Aires - Zona Sur"
+          })}
+        </script>
       </Helmet>
       
       {/* --- Sección Hero Centrada Mejorada --- */}
@@ -151,51 +195,11 @@ function Suelos() {
                 </div>
                 
                 <div className="d-flex justify-content-center mb-4">
-                  <ContactButton className="btn-lg px-4 py-3 fw-bold" style={{fontSize: '1.2rem'}} />
+                  <ContactButton className="btn-lg px-4 py-3 fw-bold shadow-lg" style={{fontSize: '1.2rem'}} />
                 </div>
                 
-                <div className="google-rating-container animate__animated animate__fadeInUp">
-                  <a 
-                    href="#reviews" 
-                    className="d-inline-flex align-items-center text-decoration-none py-2 px-3 bg-white rounded-4"
-                    style={{
-                      boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-                      transition: 'all 0.3s ease',
-                      transform: 'scale(0.95)'
-                    }}
-                    onMouseOver={(e) => {
-                      e.currentTarget.style.transform = 'scale(1)';
-                      e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.2)';
-                    }}
-                    onMouseOut={(e) => {
-                      e.currentTarget.style.transform = 'scale(0.95)';
-                      e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
-                    }}
-                  >
-                    <div className="d-flex align-items-center me-2">
-                      <svg width="22" height="22" viewBox="0 0 24 24" className="me-1">
-                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                      </svg>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#FFD700">
-                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
-                      </svg>
-                      <span className="fw-bold ms-1" style={{fontSize: '1.2rem', color: '#333'}}>4.5</span>
-                    </div>
-                    <div style={{
-                      fontSize: '0.75rem',
-                      color: '#555',
-                      borderLeft: '1px solid #eee',
-                      paddingLeft: '0.5rem',
-                      lineHeight: '1.2'
-                    }}>
-                      <div>+50 valoraciones</div>
-                      <div style={{fontSize: '0.65rem'}}>Google Reviews</div>
-                    </div>
-                  </a>
-                </div>
+                {/* Componente Google Maps */}
+                <GoogleRatingBadge />
               </Col>
             </Row>
           </Container>
@@ -210,14 +214,14 @@ function Suelos() {
           <div className="suppliers-carousel-container">
             {/* Versión Desktop */}
             <div className="d-none d-md-block">
-              <Carousel indicators={false} interval={3000} pause="hover" touch={true}>
+              <Carousel indicators={false} interval={3000} pause="hover" touch={true} variant="dark">
                 {Array.from({ length: Math.ceil(suppliers.length / 6) }).map((_, slideIndex) => (
                   <Carousel.Item key={`desktop-${slideIndex}`}>
                     <Row className="justify-content-center g-4">
                       {suppliers.slice(slideIndex * 6, (slideIndex + 1) * 6).map((supplier, idx) => (
                         <Col key={`desktop-${slideIndex}-${idx}`} md={2} className="text-center">
-                          <div className="supplier-card">
-                            <img src={supplier.src} alt={supplier.alt} className="supplier-logo img-fluid" loading="lazy" />
+                          <div className="supplier-card bg-white p-2 rounded shadow-sm">
+                            <img src={supplier.src} alt={supplier.alt} className="supplier-logo img-fluid" loading="lazy" style={{maxHeight: '60px', objectFit: 'contain'}} />
                           </div>
                         </Col>
                       ))}
@@ -229,14 +233,14 @@ function Suelos() {
 
             {/* Versión Mobile */}
             <div className="d-block d-md-none">
-              <Carousel indicators={false} interval={3000} pause="hover" touch={true}>
+              <Carousel indicators={false} interval={3000} pause="hover" touch={true} variant="dark">
                 {Array.from({ length: Math.ceil(suppliers.length / 3) }).map((_, slideIndex) => (
                   <Carousel.Item key={`mobile-${slideIndex}`}>
                     <Row className="justify-content-center g-3">
                       {suppliers.slice(slideIndex * 3, (slideIndex + 1) * 3).map((supplier, idx) => (
                         <Col key={`mobile-${slideIndex}-${idx}`} xs={4} className="text-center">
-                          <div className="supplier-card">
-                            <img src={supplier.src} alt={supplier.alt} className="supplier-logo img-fluid" loading="lazy" />
+                          <div className="supplier-card bg-white p-2 rounded shadow-sm">
+                            <img src={supplier.src} alt={supplier.alt} className="supplier-logo img-fluid" loading="lazy" style={{maxHeight: '40px', objectFit: 'contain'}} />
                           </div>
                         </Col>
                       ))}
@@ -261,8 +265,9 @@ function Suelos() {
               "Rechazo de permisos municipales"
             ].map((problema, idx) => (
               <Col md={3} sm={6} key={idx}>
-                <div className="darom-problem-card">
-                  <p className="mb-0"><FaTimes className="darom-problem-icon" />{problema}</p>
+                <div className="darom-problem-card text-center h-100 p-3 bg-dark border border-danger rounded shadow">
+                  <FaTimes className="text-danger mb-3" size={30} />
+                  <p className="mb-0 text-white">{problema}</p>
                 </div>
               </Col>
             ))}
@@ -274,16 +279,16 @@ function Suelos() {
       </section>
 
       {/* --- Sección Garantías --- */}
-      <section className="darom-section darom-section-light">
+      <section className="darom-section darom-section-light py-5 bg-white">
         <Container>
-          <h2 className="darom-section-title">NUESTRAS <span>GARANTÍAS</span></h2>
+          <h2 className="darom-section-title text-center mb-5">NUESTRAS <span className="text-danger">GARANTÍAS</span></h2>
           <Row className="g-4">
             {garantiasData.map((item, index) => (
               <Col md={4} key={index}>
-                <div className="darom-card darom-card-danger text-center h-100">
-                  <div className="darom-card-icon">{item.icon}</div>
+                <div className="darom-card darom-card-danger text-center h-100 p-4 shadow-sm border rounded bg-light">
+                  <div className="darom-card-icon text-danger mb-3" style={{ fontSize: '2.5rem' }}>{item.icon}</div>
                   <h4 className="fw-bold">{item.title}</h4>
-                  <p>{item.text}</p>
+                  <p className="text-muted mb-0">{item.text}</p>
                 </div>
               </Col>
             ))}
@@ -292,41 +297,40 @@ function Suelos() {
       </section>
 
       {/* --- Sección Estudio de Suelos --- */}
-      <section className="darom-section darom-section-gray">
+      <section className="darom-section darom-section-gray py-5 bg-light">
         <Container>
           <Row className="align-items-center">
-            <Col md={6}>
-              <h2 className="fw-bold mb-4">ESTUDIO DE SUELOS <span className="darom-text-danger">CERTIFICADO</span></h2>
+            <Col md={6} className="mb-4 mb-md-0">
+              <h2 className="fw-bold mb-4">ESTUDIO DE SUELOS <span className="text-danger">CERTIFICADO</span></h2>
               <p className="lead">Nuestros informes cumplen con los requisitos de:</p>
-              <ul className="mb-4 fs-5">
-                <li className="mb-2"><FaCheck className="darom-text-danger me-2" />Normas IRAM 2541-2542</li>
-                <li><FaCheck className="darom-text-danger me-2" />Reglamentos municipales</li>
+              <ul className="mb-4 fs-5 list-unstyled">
+                <li className="mb-2"><FaCheck className="text-danger me-2" />Normas IRAM 2541-2542</li>
+                <li><FaCheck className="text-danger me-2" />Reglamentos municipales</li>
               </ul>
               <p className="mb-4 fw-bold">Resultados confiables para tomar las mejores decisiones en tu proyecto.</p>
               <ContactButton />
-              <p className="mt-2 small">Asesoramiento sin cargo</p>
+              <p className="mt-2 small text-muted fw-bold">Asesoramiento sin cargo</p>
             </Col>
             <Col md={6}>
-              {/* CORRECCIÓN: Barra normal en lugar de barra invertida */}
-              <img src="/estudiosuelo.jpg" alt="Equipo de estudio" className="img-fluid rounded shadow-lg" />
+              <img src="/estudiosuelo.jpg" alt="Equipo de estudio" className="img-fluid rounded shadow-lg" loading="lazy" />
             </Col>
           </Row>
         </Container>
       </section>
 
       {/* --- Fases del Estudio --- */}
-      <section className="darom-section darom-section-light">
+      <section className="darom-section darom-section-light py-5">
         <Container>
-          <h2 className="darom-section-title">ETAPAS DEL <span>ESTUDIO GEOTÉCNICO</span></h2>
-          <div className="darom-timeline">
+          <h2 className="darom-section-title text-center mb-5">ETAPAS DEL <span className="text-danger">ESTUDIO GEOTÉCNICO</span></h2>
+          <div className="darom-timeline row g-4">
             {fasesEstudio.map((fase, idx) => (
-              <div key={idx} className="darom-timeline-item">
-                <div className="darom-timeline-icon"><FaCheck /></div>
-                <div className="darom-timeline-content">
-                  <h4 className="fw-bold">{fase.title}</h4>
-                  <p className="fs-5">{fase.text}</p>
+              <Col md={3} key={idx} className="text-center">
+                <div className="bg-danger text-white rounded-circle d-inline-flex justify-content-center align-items-center mb-3 shadow" style={{ width: '60px', height: '60px' }}>
+                  <FaCheck size={24} />
                 </div>
-              </div>
+                <h4 className="fw-bold">{fase.title}</h4>
+                <p className="text-muted">{fase.text}</p>
+              </Col>
             ))}
           </div>
           <div className="text-center mt-5">
@@ -336,64 +340,66 @@ function Suelos() {
       </section>
 
       {/* --- Sección Movimiento de Suelos --- */}
-      <section className="darom-section darom-section-dark">
+      <section className="darom-section darom-section-dark py-5 bg-dark text-white">
         <Container>
           <Row className="align-items-center">
-            <Col md={6} className="order-md-2">
-              <h2 className="fw-bold mb-4">MOVIMIENTO DE SUELOS <span className="darom-text-danger">PRECISO</span></h2>
+            <Col md={6} className="order-md-2 mb-4 mb-md-0 ps-md-5">
+              <h2 className="fw-bold mb-4">MOVIMIENTO DE SUELOS <span className="text-danger">PRECISO</span></h2>
               <p className="lead">Con maquinaria de última generación para:</p>
-              <ul className="mb-4 fs-5">
-                <li className="mb-2"><FaCheck className="darom-text-danger me-2" />Excavaciones profundas</li>
-                <li className="mb-2"><FaCheck className="darom-text-danger me-2" />Nivelación láser</li>
-                <li className="mb-2"><FaCheck className="darom-text-danger me-2" />Compactación certificada</li>
-                <li><FaCheck className="darom-text-danger me-2" />Manejo de materiales especiales</li>
+              <ul className="mb-4 fs-5 list-unstyled">
+                <li className="mb-2"><FaCheck className="text-danger me-2" />Excavaciones profundas</li>
+                <li className="mb-2"><FaCheck className="text-danger me-2" />Nivelación láser</li>
+                <li className="mb-2"><FaCheck className="text-danger me-2" />Compactación certificada</li>
+                <li><FaCheck className="text-danger me-2" />Manejo de materiales especiales</li>
               </ul>
               <ContactButton variant="danger" text="COTIZAR MOVIMIENTO" />
             </Col>
             <Col md={6} className="order-md-1">
-              {/* CORRECCIÓN: Barra normal en lugar de barra invertida */}
-              <img src="/portadamov5.jpg" alt="Maquinaria para movimiento de suelos" className="img-fluid rounded shadow-lg" />
+              <img src="/portadamov5.jpg" alt="Maquinaria para movimiento de suelos" className="img-fluid rounded shadow-lg border border-secondary" loading="lazy" />
             </Col>
           </Row>
         </Container>
       </section>
 
       {/* --- Equipos --- */}
-      <section className="darom-section darom-section-gray">
+      <section className="darom-section darom-section-gray py-5 bg-light">
         <Container>
-          <h2 className="darom-section-title">NUESTRA <span>FLOTA</span></h2>
+          <h2 className="darom-section-title text-center mb-5">NUESTRA <span className="text-danger">FLOTA</span></h2>
           <Row className="g-4">
             {equiposMovimiento.map((equipo, idx) => (
               <Col md={4} key={idx}>
-                <div className="darom-card darom-card-danger text-center">
-                  <img src={equipo.img} alt={equipo.name} className="img-fluid mb-3 rounded shadow" />
-                  <h4 className="fw-bold">{equipo.name}</h4>
-                  <p className="text-muted">{equipo.spec}</p>
+                <div className="darom-card darom-card-danger text-center bg-white p-3 rounded shadow-sm h-100">
+                  <img src={equipo.img} alt={equipo.name} className="img-fluid mb-3 rounded shadow-sm w-100" style={{ height: '200px', objectFit: 'cover' }} loading="lazy" />
+                  <h4 className="fw-bold text-dark">{equipo.name}</h4>
+                  <p className="text-muted mb-0">{equipo.spec}</p>
                 </div>
               </Col>
             ))}
           </Row>
-          <div className="text-center mt-4">
+          <div className="text-center mt-5">
             <ContactButton text="HABLA CON UN ASESOR" />
           </div>
         </Container>
       </section>
 
       {/* --- Testimonios --- */}
-      <section id="reviews" className="darom-section darom-section-light py-5">
+      <section id="reviews" className="darom-section darom-section-light py-5 border-top">
         <Container>
-          <h2 className="darom-section-title mb-4 mb-lg-5">CLIENTES <span>SATISFECHOS</span></h2>
+          <h2 className="darom-section-title text-center mb-5">CLIENTES <span className="text-danger">SATISFECHOS</span></h2>
           
           <div className="d-none d-md-block">
-            <Carousel indicators={false} interval={null} variant="dark">
+            <Carousel indicators={false} interval={5000} variant="dark">
               {[...Array(Math.ceil(testimonios.length / 3))].map((_, i) => (
                 <Carousel.Item key={`d-${i}`}>
-                  <Row className="g-4">
+                  <Row className="g-4 pb-4">
                     {testimonios.slice(i * 3, i * 3 + 3).map((testimonio, idx) => (
                       <Col md={4} key={`desktop-${i}-${idx}`}>
-                        <div className="darom-testimonial-card h-100">
-                          <p className="darom-testimonial-text">"{testimonio.text}"</p>
-                          <p className="darom-testimonial-author mt-3">— {testimonio.author}</p>
+                        <div className="darom-testimonial-card h-100 p-4 text-center bg-white border rounded shadow-sm">
+                          <div className="text-warning mb-3">
+                            <FaStar/><FaStar/><FaStar/><FaStar/><FaStar/>
+                          </div>
+                          <p className="fst-italic text-muted mb-4">"{testimonio.text}"</p>
+                          <p className="fw-bold text-dark mb-0">— {testimonio.author}</p>
                         </div>
                       </Col>
                     ))}
@@ -404,12 +410,15 @@ function Suelos() {
           </div>
 
           <div className="d-block d-md-none">
-            <Carousel indicators={true} interval={5000}>
+            <Carousel indicators={true} interval={4000} variant="dark">
               {testimonios.map((testimonio, idx) => (
                 <Carousel.Item key={`m-${idx}`}>
-                  <div className="darom-testimonial-card mx-auto" style={{maxWidth: '90%'}}>
-                    <p className="darom-testimonial-text">"{testimonio.text}"</p>
-                    <p className="darom-testimonial-author mt-3">— {testimonio.author}</p>
+                  <div className="darom-testimonial-card mx-auto p-4 text-center bg-white border rounded shadow-sm mb-5" style={{maxWidth: '90%'}}>
+                    <div className="text-warning mb-3">
+                      <FaStar/><FaStar/><FaStar/><FaStar/><FaStar/>
+                    </div>
+                    <p className="fst-italic text-muted mb-4">"{testimonio.text}"</p>
+                    <p className="fw-bold text-dark mb-0">— {testimonio.author}</p>
                   </div>
                 </Carousel.Item>
               ))}
@@ -419,63 +428,84 @@ function Suelos() {
       </section>
 
       {/* --- Paquetes --- */}
-      <section className="darom-section darom-section-light">
+      <section className="darom-section darom-section-light py-5 bg-light border-top">
         <Container>
-          <h2 className="darom-section-title">PAQUETES <span>SUELOS</span></h2>
-          
-          <div className="darom-package-card">
-            <h3 className="darom-package-title">1. Estudio Básico SUELODRM™</h3>
-            <p className="fw-bold">Informe geotécnico esencial para proyectos pequeños</p>
-            <ul className="mb-3">
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />3 perforaciones estándar (hasta 5m)</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Ensayos de humedad y granulometría</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Recomendaciones de cimentación</li>
-            </ul>
-            <p className="fw-bold fs-5">💰 Ideal para: Viviendas unifamiliares, ampliaciones</p>
-            <div className="text-center mt-3">
-              <ContactButton text="COTIZAR ESTE PAQUETE" className="w-100" />
-            </div>
-          </div>
+          <h2 className="darom-section-title text-center mb-5">PAQUETES <span className="text-danger">SUELOS</span></h2>
+          <Row className="g-4">
+            
+            <Col lg={4}>
+              <div className="darom-package-card bg-white border p-4 rounded shadow-sm h-100 d-flex flex-column">
+                <h3 className="fw-bold text-dark mb-3">1. Estudio Básico SUELODRM™</h3>
+                <p className="fw-bold text-danger">Informe geotécnico para obras chicas</p>
+                <ul className="mb-4 flex-grow-1 list-unstyled text-muted">
+                  <li className="mb-2"><FaCheck className="text-success me-2" />3 perforaciones estándar (hasta 5m)</li>
+                  <li className="mb-2"><FaCheck className="text-success me-2" />Ensayos de humedad y granulometría</li>
+                  <li className="mb-2"><FaCheck className="text-success me-2" />Recomendaciones de cimentación</li>
+                </ul>
+                <div className="mt-auto">
+                  <p className="fw-bold fs-6 text-dark bg-light p-2 rounded text-center">Ideal para: Viviendas unifamiliares</p>
+                  <ContactButton text="COTIZAR ESTE PAQUETE" className="w-100" />
+                </div>
+              </div>
+            </Col>
 
-          <div className="darom-package-card" style={{backgroundColor: 'var(--darom-light-danger)'}}>
-            <h3 className="darom-package-title">2. Estudio Completo INDUSTRIALDRM™</h3>
-            <p className="fw-bold">Análisis exhaustivo para proyectos exigentes</p>
-            <ul className="mb-3">
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />6 perforaciones (hasta 10m)</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Ensayos de resistencia y compresibilidad</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Detección de napas freáticas</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Informe para normativas SENASA (opcional)</li>
-            </ul>
-            <p className="fw-bold fs-5">💰 Ideal para: Naves industriales, edificios, centros logísticos</p>
-            <div className="text-center mt-3">
-              <ContactButton text="COTIZAR ESTE PAQUETE" className="w-100" />
-            </div>
-          </div>
+            <Col lg={4}>
+              <div className="darom-package-card bg-white border border-danger p-4 rounded shadow-lg h-100 d-flex flex-column position-relative">
+                <div className="position-absolute top-0 start-50 translate-middle badge bg-danger rounded-pill px-3 py-2">
+                  MÁS ELEGIDO
+                </div>
+                <h3 className="fw-bold text-dark mb-3 mt-2">2. Estudio INDUSTRIALDRM™</h3>
+                <p className="fw-bold text-danger">Análisis exhaustivo para proyectos</p>
+                <ul className="mb-4 flex-grow-1 list-unstyled text-muted">
+                  <li className="mb-2"><FaCheck className="text-success me-2" />6 perforaciones (hasta 10m)</li>
+                  <li className="mb-2"><FaCheck className="text-success me-2" />Ensayos de resistencia</li>
+                  <li className="mb-2"><FaCheck className="text-success me-2" />Detección de napas freáticas</li>
+                  <li className="mb-2"><FaCheck className="text-success me-2" />Informe normativas SENASA</li>
+                </ul>
+                <div className="mt-auto">
+                  <p className="fw-bold fs-6 text-dark bg-light p-2 rounded text-center">Ideal para: Naves industriales</p>
+                  <ContactButton text="COTIZAR ESTE PAQUETE" className="w-100" />
+                </div>
+              </div>
+            </Col>
 
-          <div className="darom-package-card" style={{backgroundColor: 'var(--darom-light-danger)'}}>
-            <h3 className="darom-package-title">3. SOLUCIÓN INTEGRAL SUELO360™</h3>
-            <p className="fw-bold">Paquete completo estudio + movimiento de suelos</p>
-            <ul className="mb-3">
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Todo lo del Paquete 2</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Movimiento de suelos con compactación</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />Certificado final de densidad</li>
-              <li className="darom-package-feature"><FaCheck className="darom-package-feature-icon" />1 año de garantía en compactación</li>
-            </ul>
-            <p className="fw-bold fs-5">💰 Ahorro del 15% vs contratar por separado</p>
-            <div className="text-center mt-3">
-              <ContactButton text="COTIZAR ESTE PAQUETE" className="w-100" />
-            </div>
-          </div>
+            <Col lg={4}>
+              <div className="darom-package-card bg-dark text-white border p-4 rounded shadow-sm h-100 d-flex flex-column">
+                <h3 className="fw-bold mb-3">3. SOLUCIÓN SUELO360™</h3>
+                <p className="fw-bold text-warning">Estudio + Movimiento de suelos</p>
+                <ul className="mb-4 flex-grow-1 list-unstyled opacity-75">
+                  <li className="mb-2"><FaCheck className="text-warning me-2" />Todo lo del Paquete 2</li>
+                  <li className="mb-2"><FaCheck className="text-warning me-2" />Movimiento y compactación</li>
+                  <li className="mb-2"><FaCheck className="text-warning me-2" />Certificado final de densidad</li>
+                  <li className="mb-2"><FaCheck className="text-warning me-2" />1 año de garantía estructural</li>
+                </ul>
+                <div className="mt-auto">
+                  <p className="fw-bold fs-6 bg-white bg-opacity-10 p-2 rounded text-center text-warning">Ahorro del 15% incluido</p>
+                  <ContactButton text="COTIZAR ESTE PAQUETE" className="w-100" />
+                </div>
+              </div>
+            </Col>
+
+          </Row>
         </Container>
       </section>
 
       {/* --- CTA Final --- */}
-      <section className="darom-section darom-section-danger">
+      <section className="darom-section bg-danger text-white py-5">
         <Container className="text-center">
-          <h2 className="mb-4 fw-bold">¿LISTO PARA COMENZAR TU PROYECTO?</h2>
-          <p className="lead mb-4 fs-3">Nuestros especialistas están disponibles para asesorarte</p>
-          <div className="d-flex justify-content-center gap-3">
-            <ContactButton text="CONTACTAR AHORA" variant="dark" />
+          <h2 className="mb-3 fw-bold display-6">¿LISTO PARA COMENZAR TU PROYECTO?</h2>
+          <p className="lead mb-4 fs-4">Nuestros especialistas están disponibles para asesorarte hoy mismo.</p>
+          <div className="d-flex justify-content-center">
+            <Button 
+              href={`https://wa.me/${mainPhone}?text=${encodeURIComponent("Hola Darom SA, necesito un presupuesto de sus servicios")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="dark"
+              size="lg"
+              className="fw-bold px-5 py-3 shadow-sm d-flex align-items-center"
+            >
+              <FaWhatsapp className="me-2" size={24} /> CONTACTAR AHORA
+            </Button>
           </div>
         </Container>
       </section>

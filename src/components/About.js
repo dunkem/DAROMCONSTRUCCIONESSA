@@ -27,7 +27,7 @@ const obras = [
 const suppliers = [
     { src: '/logolomanegra.png', alt: 'Loma Negra' },
     { src: '/LOGOSIKA.png', alt: 'Sika' },
-    { src: '/LOGOACINDAR.png', alt: 'Red Acindar' },
+    { src: '/logoacindarofi.png', alt: 'Red Acindar' },
     { src: '/logodafre.jpg', alt: 'Dafre' },
     { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
     { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
