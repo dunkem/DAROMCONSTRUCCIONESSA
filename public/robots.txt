@@ -1,9 +1,45 @@
-# robots.txt para Darom SA - Máxima Visibilidad 2026
-# Permite el acceso a todos los buscadores, bots de IA y plataformas de Ads
+# Rastreadores de Google y Google Ads (Calidad de Landing Page y Relevancia)
+User-agent: Googlebot
+Allow: /
+Disallow: /cart
 
-User-agent: *
+User-agent: AdsBot-Google
 Allow: /
 
-# Ubicación de los mapas del sitio para acelerar la indexación
+User-agent: AdsBot-Google-Mobile
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Rastreadores de Motores de IA Generativa (ChatGPT, Perplexity, Claude, Apple, Bing)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Regla General
+User-agent: *
+Allow: /
+Disallow: /cart
+
 Sitemap: https://daromsa.com.ar/sitemap.xml
-Sitemap: https://daromsa.com.ar/sitemap-images.xml

@@ -1,506 +1,314 @@
-/* ===== VARIABLES Y ESTILOS BASE DAROM ===== */
+/* Suelos.css - Encapsulado bajo .suelos-page (Paleta Rojo, Negro y Blanco) */
 :root {
-  --darom-danger: #E30613;
-  --darom-dark: #000000;
-  --darom-light: #FFFFFF;
-  --darom-light-danger: rgba(227, 6, 19, 0.1);
-  --darom-gray: #6C757D;
-  --darom-border-radius: 8px;
-  --darom-box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-  --darom-transition: all 0.3s ease;
+  --suelos-red: #e30613;
+  --suelos-red-dark: #b8040f;
+  --suelos-black: #1a1a1a;
+  --suelos-dark: #212529;
+  --suelos-light: #ffffff;
+  --suelos-gray-bg: #f8f9fa;
+  --suelos-radius: 12px;
+  --suelos-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --suelos-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --suelos-transition: all 0.3s ease;
 }
 
-/* ===== ESTILOS GENERALES DAROM ===== */
-.darom-body {
-  font-family: 'Roboto', sans-serif;
-  color: var(--darom-dark);
+.suelos-page {
+  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--suelos-dark);
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
-.darom-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 15px;
-}
-
-/* ===== HERO SECTION DAROM ===== */
-.darom-hero-section {
-  height: 100vh;
-  min-height: 600px;
+/* --------------------------------------------------------
+   HERO SECTION (SIN RECORTE EN NOTEBOOKS NI MÓVILES)
+   -------------------------------------------------------- */
+.suelos-page .darom-hero-section {
+  min-height: 85vh;
+  height: auto;
   position: relative;
   overflow: hidden;
-  background-color: var(--darom-dark);
-}
-
-.darom-hero-image {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-
-.darom-hero-overlay {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.7);
+  background-color: var(--suelos-black);
   display: flex;
   align-items: center;
 }
 
-.darom-hero-content h1 {
-  font-size: 3rem;
+.suelos-page .darom-hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.suelos-page .darom-hero-overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 4.5rem 0 4rem;
+  background: transparent;
+  display: flex;
+  align-items: center;
+}
+
+.suelos-page .darom-hero-section h1 {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  line-height: 1.15;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+}
+
+.suelos-page .darom-hero-section .lead {
+  font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+/* --------------------------------------------------------
+   BOTONES CTA INSTITUCIONALES
+   -------------------------------------------------------- */
+.suelos-page .darom-cta-button {
+  padding: 0.85rem 1.85rem;
   font-weight: 700;
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-  color: var(--darom-light);
-}
-
-.darom-hero-content p,
-.darom-hero-content li {
-  font-size: 1.25rem;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
-  color: var(--darom-light);
-}
-
-.darom-hero-list {
-  margin: 2rem 0;
-}
-
-.darom-hero-list li {
-  margin-bottom: 0.75rem;
-}
-
-/* ===== BOTONES DAROM ===== */
-.darom-cta-button {
-  padding: 12px 30px;
-  font-weight: bold;
-  font-size: 1.1rem;
-  border-radius: var(--darom-border-radius);
-  transition: var(--darom-transition);
+  font-size: 1rem;
+  border-radius: var(--suelos-radius);
+  transition: var(--suelos-transition);
   text-transform: uppercase;
-  border: none;
+  letter-spacing: 0.03em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none !important;
 }
 
-.darom-cta-button.danger {
-  background-color: var(--darom-danger);
-  color: var(--darom-light);
+.suelos-page .darom-cta-button.danger {
+  background-color: var(--suelos-red);
+  border-color: var(--suelos-red);
+  color: var(--suelos-light);
 }
 
-.darom-cta-button.dark {
-  background-color: var(--darom-dark);
-  color: var(--darom-light);
-}
-
-.darom-cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-  color: var(--darom-light);
-}
-
-/* ===== SECCIONES DAROM ===== */
-.darom-section {
-  padding: 5rem 0;
-}
-
-.darom-section-dark {
-  background-color: var(--darom-dark);
-  color: var(--darom-light);
-}
-
-.darom-section-light {
-  background-color: var(--darom-light);
-}
-
-.darom-section-gray {
-  background-color: #f8f9fa;
-}
-
-.darom-section-danger {
-  background-color: var(--darom-danger);
-  color: var(--darom-light);
-}
-
-.darom-section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 3rem;
-  text-align: center;
-}
-
-.darom-section-title span {
-  color: var(--darom-danger);
-}
-
-/* ===== TARJETAS DAROM ===== */
-.darom-card {
-  border-radius: var(--darom-border-radius);
-  transition: var(--darom-transition);
-  height: 100%;
-  padding: 2rem;
-  box-shadow: var(--darom-box-shadow);
-}
-
-.darom-card-danger {
-  border-top: 4px solid var(--darom-danger);
-}
-
-.darom-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-
-.darom-card-icon {
-  font-size: 2.5rem;
-  color: var(--darom-danger);
-  margin-bottom: 1.5rem;
-}
-
-/* ===== CLIENTES DAROM ===== */
-.darom-clients-carousel {
-  padding: 2rem 0;
-}
-
-.darom-client-logo {
-  max-height: 80px;
-  width: auto;
-  filter: grayscale(100%);
-  transition: var(--darom-transition);
-  padding: 15px;
-  margin: 0 auto;
-}
-
-.darom-client-logo:hover {
-  filter: grayscale(0%);
-  transform: scale(1.05);
-}
-
-/* ===== PROBLEMAS DAROM ===== */
-.darom-problem-card {
-  background: rgba(255,255,255,0.1);
-  border: 1px solid var(--darom-danger);
-  border-radius: var(--darom-border-radius);
-  height: 100%;
-  padding: 1.5rem;
-  transition: var(--darom-transition);
-}
-
-.darom-problem-card:hover {
-  background: rgba(227, 6, 19, 0.1);
-}
-
-.darom-problem-icon {
-  color: var(--darom-danger);
-  font-size: 1.2rem;
-  margin-right: 0.5rem;
-}
-
-/* ===== TIMELINE DAROM ===== */
-.darom-timeline {
-  position: relative;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem 0;
-}
-
-.darom-timeline::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: var(--darom-danger);
-  transform: translateX(-50%);
-}
-
-.darom-timeline-item {
-  padding: 10px 40px;
-  position: relative;
-  width: 50%;
-  box-sizing: border-box;
-}
-
-.darom-timeline-item:nth-child(odd) {
-  left: 0;
-}
-
-.darom-timeline-item:nth-child(even) {
-  left: 50%;
-}
-
-.darom-timeline-icon {
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  background: var(--darom-danger);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  right: -15px;
-  top: 20px;
-}
-
-.darom-timeline-item:nth-child(even) .darom-timeline-icon {
-  left: -15px;
-}
-
-.darom-timeline-content {
-  background: white;
-  padding: 1.5rem;
-  border-radius: var(--darom-border-radius);
-  box-shadow: var(--darom-box-shadow);
-}
-
-/* ===== TESTIMONIOS DAROM ===== */
-.darom-testimonial-card {
-  background: var(--darom-light);
-  border-radius: var(--darom-border-radius);
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  box-shadow: var(--darom-box-shadow);
-  border-left: 4px solid var(--darom-danger);
-}
-
-.darom-testimonial-text {
-  font-style: italic;
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-}
-
-.darom-testimonial-author {
-  font-weight: 700;
-}
-
-/* ===== GALERÍA DAROM ===== */
-.darom-gallery-item {
-  margin-bottom: 1.5rem;
-  overflow: hidden;
-  border-radius: var(--darom-border-radius);
-  box-shadow: var(--darom-box-shadow);
-}
-
-.darom-gallery-item img {
-  transition: var(--darom-transition);
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-}
-
-.darom-gallery-item:hover img {
-  transform: scale(1.05);
-}
-
-/* ===== PAQUETES DAROM ===== */
-.darom-package-card {
-  border: 2px solid var(--darom-danger);
-  border-radius: var(--darom-border-radius);
-  padding: 2rem;
-  margin-bottom: 2rem;
-  transition: var(--darom-transition);
-}
-
-.darom-package-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-}
-
-.darom-package-title {
-  color: var(--darom-danger);
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-}
-
-.darom-package-feature {
-  margin-bottom: 0.75rem;
-  font-size: 1.1rem;
-}
-
-.darom-package-feature-icon {
-  color: var(--darom-danger);
-  margin-right: 0.5rem;
-}
-
-/* ===== FOOTER DAROM ===== */
-.darom-footer {
-  background-color: var(--darom-dark);
-  color: var(--darom-light);
-  padding: 3rem 0;
-  text-align: center;
-}
-
-.darom-footer-contact {
-  margin-top: 1.5rem;
-}
-
-.darom-whatsapp-link {
-  display: inline-block;
-  background-color: #25D366;
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: var(--darom-border-radius);
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 1rem;
-  transition: var(--darom-transition);
-}
-
-.darom-whatsapp-link:hover {
-  background-color: #128C7E;
-  color: white;
+.suelos-page .darom-cta-button.danger:hover {
+  background-color: var(--suelos-red-dark);
+  border-color: var(--suelos-red-dark);
   transform: translateY(-2px);
+  box-shadow: var(--suelos-shadow-md);
+  color: var(--suelos-light);
 }
 
-/* ===== RESPONSIVE DAROM ===== */
-@media (max-width: 992px) {
-  .darom-hero-section {
-    height: auto;
-    min-height: auto;
-    padding: 6rem 0;
-  }
-  
-  .darom-hero-content h1 {
-    font-size: 2.5rem;
-  }
-  
-  .darom-section {
-    padding: 3rem 0;
-  }
+.suelos-page .darom-cta-button.dark {
+  background-color: var(--suelos-black);
+  border-color: var(--suelos-black);
+  color: var(--suelos-light);
 }
 
-@media (max-width: 768px) {
-  .darom-timeline::before {
-    left: 31px;
-  }
-  
-  .darom-timeline-item {
-    width: 100%;
-    padding-left: 70px;
-    padding-right: 0;
-  }
-  
-  .darom-timeline-item:nth-child(even) {
-    left: 0;
-  }
-  
-  .darom-timeline-icon {
-    left: 0;
-  }
-  
-  .darom-problem-card {
-    text-align: center;
-  }
-  
-  .darom-problem-icon {
-    display: block;
-    margin: 0 auto 0.5rem;
-  }
+.suelos-page .darom-cta-button.dark:hover {
+  background-color: #000000;
+  border-color: #000000;
+  transform: translateY(-2px);
+  box-shadow: var(--suelos-shadow-md);
+  color: var(--suelos-light);
 }
 
-@media (max-width: 576px) {
-  .darom-hero-content h1 {
-    font-size: 2rem;
-  }
-  
-  .darom-hero-content p,
-  .darom-hero-content li {
-    font-size: 1rem;
-  }
-  
-  .darom-cta-button {
-    padding: 10px 20px;
-    font-size: 1rem;
-  }
-  
-  .darom-section-title {
-    font-size: 1.8rem;
-  }
+/* --------------------------------------------------------
+   SECCIONES Y TÍTULOS
+   -------------------------------------------------------- */
+.suelos-page .darom-section-dark {
+  background-color: var(--suelos-black);
+  color: var(--suelos-light);
 }
-/* Estilos para el carrusel de empresas */
-.suppliers-carousel-container {
+
+.suelos-page .darom-section-light {
+  background-color: var(--suelos-light);
+}
+
+.suelos-page .darom-section-gray {
+  background-color: var(--suelos-gray-bg);
+}
+
+.suelos-page .darom-section-title {
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------
+   TARJETAS (RIESGOS, FLOTA, GARANTÍAS, PAQUETES, RESEÑAS)
+   -------------------------------------------------------- */
+.suelos-page .darom-problem-card {
+  border-radius: var(--suelos-radius);
+  transition: var(--suelos-transition);
+}
+
+.suelos-page .darom-problem-card:hover {
+  background-color: rgba(227, 6, 19, 0.16) !important;
+  transform: translateY(-3px);
+}
+
+.suelos-page .darom-card {
+  border-radius: var(--suelos-radius);
+  transition: var(--suelos-transition);
+}
+
+.suelos-page .darom-card-danger {
+  border-top: 4px solid var(--suelos-red) !important;
+}
+
+.suelos-page .darom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--suelos-shadow-md) !important;
+}
+
+.suelos-page .darom-card-icon {
+  color: var(--suelos-red);
+}
+
+.suelos-page .darom-package-card {
+  transition: var(--suelos-transition);
+}
+
+.suelos-page .darom-package-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--suelos-shadow-md) !important;
+}
+
+.suelos-page .darom-testimonial-card {
+  border-left: 4px solid var(--suelos-red) !important;
+  transition: var(--suelos-transition);
+}
+
+/* --------------------------------------------------------
+   TABLA NORMATIVA IRAM / CIRSOC Y ACORDEÓN DE FAQS
+   -------------------------------------------------------- */
+.suelos-page .table th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.suelos-page .table td {
+  vertical-align: middle;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.suelos-page .accordion-button:not(.collapsed) {
+  background-color: rgba(227, 6, 19, 0.08);
+  color: var(--suelos-red-dark);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
+}
+
+.suelos-page .accordion-button:focus {
+  border-color: rgba(227, 6, 19, 0.35);
+  box-shadow: 0 0 0 0.2rem rgba(227, 6, 19, 0.15);
+}
+
+/* --------------------------------------------------------
+   CARRUSELES DE MARCAS Y TESTIMONIOS (ENCAPSULADOS)
+   -------------------------------------------------------- */
+.suelos-page .suppliers-carousel-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px 0;
+  padding: 10px 0;
 }
 
-.supplier-card {
-  background: white;
-  border-radius: 10px;
-  padding: 25px;
-  margin: 0 10px;
-  height: 150px;
+.suelos-page .supplier-card {
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
+  transition: var(--suelos-transition);
 }
 
-.supplier-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+.suelos-page .supplier-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--suelos-shadow-sm) !important;
 }
 
-.supplier-logo {
-  max-height: 80px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
+.suelos-page .supplier-logo {
   filter: grayscale(100%);
   opacity: 0.8;
-  transition: all 0.3s ease;
+  transition: var(--suelos-transition);
 }
 
-.supplier-card:hover .supplier-logo {
+.suelos-page .supplier-card:hover .supplier-logo {
   filter: grayscale(0%);
   opacity: 1;
   transform: scale(1.05);
 }
 
-/* Versión móvil */
-@media (max-width: 767px) {
-  .supplier-card {
-    height: 120px;
-    padding: 15px;
-  }
-  
-  .supplier-logo {
-    max-height: 60px;
-  }
-}
-
-/* Controles del carrusel */
-.carousel-control-prev,
-.carousel-control-next {
-  width: 40px;
-  height: 40px;
-  background-color: rgba(220, 53, 69, 0.9);
+.suelos-page .carousel-control-prev,
+.suelos-page .carousel-control-next {
+  width: 38px;
+  height: 38px;
+  background-color: rgba(227, 6, 19, 0.9);
   border-radius: 50%;
   top: 50%;
   transform: translateY(-50%);
+  opacity: 0.85;
+  transition: var(--suelos-transition);
+}
+
+.suelos-page .carousel-control-prev:hover,
+.suelos-page .carousel-control-next:hover {
   opacity: 1;
 }
 
-.carousel-control-prev {
-  left: -20px;
+.suelos-page .carousel-control-prev {
+  left: 8px;
 }
 
-.carousel-control-next {
-  right: -20px;
+.suelos-page .carousel-control-next {
+  right: 8px;
 }
 
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-  width: 20px;
-  height: 20px;
+.suelos-page .carousel-control-prev-icon,
+.suelos-page .carousel-control-next-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* --------------------------------------------------------
+   RESPONSIVE MÓVIL Y ACCESIBILIDAD
+   -------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .suelos-page .darom-hero-section {
+    min-height: auto;
+  }
+
+  .suelos-page .darom-hero-overlay {
+    padding: 3rem 0 3.25rem;
+  }
+
+  .suelos-page .supplier-card {
+    height: 76px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .suelos-page .darom-hero-section .darom-cta-button,
+  .suelos-page .darom-hero-section .btn-outline-light {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (hover: none) {
+  .suelos-page .darom-card:hover,
+  .suelos-page .darom-package-card:hover,
+  .suelos-page .darom-problem-card:hover,
+  .suelos-page .supplier-card:hover,
+  .suelos-page .darom-cta-button:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suelos-page *,
+  .suelos-page *::before,
+  .suelos-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

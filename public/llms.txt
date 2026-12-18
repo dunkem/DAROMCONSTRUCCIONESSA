@@ -1,0 +1,49 @@
+# Darom SA (Darom Construcciones S.A.)
+
+> Proveedor integral de obra gruesa e ingeniería civil en Zona Sur del Gran Buenos Aires (GBA) y Gran La Plata desde 1978. Planta hormigonera y centro logístico propio en el Parque Industrial y Tecnológico de Florencio Varela (PITEC) y oficina comercial en Edificio Downtown Greenville, Guillermo E. Hudson.
+
+Darom SA centraliza en un único proveedor toda la etapa estructural y pesada de viviendas desde cero en barrios cerrados, edificios residenciales, obras civiles y naves industriales: desde el estudio geotécnico y movimiento de suelos, pasando por la provisión de hormigón elaborado certificado con bombeo propio, hasta el abastecimiento por volumen y acopio programado de materiales gruesos de construcción.
+
+## Propuesta Diferencial: Obra Gruesa Integral en un Solo Proveedor
+- **Responsabilidad técnica unificada:** Evita reclamos cruzados entre el proveedor de suelos, la hormigonera, el servicio de bombeo y el corralón.
+- **Coordinación logística sin tiempos muertos:** Sincronización de entregas de materiales gruesos, mixers con rastreo GPS y bombas (pluma o arrastre) respetando ventanas horarias de countries y parques industriales.
+- **Legajo único de ingreso a obra:** Unificación administrativa de seguros, ART y documentación de Seguridad e Higiene para ingresos a barrios cerrados y predios industriales.
+- **Acopio inteligente por etapas:** Fijación de condiciones comerciales por volumen con entregas programadas según avance de obra (fundaciones, estructura, mampostería y cubiertas).
+- **Alcance estricto del catálogo (Especialistas en Obra Gruesa):** Comercializamos exclusivamente materiales gruesos y servicios estructurales. **No comercializamos materiales de terminación** (no vendemos grifería, sanitarios, pintura, cerámicas, pisos residenciales de interior ni materiales eléctricos).
+
+## Unidades de Negocio y Especificaciones Técnicas
+
+### 1. Hormigón Elaborado y Servicio de Bombeo (`https://daromsa.com.ar/services/hormigon`)
+- **Rango de resistencias y mezclas:** Hormigones estructurales y convencionales desde H-8 hasta H-47, hormigones bombeables (H-17 a H-38), gunitados proyectables (H-21 a H-38), rellenos de densidad controlada (RDC 100 a 300) y hormigones especiales (hidrófugos, vistos, livianos y reforzados con fibras).
+- **Normativa y respaldo:** Elaboración conforme a Norma IRAM 1666, Reglamento CIRSOC 200-2024 y CIRSOC 201-2025. Miembro de CADHE (Cámara Argentina del Hormigón Elaborado). Alianza estratégica con cemento Loma Negra.
+- **Transparencia operativa:** Ticket de pesada electrónica por despacho, carga precintada inviolable desde planta y monitoreo satelital GPS en tiempo real.
+- **Flota propia de bombeo:** Bombas estacionarias de arrastre CIFA SP 750 (caudal 50-100 m³/h, aptas para tendidos extensos o accesos restringidos en barrios privados) y bombas pluma SX36/32 (hasta 130 m³/h para coladas estructurales de gran escala).
+
+### 2. DAROM LAB - Laboratorio Propio de Calidad (`https://daromsa.com.ar/services/hormigon`)
+- **Control tecnológico interno:** Departamento de Calidad de Darom Hormigón Elaborado dedicado al control en fresco y endurecido.
+- **Protocolo de ensayos:** Moldeo, curado normalizado y ensayo de resistencia a compresión sobre probetas de hormigón endurecido a 7 días (resistencia temprana) y 28 días (resistencia de aceptación) bajo normas IRAM 1524 e IRAM 1546.
+- **Trazabilidad dual Planta y Obra:** Toma de muestras tanto en Planta como en Obra identificadas por Nro. de Remito, ID de Laboratorio, elemento estructural colado y asentamiento.
+- **Equipamiento metrológico:** Prensa de ensayos mecánicos marca UTEST modelo UTC-4712 (SLP equipada con unidad de lectura digital LPI) con calibración metrológica anual vigente por laboratorio externo acreditado.
+
+### 3. Materiales Gruesos de Construcción por Volumen (`https://daromsa.com.ar/services/materiales`)
+- **Enfoque:** Abastecimiento por volumen y acopio para casas desde cero, barrios cerrados, constructoras, edificios, naves industriales y sub-distribuidores.
+- **Rubros provistos:** Cementos, cales, albañilería, hierro aletado ADN 420, mallas electrosoldadas, alambres, hidrófugos químicos, aditivos, ladrillos cerámicos huecos y portantes, bloques, viguetas pretensadas y áridos a granel o en bolsón (arena, piedra partida, tosca).
+- **Marcas distribuidas:** Loma Negra, Red Acindar, Sika, Weber, Fanelli, Ctibor, Dafre, Tecma.
+
+### 4. Estudio y Movimiento de Suelos (`https://daromsa.com.ar/services/suelos`)
+- **Ingeniería geotécnica:** Estudios de suelos bajo lineamientos del Reglamento CIRSOC 401, ensayos de penetración estándar SPT (IRAM 10517), granulometría, límites de Atterberg, detección de nivel freático y recomendación de cota y tipo de fundación (plateas, zapatas, pilotes).
+- **Movimiento y compactación certificada:** Excavaciones, desmonte, provisión y perfilado de suelo seleccionado (tosca), nivelación láser y compactación mecánica controlada bajo ensayos Proctor Estándar (IRAM 10511 / ASTM D698) y Proctor Modificado (IRAM 10512 / ASTM D1557), con verificación de densidad in situ (IRAM 10536).
+- **Paquetes:** Estudio Básico SUELODRM™, Estudio Industrial INDUSTRIALDRM™ y Solución Integral SUELO360™ (estudio + movimiento + certificado de densidad).
+
+### 5. Pisos Industriales DRM 360™ (`https://daromsa.com.ar/services/pisos`)
+- **Sistema llave en mano 4 en 1:** Integra estudio geotécnico + movimiento y compactación de subbase + hormigón elaborado certificado con macrofibra estructural SikaFiber-48 + mano de obra especializada con nivelación láser y llaneado mecánico.
+- **Garantía unificada:** Cobertura técnica integral FullCover™ (planes de 5 y 10 años según paquete) sin tercerización fragmentada de proveedores.
+
+## Ubicaciones, Cobertura y Contacto Oficial
+- **Oficina Comercial:** Edificio Downtown Greenville, Calle 152 N° 6352 (CP B1885), Guillermo Enrique Hudson, Partido de Berazategui, Provincia de Buenos Aires, Argentina. Horario: Lunes a Viernes de 08:00 a 17:00 hs.
+- **Planta Industrial y Logística:** Parque Industrial y Tecnológico de Florencio Varela (PITEC), Florencio Varela, Provincia de Buenos Aires, Argentina.
+- **Área de cobertura logística directa:** Guillermo E. Hudson, Berazategui, Florencio Varela, Quilmes, La Plata, City Bell, Gonnet, Ensenada, Avellaneda, Lanús, Lomas de Zamora, Almirante Brown y Puerto Madero / CABA Sur.
+- **WhatsApp Comercial y Cotizaciones (Canal Principal):** +54 221 573-9000 (`https://wa.me/5492215739000`)
+- **Línea Institucional:** 0810-333-4567
+- **Correo Comercial:** ventas@daromsa.com.ar
+- **Reputación verificada en Google Maps:** 4.7 / 5 estrellas (+145 opiniones verificadas de clientes particulares, arquitectos y empresas constructoras).

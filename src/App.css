@@ -1,27 +1,36 @@
-/* Variables CSS */
+/* Variables Globales Institucionales - Darom SA */
 :root {
-    --primary-color: #e63946;
-    --primary-dark: #c1121f;
-    --dark-color: #000000;
+    --primary-color: #e30613;
+    --primary-dark: #b8040f;
+    --dark-color: #0d0d0d;
     --light-color: #ffffff;
-    --accent-color: #457b9d;
     --whatsapp-color: #25d366;
     --whatsapp-hover: #128c7e;
-    --text-color: #333;
+    --text-color: #212529;
     --text-light: #f8f9fa;
-    --border-radius: 4px;
-    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --transition: all 0.3s ease;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    --transition: all 0.25s ease;
+    --navbar-height: 72px;
+    --navbar-height-mobile: 62px;
 }
 
-/* Estilos Generales */
+/* Base Global y Compensación de Anclas para Navbar Fija */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-height) + 12px);
+}
+
 body {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--text-color);
     line-height: 1.6;
     margin: 0;
     padding: 0;
     background-color: var(--light-color);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 .app-container {
@@ -32,49 +41,55 @@ body {
 
 .main-content {
     flex: 1;
-    padding-top: 80px;
+    padding-top: var(--navbar-height);
 }
 
-/* Navbar */
+/* --------------------------------------------------------
+   NAVBAR INSTITUCIONAL
+   -------------------------------------------------------- */
 .navbar-custom {
     background-color: var(--dark-color) !important;
+    border-bottom: 2px solid rgba(227, 6, 19, 0.75);
     box-shadow: var(--box-shadow);
-    padding: 0.5rem 1rem;
+    min-height: var(--navbar-height);
+    padding: 0.45rem 1rem;
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
-    z-index: 1000;
+    z-index: 1030;
 }
 
 .navbar-logo {
-    height: 50px;
+    height: 48px;
+    width: auto;
     transition: var(--transition);
 }
 
 .navbar-logo:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
-/* Items del Navbar */
 .nav-item-custom {
     color: var(--light-color) !important;
     font-weight: 600;
-    padding: 0.5rem 1rem !important;
-    margin: 0 0.5rem !important;
+    padding: 0.5rem 0.9rem !important;
+    margin: 0 0.35rem !important;
     transition: var(--transition);
     text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
+    font-size: 0.84rem;
+    letter-spacing: 0.06em;
     white-space: nowrap;
     text-align: center;
 }
 
 .nav-item-custom:hover,
-.nav-item-custom:focus {
+.nav-item-custom:focus,
+.nav-item-custom.active {
     color: var(--primary-color) !important;
 }
 
-/* Hamburguesa Blanca */
+/* Botón Hamburguesa Blanco */
 .custom-toggler {
     border: none;
     padding: 0.5rem;
@@ -103,11 +118,11 @@ body {
 }
 
 .custom-toggler .navbar-toggler-icon::before {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
 }
 
 .custom-toggler .navbar-toggler-icon::after {
-    transform: translateY(8px);
+    transform: translateY(7px);
 }
 
 .custom-toggler[aria-expanded="true"] .navbar-toggler-icon {
@@ -128,11 +143,11 @@ body {
     box-shadow: none;
 }
 
-/* Contenedor de Redes y Carrito */
+/* Redes Sociales y Carrito en Navbar */
 .navbar-extra {
     display: flex;
     align-items: center;
-    margin-left: 1rem;
+    margin-left: 0.75rem;
     gap: 0.5rem;
 }
 
@@ -142,14 +157,13 @@ body {
     gap: 0.5rem;
 }
 
-/* Iconos Sociales */
 .social-link {
     padding: 0.25rem !important;
 }
 
 .social-icon {
     color: var(--light-color);
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     transition: var(--transition);
 }
 
@@ -158,11 +172,11 @@ body {
     transform: scale(1.1);
 }
 
-/* Carrito */
+/* Dropdown de Lista de Cotización */
 .cart-dropdown .dropdown-toggle {
     color: var(--light-color) !important;
-    font-size: 1.3rem;
-    padding: 0.25rem 0.75rem !important;
+    font-size: 1.25rem;
+    padding: 0.25rem 0.65rem !important;
     display: flex;
     align-items: center;
 }
@@ -172,164 +186,215 @@ body {
 }
 
 .cart-dropdown .dropdown-menu {
-    background-color: var(--dark-color);
-    border: none;
+    background-color: #161616;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow: var(--box-shadow);
-    min-width: 250px;
+    min-width: 260px;
+    right: 0;
+    left: auto;
 }
 
 .cart-dropdown .dropdown-item {
     color: var(--light-color);
-    padding: 0.5rem 1rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
 }
 
 .cart-dropdown .dropdown-item:hover,
 .cart-dropdown .dropdown-item:focus {
     background-color: var(--primary-color);
-    color: white;
+    color: var(--light-color);
 }
 
 .cart-badge {
     background-color: var(--primary-color);
-    color: white;
-    border-radius: 50%;
-    padding: 0.15rem 0.4rem;
+    color: var(--light-color);
+    border-radius: 50rem;
+    padding: 0.12rem 0.42rem;
     font-size: 0.7rem;
-    margin-left: 0.3rem;
+    font-weight: 700;
+    margin-left: 0.25rem;
     position: relative;
     top: -8px;
 }
 
-/* Botones Flotantes */
+/* --------------------------------------------------------
+   BOTONES FLOTANTES GLOBALES
+   -------------------------------------------------------- */
 .whatsapp-float {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
-    width: 60px;
-    height: 60px;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
     background-color: var(--whatsapp-color);
-    color: white;
+    color: var(--light-color);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--box-shadow);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     transition: var(--transition);
-    z-index: 999;
+    z-index: 1020;
+    text-decoration: none;
 }
 
 .whatsapp-float:hover {
     background-color: var(--whatsapp-hover);
-    transform: scale(1.1);
+    color: var(--light-color);
+    transform: scale(1.08);
 }
 
 .whatsapp-icon {
-    font-size: 2rem;
+    font-size: 1.9rem;
 }
 
 .scroll-to-top {
     position: fixed;
-    bottom: 30px;
-    left: 30px;
-    width: 50px;
-    height: 50px;
+    bottom: 24px;
+    left: 24px;
+    width: 46px;
+    height: 46px;
     background-color: var(--primary-color);
-    color: white;
+    color: var(--light-color);
     border: none;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: var(--box-shadow);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
     transition: var(--transition);
-    z-index: 999;
+    z-index: 1020;
     cursor: pointer;
 }
 
 .scroll-to-top:hover {
     background-color: var(--primary-dark);
-    transform: scale(1.1);
+    color: var(--light-color);
+    transform: translateY(-3px);
 }
 
-/* Responsive */
+/* Accesibilidad teclado */
+.navbar-custom a:focus-visible,
+.whatsapp-float:focus-visible,
+.scroll-to-top:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------
+   RESPONSIVE
+   -------------------------------------------------------- */
 @media (max-width: 1200px) {
     .nav-item-custom {
-        padding: 0.5rem 0.7rem !important;
-        font-size: 0.8rem;
-        margin: 0 0.3rem !important;
+        padding: 0.45rem 0.65rem !important;
+        font-size: 0.78rem;
+        margin: 0 0.2rem !important;
     }
-    
+
     .navbar-extra {
         margin-left: 0.5rem;
-        gap: 0.3rem;
+        gap: 0.35rem;
     }
-    
+
     .social-icon {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
     }
-    
+
     .cart-dropdown .dropdown-toggle {
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         padding: 0.2rem 0.5rem !important;
     }
 }
 
-@media (max-width: 992px) {
+@media (max-width: 991.98px) {
     .navbar-nav {
-        padding: 1rem 0;
+        padding: 0.85rem 0;
     }
-    
+
     .nav-item-custom {
-        margin: 0.5rem 0 !important;
-        padding: 0.5rem 1rem !important;
+        margin: 0.35rem 0 !important;
+        padding: 0.55rem 1rem !important;
     }
-    
+
     .navbar-extra {
         margin: 0;
-        padding: 1rem 0;
-        border-top: 1px solid rgba(255,255,255,0.1);
+        padding: 0.85rem 0 0.35rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
         justify-content: center;
         width: 100%;
         gap: 1rem;
     }
-    
+
     .social-links {
         gap: 1rem;
     }
-    
+
     .social-icon {
-        font-size: 1.5rem;
+        font-size: 1.35rem;
     }
-    
+
     .cart-dropdown .dropdown-toggle {
-        font-size: 1.5rem;
+        font-size: 1.35rem;
+    }
+
+    .cart-dropdown .dropdown-menu {
+        position: static !important;
+        margin: 0.5rem auto 0;
+        text-align: center;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
+    html {
+        scroll-padding-top: calc(var(--navbar-height-mobile) + 10px);
+    }
+
+    .navbar-custom {
+        min-height: var(--navbar-height-mobile);
+    }
+
     .navbar-logo {
         height: 40px;
     }
-    
+
     .main-content {
-        padding-top: 70px;
+        padding-top: var(--navbar-height-mobile);
     }
-    
+
     .nav-item-custom {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
     }
-    
+
     .whatsapp-float {
-        bottom: 20px;
-        right: 20px;
-        width: 50px;
-        height: 50px;
+        bottom: 18px;
+        right: 18px;
+        width: 52px;
+        height: 52px;
     }
-    
+
+    .whatsapp-icon {
+        font-size: 1.65rem;
+    }
+
     .scroll-to-top {
-        bottom: 20px;
-        left: 20px;
-        width: 40px;
-        height: 40px;
+        bottom: 18px;
+        left: 18px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .navbar-logo,
+    .nav-item-custom,
+    .social-icon,
+    .whatsapp-float,
+    .scroll-to-top {
+        transition: none;
     }
 }

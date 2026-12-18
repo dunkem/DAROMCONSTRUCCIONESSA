@@ -11,34 +11,39 @@
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-  <!-- Color corporativo para la barra de navegación en móviles -->
   <meta name="theme-color" content="#E30613">
   
-  <!-- SEO Fallback (React Helmet sobreescribirá esto después) -->
-  <meta name="description" content="Darom SA - Líder en hormigón elaborado, materiales de construcción, pisos industriales, estudio y movimiento de suelos en Buenos Aires. Calidad garantizada desde 1978.">
-  <meta name="keywords" content="hormigón elaborado, materiales construcción, pisos industriales, estudio y movimiento de suelos, construcción en zona sur de Buenos Aires, Darom SA">
-  <meta name="author" content="Darom SA">
-  <meta name="robots" content="index, follow">
-  <title>Darom SA | Soluciones Integrales en Construcción</title>
+  <!-- SEO Base (Sincronizado con React Helmet y Pre-renderizado) -->
+  <title data-react-helmet="true">Darom SA | Hormigón Elaborado, Suelos, Pisos Industriales y Materiales en Zona Sur</title>
+  <meta name="description" content="Proveedor integral de obra gruesa en Zona Sur GBA y La Plata desde 1978: hormigón elaborado certificado (DAROM LAB), bombeo, estudio y movimiento de suelos, pisos industriales DRM 360™ y materiales por volumen." data-react-helmet="true">
+  <meta name="keywords" content="hormigón elaborado zona sur, materiales gruesos construcción, acopio materiales obra, estudio y movimiento de suelos, pisos industriales, Darom SA, Hudson, Florencio Varela, Berazategui, Quilmes, La Plata" data-react-helmet="true">
+  <meta name="author" content="Darom Construcciones S.A.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
-  <!-- Open Graph / Social Media Fallback -->
+  <!-- Señales Geográficas Locales (Hudson / Florencio Varela - Buenos Aires) -->
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Guillermo Enrique Hudson, Berazategui, Florencio Varela, Buenos Aires">
+
+  <!-- Descubrimiento directo para Agentes de IA y LLMs -->
+  <link rel="alternate" type="text/plain" href="https://daromsa.com.ar/llms.txt" title="Información técnica y comercial estructurada de Darom SA para motores de IA">
+
+  <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Darom SA | Especialistas en Hormigón y Construcción">
-  <meta property="og:description" content="Soluciones integrales en construcción desde 1978. Hormigón elaborado, materiales, pisos industriales y movimiento de suelos.">
-  <meta property="og:image" content="https://daromsa.com.ar/images/og-image.jpg">
+  <meta property="og:title" content="Darom SA | Tu Obra Gruesa Completa en un Solo Proveedor">
+  <meta property="og:description" content="Desde 1978 en Zona Sur GBA: Estudio y movimiento de suelos, hormigón elaborado certificado (CIRSOC 200-2024), bombeo, pisos industriales y materiales gruesos por volumen.">
+  <meta property="og:image" content="https://daromsa.com.ar/portadaplumamixer.jpg">
   <meta property="og:url" content="https://daromsa.com.ar/">
   <meta property="og:site_name" content="Darom SA">
   <meta property="og:locale" content="es_AR">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Darom SA | Especialistas en Hormigón y Construcción">
-  <meta name="twitter:description" content="Soluciones integrales en construcción desde 1978. Hormigón elaborado, materiales, pisos industriales y movimiento de suelos.">
-  <meta name="twitter:image" content="https://daromsa.com.ar/images/twitter-image.jpg">
+  <meta name="twitter:title" content="Darom SA | Hormigón Elaborado, Suelos y Materiales en Zona Sur">
+  <meta name="twitter:description" content="Obra gruesa integral desde cota cero hasta estructura con planta propia en PITEC Florencio Varela y atención comercial en Downtown Greenville Hudson.">
+  <meta name="twitter:image" content="https://daromsa.com.ar/portadaplumamixer.jpg">
 
-  <!-- Canonical URL Fallback -->
-  <link rel="canonical" href="https://daromsa.com.ar/" />
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://daromsa.com.ar/" data-react-helmet="true" />
 
   <!-- Favicon -->
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -46,12 +51,11 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Preload y preconnect optimizados para Google Fonts -->
+  <!-- Preload y preconnect optimizados -->
   <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <!-- Carga diferida (Lazy Load) de tipografías -->
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" as="style">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" media="print" onload="this.media='all'">
   <noscript>
@@ -63,17 +67,26 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P39X43LH"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
-  
-  <noscript>
-    <div style="background-color: #E30613; color: white; padding: 20px; text-align: center; font-family: sans-serif;">
-      <h1>JavaScript Requerido</h1>
-      <p>Para una experiencia óptima y poder visualizar nuestros productos, por favor habilita JavaScript en tu navegador.</p>
-    </div>
-  </noscript>
+
+  <!-- Plantilla estática oculta para que Netlify Forms registre todos los campos de React y atribución -->
+  <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="text" name="bot-field" />
+    <input type="text" name="name" />
+    <input type="tel" name="phone" />
+    <input type="email" name="email" />
+    <input type="text" name="locality" />
+    <select name="project_type"></select>
+    <textarea name="message"></textarea>
+    <input type="hidden" name="gclid" />
+    <input type="hidden" name="fbclid" />
+    <input type="hidden" name="utm_source" />
+    <input type="hidden" name="utm_medium" />
+    <input type="hidden" name="utm_campaign" />
+    <input type="hidden" name="utm_term" />
+    <input type="hidden" name="utm_content" />
+    <input type="hidden" name="landing_page" />
+  </form>
 
   <div id="root"></div>
-  
-  <!-- Nota: El Schema.org (JSON-LD) fue removido de aquí porque React Helmet 
-       se encarga de inyectarlo dinámicamente desde App.js y otros componentes -->
 </body>
 </html>

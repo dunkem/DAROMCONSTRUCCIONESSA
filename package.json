@@ -2,7 +2,7 @@
   "name": "daromsa",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://www.daromsa.com.ar",
+  "homepage": "https://daromsa.com.ar",
   "author": "Dtecno",
   "dependencies": {
     "@testing-library/jest-dom": "^5.17.0",
@@ -25,6 +25,7 @@
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node scripts/prerender-routes.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },

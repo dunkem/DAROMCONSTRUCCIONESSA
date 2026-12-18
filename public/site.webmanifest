@@ -1,13 +1,16 @@
 {
+  "id": "/",
   "short_name": "Darom SA",
-  "name": "Darom SA - Hormigón, Pisos y Materiales",
-  "description": "Aplicación de Darom SA para acceder a productos y servicios de hormigón elaborado y materiales de construcción en Zona Sur.",
+  "name": "Darom SA | Hormigón, Suelos, Pisos y Materiales",
+  "description": "Proveedor integral de obra gruesa en Zona Sur GBA y La Plata: hormigón elaborado, bombeo, estudio y movimiento de suelos, pisos industriales y materiales por volumen.",
   "lang": "es-AR",
   "start_url": "/?utm_source=pwa",
+  "scope": "/",
   "display": "standalone",
   "theme_color": "#E30613",
   "background_color": "#ffffff",
-  "orientation": "portrait-primary",
+  "orientation": "any",
+  "categories": ["business", "productivity"],
   "icons": [
     {
       "src": "/favicon.ico",
@@ -18,13 +21,13 @@
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "/apple-touch-icon.png",

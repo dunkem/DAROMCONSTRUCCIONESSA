@@ -1,235 +1,260 @@
-:root {
-    --primary-color: #e63946;
-    --primary-light: #f8a5a5;
-    --dark-color: #212529;
-    --light-color: #ffffff;
-    --text-color: #333333;
-    --light-gray: #f8f9fa;
-    --border-color: #dee2e6;
-    --transition: all 0.3s ease;
-}
-
-/* Sección de contacto */
+/* Contact.css - Encapsulado bajo .contact-section (Paleta Institucional Rojo, Negro y Blanco) */
 .contact-section {
-    padding: 5rem 0;
-    background-color: var(--light-gray);
+    --contact-red: #e30613;
+    --contact-red-dark: #b8040f;
+    --contact-black: #141414;
+    --contact-dark: #212529;
+    --contact-light: #ffffff;
+    --contact-text: #333333;
+    --contact-gray-bg: #f8f9fa;
+    --contact-border: #dee2e6;
+    --contact-transition: all 0.25s ease;
+
+    padding: 4.5rem 0;
+    background-color: var(--contact-gray-bg);
+    font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.section-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--dark-color);
+/* Títulos de cabecera */
+.contact-section .section-title {
+    font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+    font-weight: 800;
+    color: var(--contact-black);
     text-align: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
-.section-subtitle {
-    color: var(--dark-color);
+.contact-section .section-subtitle {
+    color: #495057;
     text-align: center;
-    margin-bottom: 3rem;
-    font-size: 1.1rem;
+    max-width: 760px;
+    margin: 0 auto 2.75rem;
+    font-size: 1.08rem;
+    line-height: 1.6;
 }
 
 /* Contenedor principal */
-.contact-content {
-    background: var(--light-color);
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+.contact-section .contact-content {
+    background: var(--contact-light);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.07);
+    border: 1px solid rgba(0, 0, 0, 0.06);
     overflow: hidden;
 }
 
-/* Formulario */
-.contact-form-col {
-    padding: 3rem;
-    border-right: 1px solid var(--border-color);
+/* Columna de Formulario */
+.contact-section .contact-form-col {
+    padding: 2.75rem;
+    border-right: 1px solid var(--contact-border);
 }
 
-.form-label {
+.contact-section .form-label {
     font-weight: 600;
-    color: var(--dark-color);
+    font-size: 0.92rem;
+    color: var(--contact-dark);
+    margin-bottom: 0.4rem;
 }
 
-.form-control {
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border-color);
+.contact-section .form-control,
+.contact-section .form-select {
+    padding: 0.7rem 0.95rem;
+    border: 1px solid var(--contact-border);
     border-radius: 8px;
-    transition: var(--transition);
+    transition: var(--contact-transition);
+    color: var(--contact-dark);
 }
 
-.form-control:focus {
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.25rem rgba(230, 57, 70, 0.25);
+.contact-section .form-control:focus,
+.contact-section .form-select:focus {
+    border-color: var(--contact-red);
+    box-shadow: 0 0 0 0.2rem rgba(227, 6, 19, 0.18);
 }
 
-.submit-btn {
-    background-color: var(--primary-color);
-    border: none;
-    padding: 0.75rem 2rem;
-    font-weight: 600;
-    width: 100%;
-    transition: var(--transition);
+.contact-section .submit-btn {
+    background-color: var(--contact-red);
+    border: 2px solid var(--contact-red);
+    color: var(--contact-light);
+    border-radius: 10px;
+    letter-spacing: 0.04em;
+    transition: var(--contact-transition);
 }
 
-.submit-btn:hover {
-    background-color: var(--dark-color);
+.contact-section .submit-btn:hover,
+.contact-section .submit-btn:focus {
+    background-color: var(--contact-red-dark);
+    border-color: var(--contact-red-dark);
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(227, 6, 19, 0.25);
 }
 
-/* Información de contacto */
-.contact-info-col {
-    padding: 3rem;
+/* Columna de Canales Oficiales */
+.contact-section .contact-info-col {
+    padding: 2.75rem;
     display: flex;
     flex-direction: column;
 }
 
-.contact-info-card {
+.contact-section .contact-info-card {
     margin-bottom: 2rem;
 }
 
-.info-title {
-    font-size: 1.75rem;
-    color: var(--dark-color);
+.contact-section .info-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--contact-black);
     margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.6rem;
+    border-bottom: 3px solid var(--contact-red);
 }
 
-.contact-method {
+.contact-section .contact-method {
     display: flex;
     align-items: flex-start;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
-.contact-icon {
-    color: var(--primary-color);
-    font-size: 1.5rem;
-    margin-right: 1rem;
-    margin-top: 0.25rem;
+.contact-section .contact-icon {
+    color: var(--contact-red);
+    font-size: 1.35rem;
+    margin-right: 0.95rem;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
 }
 
-.contact-method h4 {
-    font-size: 1.1rem;
-    color: var(--dark-color);
-    margin-bottom: 0.5rem;
+.contact-section .contact-method h3,
+.contact-section .contact-method h4 {
+    color: var(--contact-dark);
+    margin-bottom: 0.35rem;
 }
 
-.contact-method a {
-    color: var(--text-color);
+.contact-section .contact-method a {
+    color: var(--contact-text);
     text-decoration: none;
-    transition: var(--transition);
+    transition: var(--contact-transition);
 }
 
-.contact-method a:hover {
-    color: var(--primary-color);
+.contact-section .contact-method a:hover {
+    color: var(--contact-red);
+    text-decoration: underline;
 }
 
-.emails-list {
+.contact-section .emails-list {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
+    font-size: 0.95rem;
 }
 
-.email-item {
+.contact-section .email-item {
     display: flex;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.4rem;
 }
 
-.email-item span {
+.contact-section .email-item span {
     font-weight: 600;
+    color: var(--contact-dark);
 }
 
-/* Mapas */
-.maps-row {
+/* Tarjetas de Mapas (Hudson y PITEC Varela) */
+.contact-section .maps-row {
     margin-top: auto;
 }
 
-.location-card {
-    background: var(--light-color);
-    border-radius: 8px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-    padding: 1.5rem;
+.contact-section .location-card {
+    background: var(--contact-light);
+    border-radius: 10px;
+    border: 1px solid var(--contact-border);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    padding: 1.15rem;
     height: 100%;
+    display: flex;
+    flex-direction: column;
 }
 
-.location-header {
+.contact-section .location-header {
     display: flex;
     align-items: center;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
 }
 
-.location-icon {
-    color: var(--primary-color);
+.contact-section .location-icon {
+    color: var(--contact-red);
     margin-right: 0.5rem;
-    font-size: 1.25rem;
+    font-size: 1.15rem;
+    flex-shrink: 0;
 }
 
-.location-card h5 {
-    font-size: 1.1rem;
-    color: var(--dark-color);
+.contact-section .location-card h5 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--contact-black);
     margin: 0;
 }
 
-.location-address {
-    color: var(--text-color);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
+.contact-section .location-address {
+    color: #495057;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    margin-bottom: 0.9rem;
+    flex-grow: 1;
 }
 
-.map-wrapper {
+.contact-section .map-wrapper {
     position: relative;
-    padding-bottom: 75%; /* Relación aspecto 4:3 */
+    padding-bottom: 72%;
     height: 0;
     overflow: hidden;
     border-radius: 8px;
+    background-color: #e9ecef;
 }
 
-.location-map {
+.contact-section .location-map {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     border: none;
 }
 
 /* Responsive */
-@media (max-width: 992px) {
-    .contact-form-col {
+@media (max-width: 991.98px) {
+    .contact-section .contact-form-col {
         border-right: none;
-        border-bottom: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--contact-border);
     }
-    
-    .contact-info-col {
+
+    .contact-section .contact-info-col {
         padding-top: 2rem;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767.98px) {
     .contact-section {
         padding: 3rem 0;
     }
-    
-    .section-title {
-        font-size: 2rem;
+
+    .contact-section .contact-form-col,
+    .contact-section .contact-info-col {
+        padding: 1.75rem 1.25rem;
     }
-    
-    .contact-form-col,
-    .contact-info-col {
-        padding: 2rem;
-    }
-    
-    .info-title {
-        font-size: 1.5rem;
+
+    .contact-section .info-title {
+        font-size: 1.35rem;
     }
 }
 
-@media (max-width: 576px) {
-    .maps-row {
+@media (max-width: 575.98px) {
+    .contact-section .email-item {
         flex-direction: column;
+        gap: 0.1rem;
     }
-    
-    .email-item {
-        flex-direction: column;
-        gap: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-section *,
+    .contact-section *::before,
+    .contact-section *::after {
+        transition: none !important;
     }
 }

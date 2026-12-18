@@ -1,80 +1,118 @@
-import React, { useEffect, useRef } from 'react';
-import { Container, Button, Row, Col, Carousel } from 'react-bootstrap';
-import { FaWhatsapp, FaGoogle, FaStar } from 'react-icons/fa';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  Container,
+  Button,
+  Row,
+  Col,
+  Carousel,
+  Badge,
+  Table,
+  Accordion
+} from 'react-bootstrap';
+import { Link } from 'react-router-dom';
+import {
+  FaWhatsapp,
+  FaGoogle,
+  FaStar,
+  FaCheck,
+  FaPlay,
+  FaPause,
+  FaShieldAlt,
+  FaArrowRight,
+  FaVials
+} from 'react-icons/fa';
 import { Helmet } from 'react-helmet';
+import {
+  CONTACT_INFO,
+  SEDES,
+  SITE_URL,
+  DAROM_LAB_INFO,
+  ENABLE_ISO_9001_HORMIGON,
+  getWhatsAppUrl,
+  trackLeadConversion
+} from '../config/daromConfig';
 import './Pisos.css';
 
 // --------------------------------------------------------
-// 1. SUB-COMPONENTES PUROS (Afuera de la función principal)
+// 1. SUB-COMPONENTES PUROS
 // --------------------------------------------------------
-const mainPhone = "542215739000";
+const ContactButton = ({
+  text = 'HABLAR CON UN ESPECIALISTA',
+  message = 'Hola Darom SA, estoy interesado en sus soluciones llave en mano de Pisos Industriales DRM 360™. ¿Podrían asesorarme y cotizar mi proyecto?',
+  sourceComponent = 'pisos_cta',
+  variant = 'danger',
+  className = ''
+}) => {
+  const handleClick = () => {
+    trackLeadConversion({
+      service: 'pisos_industriales',
+      sourceComponent,
+      projectType: 'nave_industrial',
+      isIntegralProject: true
+    });
+  };
 
-const ContactButton = ({ text = "HABLA CON UN ASESOR", variant = "danger", className = "" }) => (
-  <Button 
-    href={`https://wa.me/${mainPhone}?text=${encodeURIComponent("Hola Darom SA, estoy interesado en sus soluciones de pisos industriales DRM 360™. ¿Podrían enviarme más información y una cotización personalizada?")}`}  
-    target="_blank"
-    rel="noopener noreferrer"
-    className={`cta-button my-3 fw-bold ${variant} ${className}`}
-  >
-    <FaWhatsapp className="me-2" size={20} /> {text}
-  </Button>
-);
+  return (
+    <Button
+      href={getWhatsAppUrl(message)}
+      onClick={handleClick}
+      target="_blank"
+      rel="noopener noreferrer"
+      variant={variant}
+      className={`cta-button my-2 fw-bold ${variant} ${className}`}
+    >
+      <FaWhatsapp className="me-2" size={20} /> {text}
+    </Button>
+  );
+};
 
-// Pastilla de Google Maps estandarizada
 const GoogleRatingBadge = () => (
   <div className="d-flex justify-content-center w-100 mt-3">
-    <a 
-      href="#reviews" 
-      className="d-inline-flex align-items-center text-decoration-none py-2 px-4 shadow-lg bg-white rounded-pill" 
+    <a
+      href="#reviews"
+      className="d-inline-flex align-items-center text-decoration-none py-2 px-4 shadow-lg bg-white rounded-pill"
       style={{ transition: 'transform 0.2s', width: 'auto', whiteSpace: 'nowrap' }}
-      onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
-      onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
     >
       <FaGoogle className="text-danger me-2" size={20} />
       <div className="d-flex align-items-center mx-2 border-end border-secondary border-opacity-25 pe-3">
-        <span className="fw-bold fs-5 me-1" style={{ color: '#212529' }}>4.7</span>
+        <span className="fw-bold fs-5 me-1" style={{ color: '#212529' }}>
+          {CONTACT_INFO.googleRating}
+        </span>
         <FaStar className="text-warning" size={18} />
       </div>
-      <span className="small ms-2 fw-bold" style={{ color: '#495057' }}>50+ Reseñas Verificadas</span>
+      <span className="small ms-2 fw-bold" style={{ color: '#495057' }}>
+        {CONTACT_INFO.googleReviewsLabel}
+      </span>
     </a>
   </div>
 );
 
-// Micro-componente creado para no repetir el SVG 4 veces en el CTA Final
 const CheckListItem = ({ text }) => (
-  <div className="d-flex align-items-center justify-content-center mb-3">
-    <span className="me-3" style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      width: '24px',
-      height: '24px',
-      borderRadius: '50%',
-      background: 'white',
-      flexShrink: 0
-    }}>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-        <path d="M5 13L9 17L19 7" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
+  <div className="d-flex align-items-center justify-content-center mb-3 text-start">
+    <span
+      className="me-3 bg-white text-dark rounded-circle d-inline-flex align-items-center justify-content-center flex-shrink-0"
+      style={{ width: '24px', height: '24px' }}
+    >
+      <FaCheck size={12} />
     </span>
     <span>{text}</span>
   </div>
 );
 
 // --------------------------------------------------------
-// 2. DATOS ESTÁTICOS (Afuera de la función principal)
+// 2. DATOS TÉCNICOS Y COMERCIALES (GEO / SEO)
 // --------------------------------------------------------
 const suppliers = [
-  { src: '/logolomanegra.png', alt: 'Loma Negra' },
-  { src: '/LOGOSIKA.png', alt: 'Sika' },
+  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra' },
+  { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Fibras y Endurecedores' },
   { src: '/logoacindarofi.png', alt: 'Red Acindar' },
   { src: '/logodafre.jpg', alt: 'Dafre' },
   { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
   { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
   { src: '/logoeleprint.png', alt: 'Eleprint' },
   { src: '/logogoldir.png', alt: 'Goldir' },
-  { src: '/dycasalogo.jpg', alt: 'Ieb Construcciones' },
-  { src: '/logoaubasa.png', alt: 'Aubasa' },
+  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones' },
+  { src: '/logoaubasa.png', alt: 'AUBASA' },
   { src: '/logopfisterer.png', alt: 'Pfisterer' },
   { src: '/logoweber.png', alt: 'Weber' },
   { src: '/logofanelli.png', alt: 'Fanelli' },
@@ -82,199 +120,367 @@ const suppliers = [
 ];
 
 const testimonios = [
-  { text: "Los mejores! Compré todo el hierro, ladrillos y materiales para mi casa. Llené la platea y 3 losas de hormigón con ellos, todo impecable. Destaco la atención, productos y servicio de entrega.", author: "Pablo Laurito" },
-  { text: "Muy buena atención. Eficacia, rapidez y puntualidad en la entrega. Excelente logística para satisfacer las necesidades de sus clientes.", author: "Sebastian Godoy" },
-  { text: "Excelente servicio de atención, entregas sin demoras y seguimiento de pedidos. Respuesta inmediata y asesoramiento técnico especializado.", author: "Grupo Varsovia" },
-  { text: "Cumplieron con los tiempos y lo pactado. Destaco la excelente predisposición y programación impecable de Guillermo.", author: "Laura Scandroglio" },
-  { text: "La atención y comunicación son impecables. Gran predisposición para resolver problemas técnicos. Altamente recomendable.", author: "Arq. De los Santos" },
-  { text: "Excelente atención y predisposición para asesorar en materiales de construcción.", author: "Matias Muchenik" },
-  { text: "Resalto la atención de Aixa: profesional, predispuesta y resolutiva. Muy satisfecho con el servicio.", author: "Manuel Garriga" },
-  { text: "Excelente servicio. Comunicación clara y logística eficiente para obras de gran envergadura.", author: "Claudio Castiglia" },
-  { text: "Los mejores precios y servicio en 20 años. Siempre que puedo, elijo trabajar con ellos por su seriedad.", author: "Emmanuel Bor" },
-  { text: "Atención rápida y soluciones a medida para proyectos arquitectónicos complejos.", author: "Goldir" },
-  { text: "Equipo confiable y detallista. Materiales de primera calidad para estructuras exigentes.", author: "German Luiso" }
+  {
+    text: 'Excelente servicio. Comunicación clara y logística eficiente para obras de gran envergadura.',
+    author: 'Claudio Castiglia',
+    role: 'Obra Industrial / Civil'
+  },
+  {
+    text: 'Excelente servicio de atención, entregas sin demoras y seguimiento de pedidos. Respuesta inmediata y asesoramiento técnico especializado.',
+    author: 'Grupo Varsovia',
+    role: 'Desarrolladora'
+  },
+  {
+    text: 'Muy buena atención. Eficacia, rapidez y puntualidad en la entrega. Excelente logística para satisfacer las necesidades de sus clientes.',
+    author: 'Sebastian Godoy',
+    role: 'Empresa Constructora'
+  },
+  {
+    text: 'Atención rápida y soluciones a medida para proyectos arquitectónicos complejos.',
+    author: 'Goldir',
+    role: 'Constructora'
+  },
+  {
+    text: 'Equipo confiable y detallista. Materiales de primera calidad para estructuras exigentes.',
+    author: 'German Luiso',
+    role: 'Dirección de Obra'
+  },
+  {
+    text: 'La atención y comunicación son impecables. Gran predisposición para resolver problemas técnicos. Altamente recomendable.',
+    author: 'Arq. De los Santos',
+    role: 'Estudio de Arquitectura'
+  },
+  {
+    text: 'Cumplieron con los tiempos y lo pactado. Destaco la excelente predisposición y programación impecable de Guillermo.',
+    author: 'Laura Scandroglio',
+    role: 'Coordinación de Obra'
+  },
+  {
+    text: 'Los mejores precios y servicio en 20 años. Siempre que puedo, elijo trabajar con ellos por su seriedad.',
+    author: 'Emmanuel Bor',
+    role: 'Cliente Recurrente'
+  },
+  {
+    text: 'Los mejores! Compré todo el hierro, ladrillos y materiales para mi casa. Llené la platea y 3 losas de hormigón con ellos, todo impecable.',
+    author: 'Pablo Laurito',
+    role: 'Obra Integral'
+  }
 ];
 
 const obras = [
-  "/obra34.png", 
-  "/portadapisollaneado2.jpeg", 
-  "/portadaserviciopluma.jpg", 
-  "/portadahormigonbombeo.jpg", 
-  "/obra50.png", 
-  "/portadahormigonoficial.JPG"
+  { src: '/obra34.png', alt: 'Piso industrial de hormigón llaneado ejecutado por Darom SA' },
+  { src: '/portadapisollaneado2.jpeg', alt: 'Terminación mecánica de piso industrial de alta planicidad' },
+  { src: '/portadaserviciopluma.jpg', alt: 'Hormigonado con bomba pluma para pavimento industrial' },
+  { src: '/portadahormigonbombeo.jpg', alt: 'Colocación continua de hormigón estructural en nave logística' },
+  { src: '/obra50.png', alt: 'Nave industrial terminada con sistema DRM 360™' },
+  { src: '/portadahormigonoficial.JPG', alt: 'Logística de mixers propios en obra industrial Zona Sur' }
+];
+
+const drm360TechSpecs = [
+  {
+    layer: '1. Base y Compactación',
+    spec: 'Estudio Geotécnico (CIRSOC 401) + aporte de tosca y compactación Proctor Modificado (≥98%).',
+    control: 'IRAM 10512 / ASTM D1557 + Densidad in situ IRAM 10536'
+  },
+  {
+    layer: '2. Hormigón Estructural',
+    spec: 'Hormigón H-25, H-30 o H-35 de baja retracción con Cemento Loma Negra y aditivos Sika.',
+    control: 'CIRSOC 200-2024 + Ensayos 7 y 28 días en DAROM LAB (UTEST UTC-4712)'
+  },
+  {
+    layer: '3. Refuerzo Estructural',
+    spec: 'Macrofibra sintética estructural SikaFiber®-48 y/o malla electrosoldada / pasadores según carga de racks y autoelevadores.',
+    control: 'Diseño según carga estática, dinámica y tránsito por eje'
+  },
+  {
+    layer: '4. Colocación y Nivelación',
+    spec: 'Bombeo propio (Pluma / Arrastre CIFA), regla vibratoria y nivelación láser de alta precisión.',
+    control: 'Control de planicidad superficial y pendientes de escurrimiento'
+  },
+  {
+    layer: '5. Terminación, Curado y Juntas',
+    spec: 'Llaneado mecánico con endurecedor superficial, membrana de curado Antisol, aserrado temprano y sellado elástico Sikaflex®.',
+    control: 'Prevención de fisuras por retracción plástica y alabeo de losas'
+  }
 ];
 
 const paquetesData = [
   {
-    title: "OFERTA 1 — PAQUETE BASE",
-    subtitle: "Diagnóstico preciso y base compactada con garantía certificada",
+    id: 'base',
+    title: 'OFERTA 1 — PAQUETE BASE',
+    subtitle: 'Diagnóstico preciso y subbase compactada lista para hormigonar',
     features: [
-      "Relevamiento Topográfico Técnico (100% bonif.)",
-      "Estudio Geotécnico Certificado (50% bonif.)",
-      "Preparación y Movimiento de Suelos",
-      "Ensayos de compactación incluidos"
+      'Relevamiento topográfico técnico del predio',
+      'Estudio geotécnico certificado bajo CIRSOC 401',
+      'Excavación, aporte de tosca y nivelación láser',
+      'Ensayos de compactación Proctor y densidad in situ'
     ],
-    garantia: "Compactación Certificada: Re-ejecución sin costo",
+    garantia: 'Compactación Certificada: base aprobada por norma antes de colar',
+    message: 'Hola Darom SA, quiero cotizar la Oferta 1 (Paquete Base: Estudio + Movimiento y Compactación) para un piso industrial.',
     premium: false
   },
   {
-    title: "OFERTA 2 — SOLUCIÓN INDUSTRIAL",
-    subtitle: "Piso industrial listo en tiempo y forma con control total",
+    id: 'industrial',
+    title: 'OFERTA 2 — SOLUCIÓN INDUSTRIAL DRM 360™',
+    subtitle: 'Sistema llave en mano 4-en-1: suelo, hormigón, ejecución y garantía única',
     features: [
-      "Todo lo del Paquete Base +",
-      "Hormigón con Macrofibra Sika Fiber 48™",
-      "Control Hormigón Certificado DRM360™",
-      "Mano de Obra Especializada con nivelación láser de alta precisión"
+      'Todo lo del Paquete Base +',
+      'Hormigón H-25/H-30 con Macrofibra SikaFiber®-48',
+      'Control de calidad en planta y obra (DAROM LAB)',
+      'Bombeo propio y llaneado mecánico con nivelación láser'
     ],
-    garantia: "FullCover™ 5 Años: Corrección sin costo",
+    garantia: 'Garantía Escrita FullCover™ 5 Años en una sola firma',
+    message: 'Hola Darom SA, quiero cotizar la Oferta 2 (Solución Industrial DRM 360™ llave en mano) para mi nave / depósito.',
     premium: true
   },
   {
-    title: "OFERTA 3 — ULTRAFLOOR PRO™",
-    subtitle: "Máxima resistencia con 10 años de garantía estructural",
+    id: 'ultrafloor',
+    title: 'OFERTA 3 — ULTRAFLOOR PRO™',
+    subtitle: 'Máxima resistencia al desgaste y tránsito pesado con cobertura extendida',
     features: [
-      "Todo lo del Paquete Industrial +",
-      "Terminación Sika Professional™",
-      "Mantenimiento preventivo por 3 años",
-      "Hormigón de ultra resistencia"
+      'Todo lo de la Solución Industrial DRM 360™ +',
+      'Hormigón de alta resistencia (H-30 / H-35) y endurecedor Sika',
+      'Sellado técnico de juntas de contracción y dilatación',
+      'Plan de inspección y mantenimiento preventivo por 3 años'
     ],
-    garantia: "FullCover™ 10 Años: Garantía extendida",
+    garantia: 'Garantía Escrita FullCover™ 10 Años para operación intensiva',
+    message: 'Hola Darom SA, quiero cotizar la Oferta 3 (UltraFloor Pro™ con garantía extendida) para un piso de alta exigencia.',
     premium: false
   }
 ];
 
+const pisosFaqs = [
+  {
+    question: '¿Por qué conviene contratar un piso industrial llave en mano (DRM 360™) en vez de gremios separados?',
+    answer:
+      'Cuando una empresa contrata por separado al suelero, la hormigonera, la bomba y la cuadrilla de llaneado, cualquier fisura, hundimiento o desnivel desencadena reclamos cruzados donde ningún proveedor asume la falla. Con el sistema 4-en-1 DRM 360™, Darom SA ejecuta y controla las cuatro etapas bajo una sola firma, garantizando continuidad logística y respaldo escrito FullCover™.'
+  },
+  {
+    question: '¿Qué ventajas ofrece el hormigón reforzado con macrofibra estructural SikaFiber®-48 en pisos industriales?',
+    answer:
+      'La dosificación homogénea de macrofibra sintética estructural en planta aporta refuerzo tridimensional en toda la masa del hormigón, controla la retracción plástica y el agrietamiento temprano, resiste impactos y corrosión, y acelera los tiempos de ejecución al reducir o complementar armaduras tradicionales según el cálculo estructural de cargas.'
+  },
+  {
+    question: '¿Qué resistencia de hormigón y compactación se requiere para depósitos con racks y autoelevadores?',
+    answer:
+      'La especificación depende de la carga puntual por pata de rack, peso por eje de autoelevadores y tipo de suelo. Como referencia técnica habitual en naves logísticas de Zona Sur, se trabaja con subbase compactada a Proctor Modificado (IRAM 10512, ≥98%) verificada in situ (IRAM 10536) y hormigones estructurales H-25, H-30 o H-35 ensayados a 7 y 28 días en nuestro laboratorio propio DAROM LAB.'
+  },
+  {
+    question: '¿En qué parques industriales y zonas ejecutan pisos industriales DRM 360™?',
+    answer:
+      'Operamos desde nuestra planta industrial en PITEC (Florencio Varela) y oficina comercial en Downtown Greenville (Hudson), ejecutando naves, playones y centros logísticos en Florencio Varela, Berazategui (Parque Industrial Plátanos y corredor Ruta 2), Quilmes, La Plata, Ensenada, Burzaco (SIPAB), Avellaneda, Lanús, Almirante Brown y CABA Sur.'
+  }
+];
+
+const pisosPageSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}/services/pisos#service`,
+      name: 'Pisos Industriales Llave en Mano DRM 360™',
+      url: `${SITE_URL}/services/pisos`,
+      provider: { '@id': `${SITE_URL}/#organization` },
+      serviceType: 'Construcción Integral de Pisos y Pavimentos Industriales de Hormigón',
+      areaServed: [
+        'Florencio Varela',
+        'Guillermo Enrique Hudson',
+        'Berazategui',
+        'Quilmes',
+        'La Plata',
+        'Burzaco',
+        'Avellaneda',
+        'Zona Sur Gran Buenos Aires'
+      ],
+      description: `Construcción llave en mano 4-en-1 de pisos industriales de hormigón armado y fibrado (SikaFiber-48) en Zona Sur GBA y La Plata: estudio geotécnico CIRSOC 401, movimiento y compactación Proctor Modificado (IRAM 10512/10536), hormigón elaborado certificado en DAROM LAB (CIRSOC 200-2024), bombeo propio, llaneado mecánico con nivelación láser y garantía unificada FullCover™.${
+        ENABLE_ISO_9001_HORMIGON ? ' Producción bajo Gestión de Calidad ISO 9001.' : ''
+      }`,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Paquetes de Pisos Industriales DRM 360™',
+        itemListElement: paquetesData.map((pkg) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: pkg.title,
+            description: `${pkg.subtitle}. ${pkg.garantia}.`
+          }
+        }))
+      }
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: pisosFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer
+        }
+      }))
+    }
+  ]
+});
+
 // --------------------------------------------------------
-// 3. COMPONENTE PRINCIPAL
+// 3. COMPONENTE PRINCIPAL (PISOS INDUSTRIALES)
 // --------------------------------------------------------
 function Pisos() {
   const videoRef = useRef(null);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    
+
+    // En desktop diferimos el MP4 para cuidar LCP; en móvil 4G mostramos poster inmediato
+    if (typeof window !== 'undefined' && window.innerWidth > 768) {
+      const timer = setTimeout(() => {
+        setShouldLoadVideo(true);
+      }, 350);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (shouldLoadVideo && videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.play().catch(() => {
+        setIsVideoPlaying(false);
+      });
+    }
+  }, [shouldLoadVideo]);
+
+  const toggleVideoPlayback = () => {
+    if (!shouldLoadVideo) {
+      setShouldLoadVideo(true);
+      return;
+    }
     const video = videoRef.current;
     if (!video) return;
 
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-    const handleLoadedData = () => {
-      if (!isMobile) {
-        video.play().catch(e => console.log("Auto-play prevented:", e));
-      }
-    };
-
-    const handleFirstInteraction = () => {
-      if (isMobile && video.paused) {
-        video.play().catch(e => console.log("Play after interaction prevented:", e));
-        document.removeEventListener('click', handleFirstInteraction);
-        document.removeEventListener('touchstart', handleFirstInteraction);
-      }
-    };
-
-    video.addEventListener('loadeddata', handleLoadedData);
-    document.addEventListener('click', handleFirstInteraction);
-    document.addEventListener('touchstart', handleFirstInteraction);
-
-    return () => {
-      video.removeEventListener('loadeddata', handleLoadedData);
-      document.removeEventListener('click', handleFirstInteraction);
-      document.removeEventListener('touchstart', handleFirstInteraction);
-    };
-  }, []);
+    if (video.paused) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  };
 
   return (
     <Container fluid className="px-0 pisos-container">
       <Helmet>
-        <title>Pisos Industriales Premium | Estudio y Ejecución | Darom SA</title>
-        <meta name="description" content="Primer hormigonera que desarrolla tu Piso Industrial sin Riesgos y sin contratar múltiples proveedores. Garantía integrada en el PAQUETE SUELO DRM 360™." />
-        <meta name="keywords" content="pisos industriales, hormigón alisado, tecnología Sika, pavimentos industriales, Darom SA, Zona Sur GBA" />
-        <link rel="canonical" href="https://daromsa.com.ar/services/pisos" />
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Service",
-            "name": "Pisos Industriales y Pavimentos",
-            "provider": {
-              "@type": "Organization",
-              "name": "Darom SA",
-              "url": "https://daromsa.com.ar"
-            },
-            "description": "Construcción de pisos industriales de alta resistencia con tecnología Sika y garantía unificada en la Zona Sur del GBA.",
-            "serviceType": "Construction",
-            "areaServed": "Buenos Aires - Zona Sur"
-          })}
-        </script>
+        <title>Pisos Industriales Llave en Mano DRM 360™ en Zona Sur | Tecnología Sika | Darom SA</title>
+        <meta
+          name="description"
+          content="Construí tu piso industrial sin contratar múltiples proveedores: sistema 4-en-1 DRM 360™ (Estudio CIRSOC 401 + Movimiento y Proctor + Hormigón SikaFiber-48 controlado en DAROM LAB + Llaneado Láser + Garantía FullCover™) en Zona Sur GBA y La Plata."
+        />
+        <meta
+          name="keywords"
+          content="pisos industriales zona sur, pisos industriales hormigón llaneado, pavimento industrial parques industriales, pisos con macrofibra SikaFiber 48, sistema llave en mano DRM 360, pisos naves logísticas Varela Berazategui La Plata Burzaco, Darom SA"
+        />
+        <meta property="og:title" content="Pisos Industriales Llave en Mano DRM 360™ | Darom SA" />
+        <meta
+          property="og:description"
+          content="4 servicios en 1 firma con garantía unificada FullCover™: suelo compactado, hormigón certificado con macrofibra Sika, bombeo y llaneado mecánico láser."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`${SITE_URL}/services/pisos`} />
+        <meta property="og:image" content={`${SITE_URL}/portadapisosindustriales.png`} />
+        <link rel="canonical" href={`${SITE_URL}/services/pisos`} />
+        <link rel="preload" as="image" href="/portadapisosindustriales.png" />
+        <script type="application/ld+json">{pisosPageSchema}</script>
       </Helmet>
 
-      {/* 1. HERO SECTION */}
+      {/* 1. HERO SECTION OPTIMIZADO PARA LCP EN MÓVILES */}
       <section className="pisos-hero-section position-relative">
-        <video 
+        <video
           ref={videoRef}
           className="hero-video"
-          autoPlay
+          poster="/portadapisosindustriales.png"
           muted
           loop
           playsInline
-          preload="auto"
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            zIndex: 0
-          }}
+          preload="none"
+          onPlay={() => setIsVideoPlaying(true)}
+          onPause={() => setIsVideoPlaying(false)}
         >
-          <source src="/IMG_3315.mp4" type="video/mp4" />
-          Tu navegador no soporta videos HTML5.
+          {shouldLoadVideo && <source src="/IMG_3315.mp4" type="video/mp4" />}
         </video>
-        
+
+        <button
+          type="button"
+          className="pisos-video-control-btn"
+          onClick={toggleVideoPlayback}
+          aria-label={isVideoPlaying ? 'Pausar video de pisos industriales' : 'Reproducir video de pisos industriales'}
+        >
+          {isVideoPlaying ? <FaPause /> : <FaPlay />}
+        </button>
+
         <div className="hero-overlay d-flex align-items-center">
           <Container fluid className="px-0">
             <Row className="justify-content-center mx-0">
               <Col xs={12} className="px-0">
-                <div className="hero-content-wrapper w-100 py-5" style={{
-                  backgroundColor: 'rgba(49, 49, 49, 0.7)',
-                  backdropFilter: 'blur(2px)'
-                }}>
+                <div className="hero-content-wrapper w-100 py-5">
                   <Container>
                     <Row className="justify-content-center">
                       <Col xl={9} lg={10} className="text-center">
+                        <Badge bg="danger" className="mb-3 px-3 py-2 text-uppercase">
+                          SISTEMA LLAVE EN MANO 4 EN 1 · TECNOLOGÍA SIKA
+                        </Badge>
+
                         <h1 className="display-4 fw-bold mb-3 text-white">
-                          <span className="d-block">CONSTRUÍ TU PISO INDUSTRIAL MÁS RÁPIDO Y</span>
+                          <span className="d-block">PISOS INDUSTRIALES DE ALTA RESISTENCIA</span>
                           <span className="text-red">SIN CONTRATAR MÚLTIPLES PROVEEDORES</span>
                         </h1>
-                        
+
                         <p className="hero-subtitle lead mb-4 text-white">
-                          <span className="d-block">PAQUETE SUELO DRM 360™: Todo en Uno</span>
-                          <span className="d-block">(Estudio + Movimiento + Hormigón + Garantía)</span>
+                          <strong className="d-block">SISTEMA DRM 360™: TODO EN UNA SOLA FIRMA</strong>
+                          <span className="d-block opacity-90">
+                            Estudio Geotécnico + Movimiento y Compactación + Hormigón SikaFiber®-48 + Llaneado Láser + Garantía FullCover™
+                          </span>
                         </p>
-                        
-                        <ul className="hero-features-list list-unstyled mb-4 text-start text-md-center mx-auto" style={{maxWidth: '450px'}}>
-                          <li className="mb-2">
-                            <span className="check-icon me-2">✓</span>
-                            <span className="text-white">Eliminamos sobreprecios ocultos</span>
+
+                        <ul
+                          className="hero-features-list list-unstyled mb-4 text-start mx-auto"
+                          style={{ maxWidth: '520px' }}
+                        >
+                          <li className="mb-2 d-flex align-items-center">
+                            <FaCheck className="text-danger me-2 flex-shrink-0" />
+                            <span className="text-white">
+                              Eliminamos reclamos cruzados entre suelero, hormigonera y llaneador
+                            </span>
                           </li>
-                          <li className="mb-2">
-                            <span className="check-icon me-2">✓</span>
-                            <span className="text-white">Evitamos retrasos innecesarios</span>
+                          <li className="mb-2 d-flex align-items-center">
+                            <FaCheck className="text-danger me-2 flex-shrink-0" />
+                            <span className="text-white">
+                              Sin tiempos muertos ni sobreprecios por desincronización de obra
+                            </span>
                           </li>
-                          <li className="mb-2">
-                            <span className="check-icon me-2">✓</span>
-                            <span className="text-white">Garantía de calidad integral</span>
+                          <li className="mb-2 d-flex align-items-center">
+                            <FaCheck className="text-danger me-2 flex-shrink-0" />
+                            <span className="text-white">
+                              Ensayos de resistencia a 7 y 28 días en laboratorio propio DAROM LAB
+                            </span>
                           </li>
                         </ul>
-                        
-                        <div className="d-flex flex-column align-items-center">
-                          <div className="mb-2">
-                            <ContactButton text="HABLA CON UN EXPERTO" />
-                          </div>
-                          
-                          <div className="w-100">
-                            <GoogleRatingBadge />
-                          </div>
+
+                        <div className="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-3 mb-2">
+                          <ContactButton
+                            text="SOLICITAR DIAGNÓSTICO SIN CARGO"
+                            sourceComponent="pisos_hero_cta"
+                            className="px-4 py-3 shadow-lg"
+                          />
+                          <Button
+                            variant="outline-light"
+                            size="lg"
+                            href="#paquetes-drm360"
+                            className="px-4 py-3 fw-bold"
+                          >
+                            VER PAQUETES DRM 360™
+                          </Button>
                         </div>
+
+                        <GoogleRatingBadge />
                       </Col>
                     </Row>
                   </Container>
@@ -285,34 +491,51 @@ function Pisos() {
         </div>
       </section>
 
-      {/* 2. BENEFICIOS PRINCIPALES */}
+      {/* 2. BENEFICIOS PRINCIPALES Y TRAYECTORIA */}
       <section className="py-5 bg-white">
         <Container>
-          <Row className="align-items-center">
-            <Col md={6} className="pe-md-5 mb-4 mb-md-0">
-              <h2 className="fw-bold mb-4">MÁS DE <span className="text-red">3.000.000 m²</span> CONSTRUIDOS </h2>
-              <p className="mb-4">
-                Hemos desarrollado un servicio que integra todas las soluciones para pisos industriales:
+          <Row className="align-items-center g-4">
+            <Col md={6} className="pe-md-5">
+              <Badge bg="danger" className="mb-2 px-3 py-2">
+                INFRAESTRUCTURA INDUSTRIAL PROPIA
+              </Badge>
+              <h2 className="fw-bold mb-3">
+                MÁS DE <span className="text-red">3.000.000 m²</span> CONSTRUIDOS EN ZONA SUR
+              </h2>
+              <p className="text-muted mb-4">
+                Diseñamos y ejecutamos pisos para naves logísticas, depósitos con racks de gran altura, plantas fabriles y playas de maniobras desde nuestra planta en <strong>{SEDES.plantaIndustrial.predio}</strong>:
               </p>
               <ul className="features-list mb-4 list-unstyled">
-                <li className="mb-2"><span className="check-icon text-danger fw-bold me-2">✓</span> Control de calidad en tiempo real</li>
-                <li className="mb-2"><span className="check-icon text-danger fw-bold me-2">✓</span> Materiales certificados</li>
-                <li className="mb-2"><span className="check-icon text-danger fw-bold me-2">✓</span> Responsabilidad total garantizada</li>
+                <li className="mb-2 d-flex align-items-start">
+                  <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
+                  <span>Trazabilidad de probetas en {DAROM_LAB_INFO.nombre} (IRAM 1524 / 1546)</span>
+                </li>
+                <li className="mb-2 d-flex align-items-start">
+                  <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
+                  <span>Cemento Loma Negra y tecnología de refuerzo SikaFiber®-48</span>
+                </li>
+                <li className="mb-2 d-flex align-items-start">
+                  <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
+                  <span>Responsabilidad técnica integral y garantía escrita FullCover™</span>
+                </li>
               </ul>
-              <ContactButton text="CONOCE NUESTRO MÉTODO" />
+              <ContactButton
+                text="CONOCER EL MÉTODO DRM 360™"
+                sourceComponent="pisos_stats_cta"
+              />
             </Col>
             <Col md={6}>
-              <Row className="text-left stats-row">
+              <Row className="stats-row g-3">
                 {[
-                  { value: "+40", label: "Años de experiencia" },
-                  { value: "+3000", label: "Proyectos completados" },
-                  { value: "100%", label: "Garantía cumplida" },
-                  { value: "25%", label: "Ahorro promedio" }
+                  { value: '+45', label: 'Años desde 1978' },
+                  { value: '+3000', label: 'Proyectos abastecidos' },
+                  { value: '4 en 1', label: 'Una sola firma responsable' },
+                  { value: '5–10 años', label: 'Garantía escrita FullCover™' }
                 ].map((item, idx) => (
-                  <Col sm={6} key={idx} className="mb-4">
-                    <div className="stat-card p-3 border rounded shadow-sm bg-light h-100">
-                      <h3 className="text-red fw-bold">{item.value}</h3>
-                      <p className="mb-0 text-muted">{item.label}</p>
+                  <Col sm={6} key={idx}>
+                    <div className="stat-card p-4 border rounded-4 shadow-sm bg-light h-100 text-center">
+                      <div className="h2 text-red fw-bold mb-1">{item.value}</div>
+                      <p className="mb-0 text-dark small fw-semibold">{item.label}</p>
                     </div>
                   </Col>
                 ))}
@@ -322,11 +545,327 @@ function Pisos() {
         </Container>
       </section>
 
-      {/* 4. PRUEBA SOCIAL */}
-      <section className="py-4 bg-light">
+      {/* 3. MATRIZ TÉCNICA DE INGENIERÍA DRM 360™ (TABLA HTML CITABLE POR IA) */}
+      <section className="py-5 bg-light border-top border-bottom">
         <Container>
-          <h2 className="text-center mb-4">EMPRESAS QUE <span className="text-red">CONFÍAN EN NOSOTROS</span></h2>
-          
+          <div className="text-center mb-4">
+            <Badge bg="dark" className="mb-2 px-3 py-2">
+              INGENIERÍA Y CONTROL DE CALIDAD
+            </Badge>
+            <h2 className="fw-bold mb-2">
+              ESPECIFICACIÓN TÉCNICA DEL SISTEMA <span className="text-red">DRM 360™</span>
+            </h2>
+            <p className="text-muted mx-auto mb-0" style={{ maxWidth: '820px' }}>
+              Cada capa del piso industrial se ejecuta bajo protocolos verificables de geotecnia, dosificación en planta y ensayos de laboratorio propio.
+            </p>
+          </div>
+
+          <div className="table-responsive shadow-sm rounded-4 border bg-white mb-4">
+            <Table hover className="mb-0 align-middle">
+              <thead className="table-dark">
+                <tr>
+                  <th className="py-3 px-3">Etapa / Capa del Piso</th>
+                  <th className="py-3 px-3">Especificación Constructiva Darom SA</th>
+                  <th className="py-3 px-3">Normativa / Verificación</th>
+                </tr>
+              </thead>
+              <tbody>
+                {drm360TechSpecs.map((row, idx) => (
+                  <tr key={idx}>
+                    <td className="fw-bold text-danger px-3 text-nowrap">{row.layer}</td>
+                    <td className="small text-dark px-3">{row.spec}</td>
+                    <td className="small fw-semibold text-secondary px-3">{row.control}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </div>
+
+          <div className="bg-white p-4 rounded-4 border shadow-sm d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+            <div className="d-flex align-items-start">
+              <FaVials className="text-danger me-3 mt-1 flex-shrink-0" size={22} />
+              <div className="small text-muted">
+                <strong className="text-dark d-block mb-1">
+                  Integración Real con Nuestras Unidades Propias de Suelos y Hormigón
+                </strong>
+                No tercerizamos la base ni la planta elaboradora: todo se coordina desde nuestra operación en PITEC Florencio Varela y nuestra oficina en Downtown Greenville (Hudson).
+              </div>
+            </div>
+            <div className="d-flex flex-wrap gap-2 flex-shrink-0">
+              <Button as={Link} to="/services/suelos" variant="outline-dark" size="sm" className="fw-bold">
+                Ver Suelos CIRSOC 401 <FaArrowRight className="ms-1" size={11} />
+              </Button>
+              <Button as={Link} to="/services/hormigon" variant="outline-dark" size="sm" className="fw-bold">
+                Ver DAROM LAB y Bombeo <FaArrowRight className="ms-1" size={11} />
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* 4. SOLUCIONES / PAQUETES DRM 360™ */}
+      <section id="paquetes-drm360" className="py-5 bg-dark">
+        <Container>
+          <div className="text-center mb-5">
+            <Badge bg="danger" className="mb-2 px-3 py-2">
+              MODALIDADES DE CONTRATACIÓN
+            </Badge>
+            <h2 className="fw-bold text-white mb-2">
+              SOLUCIONES INTEGRALES <span className="text-red">DRM 360™</span>
+            </h2>
+            <p className="text-light opacity-75 mb-0">
+              Elegí el nivel de cobertura según la exigencia operativa y carga de tu nave industrial
+            </p>
+          </div>
+
+          <Row className="g-4">
+            {paquetesData.map((paquete) => (
+              <Col lg={4} key={paquete.id}>
+                <div
+                  className={`paquete-card p-4 h-100 text-dark bg-white rounded-4 shadow d-flex flex-column ${
+                    paquete.premium ? 'border border-danger border-3 position-relative' : ''
+                  }`}
+                >
+                  {paquete.premium && (
+                    <div className="position-absolute top-0 start-50 translate-middle badge bg-danger rounded-pill px-3 py-2">
+                      MÁS ELEGIDO EN NAVES
+                    </div>
+                  )}
+                  <h3 className="text-red fw-bold h4 mb-2 mt-2">{paquete.title}</h3>
+                  <p className="fw-semibold text-muted small mb-3">"{paquete.subtitle}"</p>
+                  <ul className="mb-4 list-unstyled text-dark small flex-grow-1">
+                    {paquete.features.map((feature, i) => (
+                      <li key={i} className="mb-2 d-flex align-items-start">
+                        <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto">
+                    <div className="garantia-box mb-3 bg-light p-3 rounded-3 border">
+                      <h4 className="text-red fs-6 fw-bold mb-1">
+                        <FaShieldAlt className="me-1" /> GARANTÍA TÉCNICA
+                      </h4>
+                      <p className="small mb-0 text-dark">{paquete.garantia}</p>
+                    </div>
+                    <ContactButton
+                      text="COTIZAR ESTE PAQUETE"
+                      message={paquete.message}
+                      sourceComponent={`pisos_pkg_${paquete.id}`}
+                      variant={paquete.premium ? 'danger' : 'outline-danger'}
+                      className="w-100 my-0"
+                    />
+                  </div>
+                </div>
+              </Col>
+            ))}
+          </Row>
+        </Container>
+      </section>
+
+      {/* 5. SISTEMA 4-EN-1 PASO A PASO */}
+      <section className="py-5 bg-white">
+        <Container className="text-center">
+          <Badge bg="danger" className="mb-2 px-3 py-2">
+            METODOLOGÍA INTEGRADA
+          </Badge>
+          <h2 className="mb-3 fw-bold">
+            DRM 360™: 4 Etapas Críticas Bajo una Sola Responsabilidad
+          </h2>
+          <p className="text-muted mb-5 mx-auto" style={{ maxWidth: '720px' }}>
+            Olvidate de coordinar cuatro proveedores distintos. Gestionamos el ciclo completo asegurando planicidad, resistencia y plazos de entrega.
+          </p>
+
+          <Row className="g-4 justify-content-center">
+            {[
+              {
+                num: '1',
+                title: 'Estudio Geotécnico',
+                desc: 'Sondeos SPT y topografía láser bajo CIRSOC 401 para definir la capacidad portante real.'
+              },
+              {
+                num: '2',
+                title: 'Movimiento y Compactación',
+                desc: 'Aporte de tosca calcárea y compactación Proctor Modificado certificada in situ.'
+              },
+              {
+                num: '3',
+                title: 'Hormigón Sika + Bombeo',
+                desc: 'Dosificación con macrofibra SikaFiber®-48, DAROM LAB, pesada electrónica y GPS.'
+              },
+              {
+                num: '4',
+                title: 'Llaneado y FullCover™',
+                desc: 'Nivelación láser, curado, sellado de juntas y cobertura escrita en una sola firma.'
+              }
+            ].map((step) => (
+              <Col lg={3} md={6} key={step.num}>
+                <div className="bg-light p-4 rounded-4 shadow-sm h-100 border text-center">
+                  <div
+                    className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold"
+                    style={{ width: '44px', height: '44px', fontSize: '1.2rem' }}
+                  >
+                    {step.num}
+                  </div>
+                  <h3 className="h5 text-danger fw-bold">{step.title}</h3>
+                  <p className="text-muted small mb-0">{step.desc}</p>
+                </div>
+              </Col>
+            ))}
+          </Row>
+
+          <div className="mt-5">
+            <img
+              src="/Gemini_Generated_Image_9jdci99jdci99jdc.png"
+              alt="Esquema del proceso integral DRM 360 para pisos industriales Darom SA"
+              className="img-fluid rounded-4 shadow"
+              loading="lazy"
+              decoding="async"
+              style={{ maxHeight: '400px', objectFit: 'cover' }}
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.src = '/portadapisosindustriales.png';
+              }}
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* 6. PROYECTOS RECIENTES */}
+      <section className="py-5 bg-light border-top">
+        <Container>
+          <div className="text-center mb-5">
+            <Badge bg="danger" className="mb-2 px-3 py-2">
+              OBRAS EJECUTADAS
+            </Badge>
+            <h2 className="fw-bold mb-0">
+              PROYECTOS <span className="text-red">RECIENTES</span>
+            </h2>
+          </div>
+
+          <div className="d-md-none">
+            <Carousel indicators={false} interval={null} variant="dark">
+              {[...Array(Math.ceil(obras.length / 2))].map((_, index) => (
+                <Carousel.Item key={index}>
+                  <div className="d-flex justify-content-center px-2">
+                    {obras.slice(index * 2, index * 2 + 2).map((obra, idx) => (
+                      <div key={idx} className="mx-1" style={{ width: '48%' }}>
+                        <div className="obra-card rounded-3 overflow-hidden shadow-sm bg-white border">
+                          <img
+                            src={obra.src}
+                            alt={obra.alt}
+                            className="img-fluid w-100"
+                            style={{ height: '155px', objectFit: 'cover' }}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Carousel.Item>
+              ))}
+            </Carousel>
+          </div>
+
+          <Row className="g-3 obra-gallery d-none d-md-flex">
+            {obras.map((obra, idx) => (
+              <Col md={4} sm={6} key={idx}>
+                <div className="obra-card rounded-4 overflow-hidden shadow-sm bg-white border h-100">
+                  <img
+                    src={obra.src}
+                    alt={obra.alt}
+                    className="img-fluid w-100"
+                    style={{ height: '225px', objectFit: 'cover' }}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </Col>
+            ))}
+          </Row>
+
+          <div className="text-center mt-5">
+            <ContactButton
+              text="CONSULTAR POR MI PROYECTO INDUSTRIAL"
+              sourceComponent="pisos_gallery_cta"
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* 7. CÓMO EMPEZAR EN 3 PASOS */}
+      <section className="py-5 bg-white border-top">
+        <Container className="text-center">
+          <h2 className="mb-3 fw-bold">Cómo Iniciar tu Piso Industrial en 3 Pasos</h2>
+          <p className="text-muted mb-5">
+            Acompañamos a tu ingeniería o dirección de obra desde el relevamiento inicial hasta la puesta en marcha.
+          </p>
+
+          <Row className="g-4">
+            <Col md={4}>
+              <div className="bg-light p-4 rounded-4 shadow-sm h-100 border-top border-3 border-danger text-center">
+                <div
+                  className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow fw-bold"
+                  style={{ width: '50px', height: '50px', fontSize: '1.4rem' }}
+                >
+                  1
+                </div>
+                <h3 className="h5 fw-bold text-dark">Agendá tu Diagnóstico</h3>
+                <p className="text-muted small mb-0">
+                  Escribinos por WhatsApp y coordinamos visita técnica sin cargo para relevar superficie, cargas y accesos.
+                </p>
+              </div>
+            </Col>
+
+            <Col md={4}>
+              <div className="bg-light p-4 rounded-4 shadow-sm h-100 border-top border-3 border-danger text-center">
+                <div
+                  className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow fw-bold"
+                  style={{ width: '50px', height: '50px', fontSize: '1.4rem' }}
+                >
+                  2
+                </div>
+                <h3 className="h5 fw-bold text-dark">Recibí tu Propuesta Técnica</h3>
+                <p className="text-muted small mb-0">
+                  Presentamos especificación de paquete estructural, cronograma cerrado y presupuesto llave en mano.
+                </p>
+              </div>
+            </Col>
+
+            <Col md={4}>
+              <div className="bg-light p-4 rounded-4 shadow-sm h-100 border-top border-3 border-danger text-center">
+                <div
+                  className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow fw-bold"
+                  style={{ width: '50px', height: '50px', fontSize: '1.4rem' }}
+                >
+                  3
+                </div>
+                <h3 className="h5 fw-bold text-dark">Ejecución Sincronizada</h3>
+                <p className="text-muted small mb-0">
+                  Desplegamos flota propia de suelos, hormigón y llaneado con legajo único de ingreso a parque industrial.
+                </p>
+              </div>
+            </Col>
+          </Row>
+
+          <div className="mt-4">
+            <ContactButton
+              text="AGENDAR DIAGNÓSTICO POR WHATSAPP"
+              sourceComponent="pisos_steps_cta"
+              className="px-4 py-3 shadow"
+            />
+          </div>
+        </Container>
+      </section>
+
+      {/* 8. EMPRESAS Y MARCAS */}
+      <section className="py-5 bg-light border-top">
+        <Container>
+          <h2 className="text-center fw-bold mb-4">
+            EMPRESAS Y MARCAS QUE <span className="text-red">NOS ELIGEN</span>
+          </h2>
+
           <div className="suppliers-carousel-container">
             <div className="d-none d-md-block">
               <Carousel indicators={false} interval={3000} pause="hover" touch={true} variant="dark">
@@ -336,12 +875,13 @@ function Pisos() {
                       {suppliers.slice(slideIndex * 6, (slideIndex + 1) * 6).map((supplier, idx) => (
                         <Col key={`desktop-${slideIndex}-${idx}`} md={2} className="text-center">
                           <div className="supplier-card bg-white p-2 rounded shadow-sm border h-100 d-flex align-items-center justify-content-center">
-                            <img 
-                              src={supplier.src} 
-                              alt={supplier.alt} 
-                              className="supplier-logo img-fluid opacity-75" 
+                            <img
+                              src={supplier.src}
+                              alt={supplier.alt}
+                              className="supplier-logo img-fluid opacity-75"
                               loading="lazy"
-                              style={{maxHeight: '50px', objectFit: 'contain'}}
+                              decoding="async"
+                              style={{ maxHeight: '50px', objectFit: 'contain' }}
                             />
                           </div>
                         </Col>
@@ -360,12 +900,13 @@ function Pisos() {
                       {suppliers.slice(slideIndex * 3, (slideIndex + 1) * 3).map((supplier, idx) => (
                         <Col key={`mobile-${slideIndex}-${idx}`} xs={4} className="text-center">
                           <div className="supplier-card bg-white p-2 rounded shadow-sm border h-100 d-flex align-items-center justify-content-center">
-                            <img 
-                              src={supplier.src} 
-                              alt={supplier.alt} 
-                              className="supplier-logo img-fluid opacity-75" 
+                            <img
+                              src={supplier.src}
+                              alt={supplier.alt}
+                              className="supplier-logo img-fluid opacity-75"
                               loading="lazy"
-                              style={{maxHeight: '40px', objectFit: 'contain'}}
+                              decoding="async"
+                              style={{ maxHeight: '40px', objectFit: 'contain' }}
                             />
                           </div>
                         </Col>
@@ -379,36 +920,47 @@ function Pisos() {
         </Container>
       </section>
 
-      {/* 5. TESTIMONIOS */}
+      {/* 9. TESTIMONIOS VERIFICADOS */}
       <section id="reviews" className="py-5 bg-white border-top">
         <Container>
           <div className="text-center mb-5">
-            <h2 className="display-6 fw-bold mb-3">OPINIONES DE <span className="text-red">NUESTROS CLIENTES</span></h2>
+            <h2 className="display-6 fw-bold mb-3">
+              OPINIONES DE <span className="text-red">NUESTROS CLIENTES</span>
+            </h2>
             <div className="d-flex justify-content-center">
               <div className="d-inline-flex align-items-center py-2 px-4 shadow-sm bg-light rounded-pill border">
                 <FaGoogle className="text-danger me-2" size={20} />
                 <div className="d-flex align-items-center mx-2 border-end border-secondary border-opacity-25 pe-3">
-                  <span className="rating-value text-dark fw-bold fs-5 me-1">4.7</span>
+                  <span className="rating-value text-dark fw-bold fs-5 me-1">
+                    {CONTACT_INFO.googleRating}
+                  </span>
                   <FaStar className="text-warning" size={18} />
                 </div>
-                <span className="text-muted small ms-2 fw-semibold">50+ Reseñas Verificadas</span>
+                <span className="text-muted small ms-2 fw-semibold">
+                  {CONTACT_INFO.googleReviewsLabel}
+                </span>
               </div>
             </div>
           </div>
-          
+
           <div className="d-none d-md-block">
-            <Carousel indicators={false} interval={4000} variant="dark">
+            <Carousel indicators={false} interval={4500} variant="dark">
               {[...Array(Math.ceil(testimonios.length / 3))].map((_, i) => (
                 <Carousel.Item key={i}>
                   <Row className="g-4 pb-4">
                     {testimonios.slice(i * 3, i * 3 + 3).map((testimonio, idx) => (
                       <Col md={4} key={`d-${i}-${idx}`}>
-                        <div className="testimonio-card p-4 h-100 bg-light border rounded shadow-sm text-center">
+                        <div className="testimonio-card p-4 h-100 bg-light border rounded-4 shadow-sm text-center">
                           <div className="text-warning mb-2">
-                            <FaStar/><FaStar/><FaStar/><FaStar/><FaStar/>
+                            <FaStar />
+                            <FaStar />
+                            <FaStar />
+                            <FaStar />
+                            <FaStar />
                           </div>
-                          <p className="fst-italic text-muted">"{testimonio.text}"</p>
-                          <p className="fw-bold mt-3 mb-0 text-dark">— {testimonio.author}</p>
+                          <p className="fst-italic text-muted small">"{testimonio.text}"</p>
+                          <p className="fw-bold mt-3 mb-0 text-dark">{testimonio.author}</p>
+                          <div className="text-danger small fw-semibold">{testimonio.role}</div>
                         </div>
                       </Col>
                     ))}
@@ -419,15 +971,20 @@ function Pisos() {
           </div>
 
           <div className="d-block d-md-none">
-            <Carousel indicators={true} interval={4000} variant="dark">
+            <Carousel indicators={true} interval={4500} variant="dark">
               {testimonios.map((testimonio, idx) => (
                 <Carousel.Item key={`m-${idx}`}>
-                  <div className="testimonio-card p-4 mx-2 bg-light border rounded shadow-sm text-center mb-4">
+                  <div className="testimonio-card p-4 mx-2 bg-light border rounded-4 shadow-sm text-center mb-5">
                     <div className="text-warning mb-2">
-                      <FaStar/><FaStar/><FaStar/><FaStar/><FaStar/>
+                      <FaStar />
+                      <FaStar />
+                      <FaStar />
+                      <FaStar />
+                      <FaStar />
                     </div>
-                    <p className="fst-italic text-muted">"{testimonio.text}"</p>
-                    <p className="fw-bold mt-3 mb-0 text-dark">— {testimonio.author}</p>
+                    <p className="fst-italic text-muted small">"{testimonio.text}"</p>
+                    <p className="fw-bold mt-3 mb-0 text-dark">{testimonio.author}</p>
+                    <div className="text-danger small fw-semibold">{testimonio.role}</div>
                   </div>
                 </Carousel.Item>
               ))}
@@ -436,192 +993,59 @@ function Pisos() {
         </Container>
       </section>
 
-      {/* 3. SOLUCIONES/PAQUETES */}
-      <section className="py-5 bg-dark">
-        <Container>
-          <h2 className="fw-bold mb-5 text-center text-white">SOLUCIONES INTEGRALES <span className="text-red">DRM 360™</span></h2>
-          <Row className="g-4">
-            {paquetesData.map((paquete, idx) => (
-              <Col md={4} key={idx}>
-                <div className={`paquete-card p-4 h-100 text-dark bg-white rounded shadow ${paquete.premium ? 'border border-danger border-3 position-relative' : ''}`}>
-                  {paquete.premium && <div className="position-absolute top-0 start-50 translate-middle badge bg-danger rounded-pill px-3 py-2">RECOMENDADO</div>}
-                  <h3 className="text-red fw-bold h4 mb-2 mt-2">{paquete.title}</h3>
-                  <p className="fw-bold text-muted small">"{paquete.subtitle}"</p>
-                  <ul className="mb-4 list-unstyled text-muted small">
-                    {paquete.features.map((feature, i) => (
-                      <li key={i} className="mb-2"><span className="text-success fw-bold me-2">✓</span> {feature}</li>
-                    ))}
-                  </ul>
-                  <div className="garantia-box mb-3 bg-light p-3 rounded border">
-                    <h5 className="text-red fs-6 fw-bold">GARANTÍA TÉCNICA</h5>
-                    <p className="small mb-0 text-muted">{paquete.garantia}</p>
-                  </div>
-                  <ContactButton 
-                    text="COTIZAR PAQUETE" 
-                    variant={paquete.premium ? "danger" : "outline-danger"}
-                    className="w-100"
-                  />
-                </div>
-              </Col>
-            ))}
-          </Row>
-        </Container>
-      </section>
-
-      {/* PROYECTOS RECIENTES */}
-      <section className="py-5 bg-light">
-        <Container>
-          <h2 className="text-center mb-5">PROYECTOS <span className="text-red">RECIENTES</span></h2>
-          
-          <div className="d-md-none">
-            <Carousel indicators={false} interval={null} variant="dark">
-              {[...Array(Math.ceil(obras.length / 2))].map((_, index) => (
-                <Carousel.Item key={index}>
-                  <div className="d-flex justify-content-center px-2">
-                    {obras.slice(index * 2, index * 2 + 2).map((obra, idx) => (
-                      <div key={idx} className="mx-1" style={{ width: '48%' }}>
-                        <div className="obra-card rounded overflow-hidden shadow-sm bg-white">
-                          <img src={obra} alt="Obra realizada" className="img-fluid w-100" style={{height: '150px', objectFit: 'cover'}} loading="lazy" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </Carousel.Item>
-              ))}
-            </Carousel>
-          </div>
-          
-          <Row className="g-3 obra-gallery d-none d-md-flex">
-            {obras.map((obra, idx) => (
-              <Col md={4} sm={6} key={idx}>
-                <div className="obra-card rounded overflow-hidden shadow-sm bg-white border h-100">
-                  <img src={obra} alt="Obra realizada" className="img-fluid w-100" style={{height: '220px', objectFit: 'cover'}} loading="lazy" />
-                </div>
-              </Col>
-            ))}
-          </Row>
-          
-          <div className="text-center mt-5">
-            <ContactButton text="VER MÁS PROYECTOS" />
-          </div>
-        </Container>
-      </section>
-
-      {/* PROCESO SIMPLIFICADO */}
-      <section className="py-5 bg-white">
-        <Container className="text-center">
-          <h2 className="mb-3 fw-bold">Comenzar es Muy Sencillo</h2>
-          <p className="text-muted mb-5">En solo 3 pasos, podés tener el piso industrial que tu empresa necesita, sin complicaciones.</p>
-          
-          <Row className="g-4 position-relative">
-            <Col md={4} className="position-relative">
-              <div className="bg-light p-4 rounded shadow-sm h-100 border-top border-3 border-danger text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow" style={{width: '50px', height: '50px', fontSize: '1.5rem', fontWeight: 'bold'}}>1</div>
-                <h3 className="h5 fw-bold">Agendá tu Diagnóstico</h3>
-                <p className="text-muted small">Contactanos por WhatsApp y coordinamos una visita sin cargo para evaluar tu proyecto.</p>
-              </div>
-            </Col>
-            
-            <Col md={4} className="position-relative">
-              <div className="bg-light p-4 rounded shadow-sm h-100 border-top border-3 border-danger text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow" style={{width: '50px', height: '50px', fontSize: '1.5rem', fontWeight: 'bold'}}>2</div>
-                <h3 className="h5 fw-bold">Recibí tu Propuesta</h3>
-                <p className="text-muted small">En 48 hs hábiles, te presentamos un plan detallado y personalizado con la mejor solución.</p>
-              </div>
-            </Col>
-            
-            <Col md={4} className="position-relative">
-              <div className="bg-light p-4 rounded shadow-sm h-100 border-top border-3 border-danger text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow" style={{width: '50px', height: '50px', fontSize: '1.5rem', fontWeight: 'bold'}}>3</div>
-                <h3 className="h5 fw-bold">Iniciamos la Obra</h3>
-                <p className="text-muted small">Con todo aprobado, ponemos manos a la obra para construir tu piso industrial ideal.</p>
-              </div>
-            </Col>
-          </Row>
-          
-          <div className="mt-4">
-            <ContactButton 
-              text="Agendar Diagnóstico Ahora por WhatsApp" 
-              variant="danger" 
-              className="px-4 py-3 fw-bold shadow" 
-            />
-          </div>
-        </Container>
-      </section>
-
-      {/* SOLUCIÓN INTEGRAL DRM360 */}
+      {/* 10. PREGUNTAS FRECUENTES TÉCNICAS (GEO / IA) */}
       <section className="py-5 bg-light border-top">
-        <Container className="text-center">
-          <h2 className="mb-3 fw-bold">DRM360™: Tu Camino Simplificado al Piso Industrial Perfecto</h2>
-          <p className="text-muted mb-5 mx-auto" style={{maxWidth: '700px'}}>Olvidate de coordinar múltiples proveedores. Con nuestro sistema 4-en-1, gestionamos todo por vos, garantizando calidad y eficiencia de punta a punta.</p>
-          
-          <Row className="g-4 justify-content-center">
-            <Col lg={3} md={6}>
-              <div className="bg-white p-4 rounded shadow-sm h-100 border text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold" style={{width: '40px', height: '40px', fontSize: '1.25rem'}}>1</div>
-                <h4 className="h5 text-danger fw-bold">Estudio de Suelo</h4>
-                <p className="text-muted small mb-0">Análisis geotécnico y topográfico preciso para una base sin sorpresas.</p>
-              </div>
-            </Col>
-            
-            <Col lg={3} md={6}>
-              <div className="bg-white p-4 rounded shadow-sm h-100 border text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold" style={{width: '40px', height: '40px', fontSize: '1.25rem'}}>2</div>
-                <h4 className="h5 text-danger fw-bold">Movimiento de Suelo</h4>
-                <p className="text-muted small mb-0">Preparación y compactación certificada del terreno con control en tiempo real.</p>
-              </div>
-            </Col>
-            
-            <Col lg={3} md={6}>
-              <div className="bg-white p-4 rounded shadow-sm h-100 border text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold" style={{width: '40px', height: '40px', fontSize: '1.25rem'}}>3</div>
-                <h4 className="h5 text-danger fw-bold">Hormigón Certificado</h4>
-                <p className="text-muted small mb-0">Calidad controlada con laboratorio in-situ, tickets de pesada y rastreo satelital.</p>
-              </div>
-            </Col>
-            
-            <Col lg={3} md={6}>
-              <div className="bg-white p-4 rounded shadow-sm h-100 border text-center">
-                <div className="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 fw-bold" style={{width: '40px', height: '40px', fontSize: '1.25rem'}}>4</div>
-                <h4 className="h5 text-danger fw-bold">Garantía Unificada</h4>
-                <p className="text-muted small mb-0">Cobertura integral FULLCOVER™ que te protege ante cualquier eventualidad.</p>
-              </div>
+        <Container>
+          <div className="text-center mb-4">
+            <Badge bg="danger" className="mb-2 px-3 py-2">
+              PREGUNTAS FRECUENTES
+            </Badge>
+            <h2 className="fw-bold mb-2">
+              CONSULTAS SOBRE <span className="text-red">PISOS INDUSTRIALES DRM 360™</span>
+            </h2>
+          </div>
+          <Row>
+            <Col lg={9} className="mx-auto">
+              <Accordion defaultActiveKey="0" className="shadow-sm rounded-3 overflow-hidden">
+                {pisosFaqs.map((faq, idx) => (
+                  <Accordion.Item eventKey={String(idx)} key={idx}>
+                    <Accordion.Header>
+                      <span className="fw-bold text-dark">{faq.question}</span>
+                    </Accordion.Header>
+                    <Accordion.Body className="text-muted small lh-lg">
+                      {faq.answer}
+                    </Accordion.Body>
+                  </Accordion.Item>
+                ))}
+              </Accordion>
             </Col>
           </Row>
-          
-          <div className="mt-5">
-            <img 
-              src="/Gemini_Generated_Image_9jdci99jdci99jdc.png" 
-              alt="Esquema Visual Proceso DRM360" 
-              className="img-fluid rounded shadow" 
-              style={{maxHeight: '400px', objectFit: 'cover'}}
-              onError={(e) => {
-                e.target.onerror = null; 
-                e.target.src = "/img/placeholder-proceso.jpg";
-              }} 
-            />
-          </div>
         </Container>
       </section>
 
-      {/* 7. CTA FINAL */}
+      {/* 11. CTA FINAL */}
       <section className="py-5 bg-danger text-white">
         <Container className="text-center">
-          <h2 className="mb-4 fw-bold">¿LISTO PARA TRANSFORMAR TUS PISOS INDUSTRIALES?</h2>
-          <div className="lead mb-4 mx-auto" style={{maxWidth: '650px'}}>
-            <CheckListItem text="Obtén una evaluación gratuita con nuestros especialistas" />
-            <CheckListItem text="Servicio sin retrasos por falta de coordinación entre proveedores" />
-            <CheckListItem text="Sin sobreprecios al contratar servicios por separado" />
-            <CheckListItem text="4 servicios en 1, con garantía unificada FULLCOVER™" />
+          <h2 className="mb-4 fw-bold">¿LISTO PARA PROYECTAR TU PISO INDUSTRIAL SIN RIESGOS?</h2>
+          <div className="lead mb-4 mx-auto" style={{ maxWidth: '680px' }}>
+            <CheckListItem text="Diagnóstico técnico y relevamiento inicial sin cargo" />
+            <CheckListItem text="Sin retrasos ni reclamos cruzados por coordinación de gremios" />
+            <CheckListItem text="Ensayos de laboratorio propio DAROM LAB y tecnología Sika" />
+            <CheckListItem text="Sistema 4 en 1 con garantía escrita unificada FullCover™" />
           </div>
-          <ContactButton 
-            text="CONTACTAR AHORA" 
-            variant="light" 
-            className="px-5 py-3 fw-bold shadow text-danger" 
-          />
+          <div className="d-flex flex-column align-items-center">
+            <ContactButton
+              text="COTIZAR PISO INDUSTRIAL POR WHATSAPP"
+              sourceComponent="pisos_bottom_cta"
+              variant="dark"
+              className="px-5 py-3 shadow"
+            />
+            <span className="small text-white opacity-90 mt-2">
+              WhatsApp Comercial Directo: <strong>{CONTACT_INFO.whatsappDisplay}</strong>
+            </span>
+          </div>
         </Container>
       </section>
-
     </Container>
   );
 }

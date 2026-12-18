@@ -1,22 +1,21 @@
-/* Variables y Estilos Base Mejorados */
+/* Variables Institucionales Darom SA - Hormigón Elaborado */
 :root {
-  --hormigon-red: #E30613;
-  --hormigon-red-dark: #c40510;
+  --hormigon-red: #e30613;
+  --hormigon-red-dark: #b8040f;
   --hormigon-black: #1a1a1a;
-  --hormigon-dark: #333;
+  --hormigon-dark: #212529;
   --hormigon-light: #f8f9fa;
   --hormigon-white: #ffffff;
   --hormigon-gray: #6c757d;
-  --hormigon-overlay: rgba(26, 26, 26, 0.85);
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
-  --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
-  --border-radius: 12px;
+  --hormigon-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --hormigon-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --hormigon-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12);
+  --hormigon-shadow-lg: 0 10px 32px rgba(0, 0, 0, 0.16);
+  --hormigon-radius: 12px;
 }
 
 .hormigon-container {
-  font-family: 'Inter', 'Roboto', sans-serif;
+  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--hormigon-dark);
   line-height: 1.6;
   overflow-x: hidden;
@@ -24,938 +23,684 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-.hormigon-text-red { color: var(--hormigon-red) !important; }
-.hormigon-bg-red { background-color: var(--hormigon-red) !important; }
-.hormigon-bg-dark { background-color: var(--hormigon-black) !important; }
-
-/* Hero Section - CORREGIDO PARA MÓVIL */
-.hormigon-hero-section {
-  position: relative;
-  height: 100vh;
-  min-height: 700px;
-  max-height: 1200px;
-  overflow: hidden;
-  background: linear-gradient(135deg, var(--hormigon-black) 0%, #2a2a2a 100%);
+/* Colores utilitarios encapsulados para no pisar otras rutas */
+.hormigon-container .hormigon-text-red,
+.hormigon-container .text-red {
+  color: var(--hormigon-red) !important;
 }
 
-.video-container {
+.hormigon-container .hormigon-bg-red {
+  background-color: var(--hormigon-red) !important;
+}
+
+.hormigon-container .hormigon-bg-dark {
+  background-color: var(--hormigon-black) !important;
+}
+
+/* --------------------------------------------------------
+   HERO SECTION (OPTIMIZADO PARA VIDEO 720P SIN SOBRE-ZOOM)
+   -------------------------------------------------------- */
+.hormigon-container .hormigon-hero-section {
+  position: relative;
+  min-height: 78vh;
+  height: auto;
+  overflow: hidden;
+  background-color: #141414;
+  display: flex;
+  align-items: center;
+}
+
+.hormigon-container .video-container {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #141414;
+  overflow: hidden;
 }
 
-.hormigon-hero-video {
+.hormigon-container .hormigon-hero-video {
   width: 100%;
+  max-width: 1140px;
   height: 100%;
   object-fit: cover;
-  opacity: 0.7;
-  transition: opacity 1s ease;
+  object-position: center 45%;
+  transform: none;
+  opacity: 0.86;
+  transition: opacity 0.8s ease;
 }
 
-.video-overlay {
+/* En monitores anchos funde suavemente los laterales del video 720p con el fondo oscuro */
+@media (min-width: 1281px) {
+  .hormigon-container .hormigon-hero-video {
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%
+    );
+  }
+}
+
+.hormigon-container .video-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   background: linear-gradient(
     135deg,
-    rgba(227, 6, 19, 0.25) 0%,
-    rgba(26, 26, 26, 0.85) 50%,
-    rgba(26, 26, 26, 0.95) 100%
+    rgba(227, 6, 19, 0.18) 0%,
+    rgba(20, 20, 20, 0.76) 50%,
+    rgba(18, 18, 18, 0.9) 100%
   );
   z-index: 2;
+  pointer-events: none;
 }
 
-.video-control-btn {
+.hormigon-container .video-control-btn {
   position: absolute;
-  bottom: 30px;
-  right: 30px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  bottom: 24px;
+  right: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
+  color: #ffffff;
   z-index: 4;
-  backdrop-filter: blur(10px);
-  transition: var(--transition);
-  font-size: 1.2rem;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--hormigon-transition);
+  font-size: 1.05rem;
 }
 
-.video-control-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-  transform: scale(1.1);
-  box-shadow: var(--shadow-md);
+.hormigon-container .video-control-btn:hover {
+  background: rgba(227, 6, 19, 0.85);
+  border-color: #ffffff;
+  transform: scale(1.08);
+  box-shadow: var(--hormigon-shadow-md);
 }
 
-.video-loading-spinner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-}
-
-/* Overlay del contenido */
-.hormigon-hero-overlay {
+.hormigon-container .hormigon-hero-overlay {
   position: relative;
   z-index: 3;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-}
-
-.hormigon-hero-content-wrapper {
   width: 100%;
-  max-width: 1000px;
+  min-height: 78vh;
+  padding: 2.5rem 1rem;
+}
+
+.hormigon-container .hormigon-hero-content-wrapper {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
   text-align: center;
-  position: relative;
 }
 
-/* CORRECCIÓN PARA TÍTULO EN MÓVIL */
-.hero-title-line {
+.hormigon-container .hero-title-line {
   display: block;
-  line-height: 1.2;
-  margin-bottom: 0.2rem;
+  line-height: 1.15;
+  margin-bottom: 0.15rem;
 }
 
-.hormigon-hero-title {
-  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+.hormigon-container .hormigon-hero-title {
+  font-size: clamp(1.85rem, 4.3vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
   color: var(--hormigon-white);
-  text-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
   word-wrap: break-word;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 
-.hormigon-hero-title .text-red {
-  background: linear-gradient(135deg, var(--hormigon-red), #ff4444);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.hormigon-container .hormigon-hero-title .text-red {
+  color: #ff2a36 !important;
 }
 
-.hormigon-hero-subtitle {
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+.hormigon-container .hormigon-hero-subtitle {
+  font-size: clamp(1.05rem, 2.1vw, 1.3rem);
   color: var(--hormigon-white);
-  margin-bottom: 2.5rem;
-  font-weight: 600;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
   opacity: 0.95;
 }
 
-/* Grid de beneficios mejorado */
-.hormigon-benefits-grid {
+/* Grilla de diferenciales en portada */
+.hormigon-container .hormigon-benefits-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-  max-width: 600px;
-  margin: 0 auto 3rem auto;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  max-width: 740px;
+  margin: 0 auto 2rem auto;
 }
 
-.benefit-item {
+.hormigon-container .benefit-item {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 0.75rem;
-  padding: 1rem;
+  padding: 0.85rem 1rem;
   background: rgba(255, 255, 255, 0.1);
-  border-radius: var(--border-radius);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--hormigon-radius);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--hormigon-white);
   font-weight: 500;
-  transition: var(--transition);
+  font-size: 0.95rem;
+  transition: var(--hormigon-transition);
   text-align: left;
 }
 
-.benefit-item:hover {
-  background: rgba(255, 255, 255, 0.15);
+.hormigon-container .benefit-item:hover {
+  background: rgba(255, 255, 255, 0.16);
   transform: translateY(-2px);
 }
 
-.hormigon-check-icon {
-  color: var(--hormigon-red);
-  font-size: 1.2rem;
+.hormigon-container .hormigon-check-icon {
+  color: var(--hormigon-red) !important;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
-.hormigon-hero-discount {
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  margin: 2.5rem 0;
-  color: var(--hormigon-white);
-  line-height: 1.6;
-}
-
-.hormigon-hero-discount strong {
-  background: linear-gradient(135deg, var(--hormigon-red), #ff6b6b);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Contenedor de badges mejorado */
-.hero-badges-container {
+/* Insignias de respaldo en Hero */
+.hormigon-container .hero-badges-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
+  gap: 1.5rem;
   flex-wrap: wrap;
-  margin-top: 3rem;
+  margin-top: 1.75rem;
 }
 
-/* Badge de Google mejorado */
-.google-rating-badge {
-  background: rgba(255, 255, 255, 0.95) !important;
-  border-radius: 20px !important;
-  padding: 1rem 1.5rem !important;
-  box-shadow: var(--shadow-lg) !important;
-  border: 2px solid rgba(255, 255, 255, 0.3) !important;
-  transition: var(--transition);
-  text-decoration: none !important;
-  backdrop-filter: blur(10px);
+.hormigon-container .google-rating-badge {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-radius: 50rem !important;
+  box-shadow: var(--hormigon-shadow-md) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+  transition: var(--hormigon-transition);
 }
 
-.google-rating-badge:hover {
-  transform: translateY(-3px) !important;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2) !important;
-  background: rgba(255, 255, 255, 1) !important;
+.hormigon-container .google-rating-badge:hover {
+  transform: translateY(-2px);
+  background: #ffffff !important;
 }
 
-.google-rating-score {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #1a1a1a;
-  margin: 0 0.5rem;
-}
-
-.google-rating-details {
-  border-left: 1px solid rgba(0,0,0,0.1);
-  padding-left: 1rem;
-  line-height: 1.3;
-}
-
-.google-rating-details div:first-child {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #1a1a1a;
-}
-
-.google-rating-details div:last-child {
-  font-size: 0.8rem;
-  color: #666;
-}
-
-/* Badge Loma Negra CORREGIDO - Sin filtro blanco */
-.loma-negra-badge {
+.hormigon-container .loma-negra-badge {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1rem 1.5rem;
-  background: rgba(255,255,255,0.15);
-  border-radius: var(--border-radius);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.2);
-  transition: var(--transition);
+  padding: 0.75rem 1.35rem;
+  background: rgba(0, 0, 0, 0.42);
+  border-radius: var(--hormigon-radius);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: var(--hormigon-transition);
 }
 
-.loma-negra-badge:hover {
-  background: rgba(255,255,255,0.25);
-  transform: translateY(-2px);
+.hormigon-container .loma-negra-badge:hover {
+  background: rgba(0, 0, 0, 0.58);
 }
 
-.badge-label {
+.hormigon-container .badge-label {
   color: var(--hormigon-white);
-  margin-bottom: 0.5rem;
-  font-size: 0.8rem;
-  opacity: 0.9;
-  letter-spacing: 0.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.loma-negra-logo {
-  height: 45px;
-  transition: var(--transition);
-}
-
-/* Botones CTA mejorados */
-.hormigon-cta-button {
-  background: linear-gradient(135deg, var(--hormigon-red), var(--hormigon-red-dark));
-  border: none;
-  color: white;
+  margin-bottom: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
   font-weight: 700;
-  padding: 1rem 2.5rem;
-  border-radius: var(--border-radius);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  transition: var(--transition);
+}
+
+/* --------------------------------------------------------
+   BOTONES CTA INSTITUCIONALES
+   -------------------------------------------------------- */
+.hormigon-container .hormigon-cta-button {
+  background: linear-gradient(135deg, var(--hormigon-red), var(--hormigon-red-dark));
+  border: 2px solid transparent;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 0.9rem 2rem;
+  border-radius: var(--hormigon-radius);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: var(--hormigon-transition);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  box-shadow: var(--shadow-md);
-  position: relative;
-  overflow: hidden;
+  box-shadow: var(--hormigon-shadow-md);
 }
 
-.hormigon-cta-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transition: left 0.6s;
+.hormigon-container .hormigon-cta-button:hover {
+  background: linear-gradient(135deg, var(--hormigon-red-dark), #990008);
+  transform: translateY(-2px);
+  box-shadow: var(--hormigon-shadow-lg);
+  color: #ffffff;
 }
 
-.hormigon-cta-button:hover::before {
-  left: 100%;
+.hormigon-container .hormigon-cta-button.outline-light {
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  color: #ffffff;
 }
 
-.hormigon-cta-button:hover {
-  background: linear-gradient(135deg, var(--hormigon-red-dark), #b30000);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-lg);
-  color: white;
-  text-decoration: none;
+.hormigon-container .hormigon-cta-button.outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
-.hormigon-cta-button.outline-light {
-  background: transparent;
-  border: 2px solid rgba(255,255,255,0.3);
-  color: white;
-}
-
-.hormigon-cta-button.outline-light:hover {
-  background: rgba(255,255,255,0.1);
-  border-color: rgba(255,255,255,0.5);
-}
-
-/* Tipos de Hormigón - Mejorado */
-.hormigon-types-section {
-  background: linear-gradient(135deg, var(--hormigon-light) 0%, #f0f2f5 100%);
-  padding: 5rem 0;
-}
-
-.hormigon-type-card {
-  background: var(--hormigon-white);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-  height: 100%;
-  border-top: 4px solid var(--hormigon-red);
-  transition: var(--transition);
-  padding: 2.5rem 2rem;
-  margin: 1rem;
-  text-align: center;
-}
-
-.hormigon-type-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-}
-
-/* Grid de características mejorado */
-.hormigon-features-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 2rem 0;
-}
-
-.feature-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem;
-  background: rgba(212, 18, 31, 0.05);
-  border-radius: var(--border-radius);
-  border-left: 4px solid var(--hormigon-red);
-}
-
-.feature-item span {
-  flex: 1;
-  color: var(--hormigon-dark);
-  font-weight: 500;
-}
-
-/* ===== ESTILOS ESPECÍFICOS PARA STATS SECTION - NO AFECTA OTRAS PÁGINAS ===== */
-
-/* Estadísticas mejoradas - FONDO OSCURO CORREGIDO */
-.hormigon-stats-section {
-  background: linear-gradient(135deg, var(--hormigon-black) 0%, #2a2a2a 100%);
-  padding: 5rem 0;
-}
-
-.hormigon-stats-section .text-white {
-  color: var(--hormigon-white) !important;
-}
-
-/* Grid de features específico para stats */
-.hormigon-stats-features-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  margin: 2rem 0;
-}
-
-.hormigon-stats-feature-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem;
-  background: #ffffff !important;
-  border-radius: var(--border-radius);
-  border-left: 4px solid var(--hormigon-red);
-  box-shadow: var(--shadow-sm);
-}
-
-.hormigon-stats-feature-text {
-  flex: 1;
-  color: #000000 !important;
-  font-weight: 600;
-  font-size: 1rem;
-  margin: 0;
-}
-
-/* Cards de estadísticas específicas */
-.hormigon-stats-card {
-  background: #ffffff !important;
-  border-radius: var(--border-radius);
-  padding: 2.5rem 2rem;
-  box-shadow: var(--shadow-md);
-  border: 1px solid #e0e0e0;
-  transition: var(--transition);
-  text-align: center;
-  height: 100%;
-}
-
-.hormigon-stats-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--hormigon-red);
-}
-
-.hormigon-stats-value {
-  font-size: 2.5rem;
+/* --------------------------------------------------------
+   TÍTULOS DE SECCIÓN (CON SUBRAYADO SIN SOLAPAMIENTO)
+   -------------------------------------------------------- */
+.hormigon-container .hormigon-section-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
   font-weight: 800;
-  margin-bottom: 0.5rem;
-  color: #E30613 !important;
-}
-
-.hormigon-stats-label {
-  color: #000000 !important;
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin: 0;
-}
-
-/* Ícono específico para stats */
-.hormigon-stats-check-icon {
-  color: var(--hormigon-red) !important;
-  font-size: 1.3rem;
-  margin-top: 2px;
-  flex-shrink: 0;
-}
-
-/* Beneficios mejorados */
-.hormigon-benefits-section {
-  background: linear-gradient(135deg, #f8f9fa 0%, var(--hormigon-white) 100%);
-  padding: 5rem 0;
-}
-
-.hormigon-benefit-card {
-  padding: 2.5rem 2rem;
-  background: var(--hormigon-white);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-sm);
-  height: 100%;
-  transition: var(--transition);
-  border: 1px solid rgba(0,0,0,0.05);
-  position: relative;
-  overflow: hidden;
-}
-
-.hormigon-benefit-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(135deg, var(--hormigon-red), var(--hormigon-red-dark));
-}
-
-.hormigon-benefit-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow-lg);
-}
-
-.hormigon-benefit-card.active {
-  background: linear-gradient(135deg, var(--hormigon-white) 0%, #f8f9fa 100%);
-  box-shadow: var(--shadow-md);
-}
-
-.hormigon-benefit-logo-container {
-  height: 100px;
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hormigon-benefit-img {
-  max-height: 80px;
-  max-width: 200px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  transition: var(--transition);
-  filter: grayscale(100%) brightness(0.8);
-}
-
-.hormigon-benefit-card:hover .hormigon-benefit-img,
-.hormigon-benefit-card.active .hormigon-benefit-img {
-  filter: grayscale(0%) brightness(1);
-  transform: scale(1.1);
-}
-
-.hormigon-benefit-title {
-  font-size: 1.3rem;
-  color: var(--hormigon-black);
-  margin-bottom: 1rem;
-  font-weight: 700;
-}
-
-.hormigon-benefit-text {
-  color: var(--hormigon-dark);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-/* Servicio de Bombeo mejorado - IMÁGENES CORREGIDAS */
-.hormigon-pumping-section {
-  background: var(--hormigon-white);
-  padding: 5rem 0;
-}
-
-.pumping-image-container {
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--hormigon-light);
-}
-
-.hormigon-pumping-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: var(--transition);
-}
-
-.hormigon-pumping-img:hover {
-  transform: scale(1.02);
-}
-
-/* Proveedores - Carrusel */
-.hormigon-suppliers-section {
-  background: var(--hormigon-light);
-  padding: 5rem 0;
-}
-
-.suppliers-carousel-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px 0;
-}
-
-.supplier-card {
-  background: white;
-  border-radius: 10px;
-  padding: 25px;
-  margin: 0 10px;
-  height: 150px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: var(--transition);
-}
-
-.supplier-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-}
-
-.supplier-logo {
-  max-height: 80px;
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.8;
-  transition: var(--transition);
-}
-
-.supplier-card:hover .supplier-logo {
-  filter: grayscale(0%);
-  opacity: 1;
-  transform: scale(1.05);
-}
-
-/* Sección Sobre Nosotros */
-.hormigon-about-section {
-  background: var(--hormigon-white);
-  padding: 5rem 0;
-}
-
-.hormigon-about-img {
-  width: 100%;
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-lg);
-  transition: var(--transition);
-}
-
-.hormigon-about-img:hover {
-  transform: scale(1.02);
-}
-
-/* Secciones comunes mejoradas */
-.hormigon-section-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
-  margin-bottom: 3rem;
-  text-align: center;
+  padding-bottom: 0.85rem;
   position: relative;
   color: var(--hormigon-black);
 }
 
-.hormigon-section-title::after {
+.hormigon-container .hormigon-section-title::after {
   content: '';
   position: absolute;
-  bottom: -15px;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 80px;
+  width: 72px;
   height: 4px;
   background: linear-gradient(135deg, var(--hormigon-red), var(--hormigon-red-dark));
   border-radius: 2px;
 }
 
-.hormigon-section-subtitle {
-  font-size: 1.3rem;
-  margin-bottom: 2rem;
+/* Alineación a la izquierda en bloques de 2 columnas en escritorio */
+@media (min-width: 992px) {
+  .hormigon-container .hormigon-pumping-section .hormigon-section-title,
+  .hormigon-container .hormigon-about-section .hormigon-section-title {
+    text-align: left;
+  }
+
+  .hormigon-container .hormigon-pumping-section .hormigon-section-title::after,
+  .hormigon-container .hormigon-about-section .hormigon-section-title::after {
+    left: 0;
+    transform: none;
+  }
+}
+
+.hormigon-container .hormigon-section-subtitle {
+  font-size: 1.12rem;
   color: var(--hormigon-dark);
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
-/* Carrusel mejorado */
-.carousel {
-  border-radius: var(--border-radius);
+/* --------------------------------------------------------
+   CALCULADORA DE M³ Y TABLA TÉCNICA DE HORMIGONES
+   -------------------------------------------------------- */
+.hormigon-container #calculadora-m3 .form-control:focus,
+.hormigon-container #calculadora-m3 .form-select:focus,
+.hormigon-container #calculadora-m3 .form-check-input:focus {
+  border-color: rgba(227, 6, 19, 0.55);
+  box-shadow: 0 0 0 0.2rem rgba(227, 6, 19, 0.15);
+}
+
+.hormigon-container #calculadora-m3 .form-check-input:checked {
+  background-color: var(--hormigon-red);
+  border-color: var(--hormigon-red);
+}
+
+.hormigon-container #tipos-hormigon .table th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.hormigon-container #tipos-hormigon .table td {
+  vertical-align: middle;
+  padding-top: 0.95rem;
+  padding-bottom: 0.95rem;
+}
+
+/* --------------------------------------------------------
+   TARJETAS DE BENEFICIOS Y GARANTÍAS
+   -------------------------------------------------------- */
+.hormigon-container .hormigon-benefits-section {
+  background: linear-gradient(135deg, #f8f9fa 0%, var(--hormigon-white) 100%);
+}
+
+.hormigon-container .hormigon-benefit-card {
+  padding: 2rem 1.5rem;
+  background: var(--hormigon-white);
+  border-radius: var(--hormigon-radius);
+  box-shadow: var(--hormigon-shadow-sm);
+  height: 100%;
+  transition: var(--hormigon-transition);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  position: relative;
   overflow: hidden;
+  text-align: center;
 }
 
-.carousel-indicators button {
-  width: 12px;
-  height: 12px;
+.hormigon-container .hormigon-benefit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(135deg, var(--hormigon-red), var(--hormigon-red-dark));
+}
+
+.hormigon-container .hormigon-benefit-card:hover,
+.hormigon-container .hormigon-benefit-card.active {
+  transform: translateY(-6px);
+  box-shadow: var(--hormigon-shadow-lg);
+}
+
+.hormigon-container .hormigon-benefit-logo-container {
+  height: 88px;
+  margin-bottom: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hormigon-container .hormigon-benefit-img {
+  max-height: 74px;
+  max-width: 180px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: var(--hormigon-transition);
+}
+
+.hormigon-container .hormigon-benefit-card:hover .hormigon-benefit-img {
+  transform: scale(1.06);
+}
+
+.hormigon-container .hormigon-benefit-title {
+  font-size: 1.15rem;
+  color: var(--hormigon-black);
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.hormigon-container .hormigon-benefit-text {
+  color: #495057;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------
+   SERVICIO DE BOMBEO
+   -------------------------------------------------------- */
+.hormigon-container .pumping-image-container {
+  border-radius: var(--hormigon-radius);
+  overflow: hidden;
+  box-shadow: var(--hormigon-shadow-md);
+  height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.hormigon-container .hormigon-pumping-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.75rem;
+  transition: var(--hormigon-transition);
+}
+
+.hormigon-container .hormigon-pumping-img:hover {
+  transform: scale(1.03);
+}
+
+/* --------------------------------------------------------
+   SECCIÓN STATS Y VENTA CRUZADA DE OBRA GRUESA
+   -------------------------------------------------------- */
+.hormigon-container .hormigon-stats-section {
+  background: linear-gradient(135deg, var(--hormigon-black) 0%, #2b2b2b 100%);
+}
+
+.hormigon-container .hormigon-stats-section a:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(227, 6, 19, 0.6) !important;
+}
+
+.hormigon-container .hormigon-stats-card {
+  background: #ffffff !important;
+  border-radius: var(--hormigon-radius);
+  padding: 2.1rem 1.25rem;
+  box-shadow: var(--hormigon-shadow-md);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: var(--hormigon-transition);
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hormigon-container .hormigon-stats-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--hormigon-red);
+}
+
+.hormigon-container .hormigon-stats-value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 0.4rem;
+  color: var(--hormigon-red) !important;
+}
+
+.hormigon-container .hormigon-stats-label {
+  color: #111111 !important;
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* --------------------------------------------------------
+   PLANTA, TRAYECTORIA Y PROVEEDORES
+   -------------------------------------------------------- */
+.hormigon-container .hormigon-features-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+.hormigon-container .feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  background: #ffffff;
+  border-radius: var(--hormigon-radius);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-left: 4px solid var(--hormigon-red);
+}
+
+.hormigon-container .feature-item span {
+  flex: 1;
+  color: var(--hormigon-dark);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.hormigon-container .suppliers-carousel-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.hormigon-container .supplier-card {
+  height: 120px;
+  transition: var(--hormigon-transition);
+}
+
+.hormigon-container .supplier-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--hormigon-shadow-md) !important;
+}
+
+.hormigon-container .supplier-logo {
+  filter: grayscale(100%);
+  transition: var(--hormigon-transition);
+}
+
+.hormigon-container .supplier-card:hover .supplier-logo {
+  filter: grayscale(0%);
+  opacity: 1 !important;
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------
+   CARRUSELES Y ACORDEÓN ENCAPSULADOS EN HORMIGÓN
+   -------------------------------------------------------- */
+.hormigon-container .carousel {
+  border-radius: var(--hormigon-radius);
+}
+
+.hormigon-container .carousel-indicators button {
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  margin: 0 6px;
+  margin: 0 5px;
 }
 
-.carousel-control-prev,
-.carousel-control-next {
-  width: 50px;
-  height: 50px;
-  background: rgba(227, 6, 19, 0.9);
+.hormigon-container .carousel-control-prev,
+.hormigon-container .carousel-control-next {
+  width: 44px;
+  height: 44px;
+  background: rgba(227, 6, 19, 0.88);
   border-radius: 50%;
   top: 50%;
   transform: translateY(-50%);
-  opacity: 0.8;
-  transition: var(--transition);
+  opacity: 0.85;
+  transition: var(--hormigon-transition);
 }
 
-.carousel-control-prev:hover,
-.carousel-control-next:hover {
+.hormigon-container .carousel-control-prev:hover,
+.hormigon-container .carousel-control-next:hover {
   opacity: 1;
-  transform: translateY(-50%) scale(1.1);
+  transform: translateY(-50%) scale(1.08);
 }
 
-.carousel-control-prev {
-  left: 20px;
+.hormigon-container .carousel-control-prev {
+  left: 12px;
 }
 
-.carousel-control-next {
-  right: 20px;
+.hormigon-container .carousel-control-next {
+  right: 12px;
 }
 
-/* Responsive Design Mejorado - CORREGIDO PARA MÓVIL */
-@media (max-width: 1200px) {
-  .hormigon-benefits-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.hormigon-container .accordion-button:not(.collapsed) {
+  background-color: rgba(227, 6, 19, 0.08);
+  color: var(--hormigon-red-dark);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.08);
 }
 
-@media (max-width: 992px) {
-  .hormigon-hero-section {
-    min-height: 400px;
-  }
-  
-  .hero-badges-container {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  
-  .hormigon-benefits-grid {
-    grid-template-columns: 1fr;
-    max-width: 400px;
-  }
-  
-  .hormigon-type-card {
-    padding: 2rem 1.5rem;
-  }
-  
-  .pumping-image-container {
-    height: 350px;
-  }
+.hormigon-container .accordion-button:focus {
+  border-color: rgba(227, 6, 19, 0.35);
+  box-shadow: 0 0 0 0.2rem rgba(227, 6, 19, 0.15);
 }
 
-@media (max-width: 768px) {
-  .hormigon-hero-section {
-    min-height: 500px;
-    height: 110vh;
-  }
-  
-  .hormigon-hero-content-wrapper {
-    padding: 0 1rem;
-  }
-  
-  .hormigon-hero-title {
-    font-size: 1.8rem;
-    line-height: 1.3;
-  }
-  
-  .hero-title-line {
-    margin-bottom: 0.3rem;
-  }
-  
-  .video-control-btn {
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-  }
-  
-  .hormigon-benefit-card {
-    padding: 2rem 1.5rem;
-  }
-  
-  .supplier-card {
-    height: 120px;
-    padding: 15px;
-  }
-  
-  .supplier-logo {
-    max-height: 60px;
-  }
-  
-  .carousel-control-prev,
-  .carousel-control-next {
-    width: 40px;
-    height: 40px;
-  }
-  
-  .carousel-control-prev {
-    left: 10px;
-  }
-  
-  .carousel-control-next {
-    right: 10px;
-  }
-  
-  .pumping-image-container {
-    height: 300px;
-  }
-  
-  .benefit-item {
+/* --------------------------------------------------------
+   RESPONSIVE MÓVIL Y ACCESIBILIDAD
+   -------------------------------------------------------- */
+@media (max-width: 991.98px) {
+  .hormigon-container .hormigon-section-title {
     text-align: center;
-    justify-content: flex-start;
   }
 
-  /* Corrección responsive para features stats */
-  .hormigon-stats-feature-item {
-    padding: 0.875rem;
+  .hormigon-container .hormigon-benefits-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
   }
-  
-  .hormigon-stats-feature-text {
-    font-size: 0.95rem;
-  }
-  
-  .hormigon-stats-card {
-    padding: 2rem 1rem;
-  }
-  
-  .hormigon-stats-value {
-    font-size: 2rem;
+
+  .hormigon-container .pumping-image-container {
+    height: 320px;
   }
 }
 
-@media (max-width: 576px) {
-  .hormigon-hero-title {
-    font-size: 1.6rem;
-    line-height: 1.3;
-    margin-bottom: 1rem;
+@media (max-width: 767.98px) {
+  .hormigon-container .hormigon-hero-section,
+  .hormigon-container .hormigon-hero-overlay {
+    min-height: auto;
   }
-  
-  .hero-title-line {
-    margin-bottom: 0.3rem;
+
+  .hormigon-container .hormigon-hero-overlay {
+    padding: 2.75rem 0.75rem 3.25rem;
   }
-  
-  .hormigon-section-title {
-    font-size: 1.8rem;
-  }
-  
-  .hormigon-benefits-grid {
-    gap: 0.75rem;
-  }
-  
-  .benefit-item {
-    padding: 0.75rem;
+
+  .hormigon-container .video-control-btn {
+    bottom: 14px;
+    right: 14px;
+    width: 42px;
+    height: 42px;
     font-size: 0.9rem;
   }
-  
-  .feature-item {
-    padding: 0.75rem;
+
+  .hormigon-container .pumping-image-container {
+    height: 260px;
   }
-  
-  .feature-item span {
-    font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  .hormigon-container .hormigon-hero-section .hormigon-cta-button {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.92rem;
   }
-  
-  .hormigon-stats-feature-item {
-    padding: 0.75rem;
+
+  .hormigon-container .benefit-item {
+    padding: 0.75rem 0.85rem;
+    font-size: 0.88rem;
   }
-  
-  .hormigon-stats-feature-text {
-    font-size: 0.9rem;
-  }
-  
-  .hormigon-stats-card {
+
+  .hormigon-container .hormigon-stats-card {
     padding: 1.5rem 1rem;
   }
-  
-  .hormigon-stats-value {
-    font-size: 1.8rem;
-  }
-  
-  .hormigon-stats-label {
-    font-size: 1rem;
-  }
-  
-  .google-rating-badge {
-    padding: 0.75rem 1rem !important;
-  }
-  
-  .supplier-card {
-    height: 100px;
-    padding: 15px;
-  }
-  
-  .supplier-logo {
-    max-height: 50px;
-  }
-  
-  .pumping-image-container {
-    height: 250px;
-  }
-  
-  .hormigon-hero-overlay {
-    padding: 1rem 0.5rem;
-  }
-  
-  .hormigon-hero-content-wrapper {
-    padding: 0 0.5rem;
-  }
-  
-  .hormigon-cta-button {
-    padding: 0.875rem 1.5rem;
-    font-size: 0.9rem;
-    width: 100%;
-    max-width: 280px;
-  }
-  
-  .d-flex.flex-column.flex-sm-row .hormigon-cta-button {
-    margin-bottom: 0.5rem;
+
+  .hormigon-container .hormigon-stats-value {
+    font-size: 1.9rem;
   }
 }
 
-/* Corrección adicional para pantallas muy pequeñas */
-@media (max-width: 360px) {
-  .hormigon-hero-title {
-    font-size: 1.4rem;
-  }
-  
-  .hero-title-line {
-    font-size: 1.3rem;
+@media (hover: none) {
+  .hormigon-container .hormigon-benefit-card:hover,
+  .hormigon-container .supplier-card:hover,
+  .hormigon-container .hormigon-cta-button:hover {
+    transform: none;
   }
 }
 
-/* Animaciones y mejoras de rendimiento */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  .hormigon-container *,
+  .hormigon-container *::before,
+  .hormigon-container *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Mejoras de accesibilidad */
-@media (hover: none) {
-  .hormigon-benefit-card:hover,
-  .hormigon-type-card:hover,
-  .supplier-card:hover {
-    transform: none;
-  }
-  
-  .hormigon-cta-button:hover {
-    transform: none;
-  }
-}
-
-/* Scroll suave */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Asegurar que todos los textos en fondos oscuros sean blancos */
-.bg-dark .text-dark,
-.bg-dark .hormigon-section-title,
-.bg-dark .hormigon-section-subtitle {
-  color: var(--hormigon-white) !important;
-}
-
-/* Corrección específica para textos en sección de estadísticas */
-.hormigon-stats-section .text-dark {
-  color: var(--hormigon-white) !important;
-}
-
-/* Centrado de botones */
-.text-center .hormigon-cta-button {
-  display: inline-flex;
 }
