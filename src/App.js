@@ -2,7 +2,7 @@ import React, { useEffect, useContext, useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet';
 import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Navbar, Nav, Container, NavDropdown } from 'react-bootstrap';
-import { FaFacebook, FaInstagram, FaYoutube, FaWhatsapp, FaShoppingCart, FaArrowUp } from 'react-icons/fa';
+import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube, FaWhatsapp, FaShoppingCart, FaArrowUp } from 'react-icons/fa';
 import { CartProvider, CartContext } from './contexts/CartContext';
 import {
     captureAttributionParams,
@@ -100,6 +100,9 @@ function App() {
                                     <Nav.Link href="https://www.instagram.com/daromsa/" target="_blank" rel="noopener noreferrer nofollow" className="social-link" aria-label="Instagram">
                                         <FaInstagram className="social-icon" />
                                     </Nav.Link>
+                                    <Nav.Link href="https://www.linkedin.com/company/daromconstruccionessa" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
+                                      <FaLinkedin className="social-icon" />
+                                  </Nav.Link>
                                     <Nav.Link href="https://www.youtube.com/watch?v=--7y8f63ZPk" target="_blank" rel="noopener noreferrer nofollow" className="social-link" aria-label="YouTube">
                                         <FaYoutube className="social-icon" />
                                     </Nav.Link>

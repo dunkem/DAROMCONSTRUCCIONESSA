@@ -189,7 +189,7 @@ export function getMasterOrganizationSchema() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'ConstructionBusiness',
+        '@type': 'HomeAndConstructionBusiness',
         '@id': `${SITE_URL}/#organization`,
         name: 'Darom SA',
         legalName: 'Darom Construcciones S.A.',
@@ -270,13 +270,7 @@ export function getMasterOrganizationSchema() {
             }
           }
         ],
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: CONTACT_INFO.googleRating,
-          reviewCount: String(CONTACT_INFO.googleReviewsCount),
-          bestRating: '5',
-          worstRating: '1'
-        },
+        
         knowsAbout: [
           'Hormigón Elaborado H8 a H47',
           'Bombeo de Hormigón con Bomba Pluma y Arrastre',
@@ -289,7 +283,8 @@ export function getMasterOrganizationSchema() {
         sameAs: [
           'https://www.facebook.com/DAROMSRL',
           'https://www.instagram.com/daromsa/',
-          'https://www.youtube.com/watch?v=--7y8f63ZPk'
+          'https://www.youtube.com/watch?v=--7y8f63ZPk',
+          'https://www.linkedin.com/company/daromconstruccionessa',
         ]
       }
     ]

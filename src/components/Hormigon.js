@@ -83,7 +83,7 @@ const hormigonTechnicalMatrix = [
     type: 'Estructural Residencial y Bombeable',
     slump: 'Asentamiento 10 a 18 cm (Directo o Bombeable)',
     applications:
-      'Plateas de fundación, zapatas, vigas de encadenado, columnas y losas de viviendas desde cero en barrios cerrados y obra civil.',
+      'Plateas de fundación, zapatas, vigas de encadenado, columnas y losas para viviendas desde cero, obras particulares y obra civil.',
     normative: 'CIRSOC 200-2024 / CIRSOC 201-2025'
   },
   {
@@ -121,20 +121,23 @@ const hormigonTechnicalMatrix = [
 ];
 
 const suppliers = [
-  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra' },
-  { src: '/LOGOSIKA.png', alt: 'Sika Argentina' },
-  { src: '/logoacindarofi.png', alt: 'Red Acindar' },
-  { src: '/logodafre.jpg', alt: 'Dafre' },
-  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
-  { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
-  { src: '/logoeleprint.png', alt: 'Eleprint' },
-  { src: '/logogoldir.png', alt: 'Goldir' },
-  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones' },
-  { src: '/logoaubasa.png', alt: 'AUBASA' },
-  { src: '/logopfisterer.png', alt: 'Pfisterer' },
-  { src: '/logoweber.png', alt: 'Weber' },
-  { src: '/logofanelli.png', alt: 'Fanelli' },
-  { src: '/logoctibor.png', alt: 'Ctibor' }
+    // Marcas líderes de materiales comercializadas
+    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+
+    // Constructoras y empresas de infraestructura que confían en Darom
+    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const stats = [
@@ -203,7 +206,7 @@ const hormigonFaqs = [
   {
     question: '¿Cuándo conviene contratar Bomba Pluma y cuándo Bomba de Arrastre estacionaria?',
     answer:
-      'La Bomba Pluma (SX36/32, hasta 130 m³/h) cuenta con brazo hidráulico articulado ideal para hormigonar losas en altura, edificios y grandes superficies con rapidez. La Bomba Estacionaria de Arrastre (CIFA SP 750, 50-100 m³/h) trabaja mediante tendido de cañerías por suelo, siendo la solución óptima en barrios cerrados con cables bajos o arboleda, frentes angostos o coladas a gran distancia horizontal hacia el fondo del lote.'
+      'La Bomba Pluma (SX36/32, hasta 130 m³/h) cuenta con brazo hidráulico articulado ideal para hormigonar losas en altura, edificios y grandes superficies con rapidez. La Bomba Estacionaria de Arrastre (CIFA SP 750, 50-100 m³/h) trabaja mediante tendido de cañerías por suelo, siendo la solución óptima en obras con cables bajos o arboleda, frentes angostos o coladas a gran distancia horizontal hacia el fondo del lote.'
   },
   {
     question: '¿Cómo certifica DAROM LAB la resistencia real del hormigón entregado?',
@@ -218,14 +221,14 @@ const hormigonFaqs = [
   {
     question: '¿Puedo unificar el hormigón con la compra de hierro, mallas y movimiento de suelo?',
     answer:
-      'Sí. En Darom SA podés centralizar el estudio y movimiento de suelo con tosca compactada, el hierro estructural Acindar / mallas electrosoldadas / film / ladrillos y el hormigón elaborado con bombeo. Esto simplifica el ingreso de documentación a countries, evita reclamos cruzados entre proveedores y reduce tiempos muertos de cuadrillas.'
+      'Sí. En Darom SA podés centralizar el estudio y movimiento de suelo con tosca compactada, el hierro estructural Acindar / mallas electrosoldadas / film / ladrillos y el hormigón elaborado con bombeo. Esto agiliza el ingreso a cualquier obra con flota propia y documentación (ART y seguros) al día.'
   }
 ];
 
 const PROJECT_OPTIONS = [
   {
     value: 'casa_desde_cero',
-    label: 'Casa desde cero / Barrio Cerrado (Country)',
+    label: 'Casa desde cero / Obra Particular',
     suggestedResistance: 'H-21 Bombeable (Platea / Losa / Vigas)'
   },
   {
@@ -661,7 +664,7 @@ const ConcreteCalculator = () => {
                 >
                   <option value="Bomba Pluma">Bomba Pluma (Altura / Gran alcance)</option>
                   <option value="Bomba de Arrastre">
-                    Bomba de Arrastre (Countries / Cañería por suelo)
+                    Bomba de Arrastre (Cañería por suelo / Cables bajos o fondo de lote)
                   </option>
                   <option value="Directo de Mixer">Descarga Directa de Mixer (Canaleta)</option>
                   <option value="Consultar">Consultar qué equipo conviene</option>
@@ -1124,7 +1127,7 @@ function Hormigon() {
                   Bombas Estacionarias de Arrastre CIFA SP 750 (50 a 100 m³/h)
                 </h3>
                 <p className="small text-muted mb-0">
-                  Ideales para barrios cerrados (Hudson, Quilmes, Berazategui, City Bell) con restricción de altura o cableado aéreo, accesos angostos y tendidos largos por cañería hacia el interior del lote.
+                  Ideales para obras en Hudson, Quilmes, Berazategui, Florencio Varela y La Plata con restricción de altura, cableado aéreo, accesos angostos o tendidos largos hacia el fondo del terreno.
                 </p>
               </div>
 
@@ -1308,9 +1311,12 @@ function Hormigon() {
       {/* EMPRESAS Y ALIANZAS */}
       <section className="hormigon-suppliers-section py-5 bg-light border-top">
         <Container>
-          <h2 className="text-center mb-5 text-dark fw-bold">
-            EMPRESAS Y MARCAS QUE <span className="text-red">NOS ACOMPAÑAN</span>
+          <h2 className="text-center mb-2 text-dark fw-bold">
+            CONSTRUCTORAS Y MARCAS LÍDERES QUE <span className="text-red">NOS ACOMPAÑAN</span>
           </h2>
+          <p className="text-center text-muted small mb-5">
+            Insumos certificados de primera línea y provisión continua de hormigón elaborado para grandes constructoras y obras de infraestructura.
+          </p>
           <div className="suppliers-carousel-container">
             <Carousel indicators={false} interval={3000} pause="hover" touch={true} wrap={true} variant="dark">
               {Array.from({ length: Math.ceil(suppliers.length / 6) }).map((_, slideIndex) => (

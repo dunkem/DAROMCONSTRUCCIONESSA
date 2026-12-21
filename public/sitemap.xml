@@ -5,7 +5,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://daromsa.com.ar/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -22,7 +22,7 @@
   <!-- Hormigón Elaborado y Bombeo -->
   <url>
     <loc>https://daromsa.com.ar/services/hormigon</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -42,7 +42,7 @@
   <!-- Materiales Gruesos por Volumen y Acopio -->
   <url>
     <loc>https://daromsa.com.ar/services/materiales</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -62,7 +62,7 @@
   <!-- Estudio y Movimiento de Suelos -->
   <url>
     <loc>https://daromsa.com.ar/services/suelos</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -82,7 +82,7 @@
   <!-- Pisos Industriales DRM 360 -->
   <url>
     <loc>https://daromsa.com.ar/services/pisos</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -102,7 +102,7 @@
   <!-- La Empresa -->
   <url>
     <loc>https://daromsa.com.ar/about</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -110,7 +110,7 @@
   <!-- Contacto -->
   <url>
     <loc>https://daromsa.com.ar/contact</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>

@@ -65,7 +65,7 @@ const services = [
     src: '/portadacoralon.JPG',
     title: 'MATERIALES GRUESOS Y ACOPIO',
     description:
-      'Abastecimiento por volumen y acopio programado para casas desde cero, barrios cerrados, edificios y naves industriales en Zona Sur y La Plata.',
+      'Corralón mayorista con precios por volumen, acopio programado y flota propia de hidrogrúas para viviendas desde cero, obras particulares, edificios e industrias en Zona Sur y La Plata.',
     features: [
       'Hierro Acindar, cemento Loma Negra y áridos',
       'Hidrófugos Sika/Weber y ladrillos cerámicos',
@@ -118,7 +118,7 @@ const obraIntegralPains = [
   },
   {
     icon: FaClipboardCheck,
-    title: 'Legajo Único para Countries y Parques Industriales',
+    title: 'Flota Propia y Documentación al Día',
     description:
       'Simplificá semanas de trámites administrativos presentando una sola carpeta corporativa de ART, seguros de flota y Seguridad e Higiene para toda la etapa pesada de tu obra.'
   },
@@ -162,21 +162,23 @@ const featuredProducts = [
 ];
 
 const suppliers = [
-  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Aliado Estratégico Darom SA' },
-  { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos y Fibras Estructurales' },
-  { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros Estructurales y Mallas' },
-  { src: '/logodafre.jpg', alt: 'Dafre' },
-  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
-  { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
-  { src: '/logoeleprint.png', alt: 'Eleprint Constructora' },
-  { src: '/logogoldir.png', alt: 'Goldir' },
-  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones' },
-  { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires' },
-  { src: '/logopfisterer.png', alt: 'Pfisterer' },
-  { src: '/logoweber.png', alt: 'Weber Saint-Gobain' },
-  { src: '/logofanelli.png', alt: 'Cerámica Fanelli' },
-  { src: '/posesalogo.jpg', alt: 'Pose S.A.' },
-  { src: '/logoctibor.png', alt: 'Ladrillos Ctibor' }
+    // Marcas líderes de materiales comercializadas
+    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+
+    // Constructoras y empresas de infraestructura que confían en Darom
+    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const testimonios = [
@@ -264,7 +266,7 @@ const homeFaqs = [
   {
     question: '¿Comercializan materiales de terminación como grifería, sanitarios, pintura o electricidad?',
     answer:
-      'No. En Darom SA nos especializamos exclusivamente en obra gruesa, ingeniería de suelos y estructuras de hormigón para viviendas completas desde cero, barrios cerrados, edificios y naves industriales. No comercializamos materiales de terminación (grifería, sanitarios, pintura, cerámicas, pisos residenciales de interior ni materiales eléctricos).'
+      'No. En Darom SA nos especializamos exclusivamente en obra gruesa, ingeniería de suelos y estructuras de hormigón para viviendas completas desde cero, obras particulares, edificios y naves industriales. No comercializamos materiales de terminación (grifería, sanitarios, pintura, cerámicas, pisos residenciales de interior ni materiales eléctricos).'
   },
   {
     question: '¿Cómo se verifica la calidad y resistencia real del hormigón entregado en obra?',
@@ -272,14 +274,14 @@ const homeFaqs = [
       'Cada despacho sale de nuestra planta en PITEC (Florencio Varela) con ticket de pesada electrónica automatizada, precinto de seguridad inviolable y monitoreo GPS. Además, nuestro laboratorio propio DAROM LAB realiza muestreo en planta y en obra, moldeando y curando probetas bajo normas IRAM 1524 e IRAM 1546 para ensayar resistencia a compresión a 7 y 28 días en prensa mecánica UTEST UTC-4712 con calibración metrológica anual.'
   },
   {
-    question: '¿En qué localidades y barrios cerrados operan y dónde están sus sedes?',
+    question: '¿En qué localidades de Zona Sur y Gran La Plata operan y dónde están sus sedes?',
     answer:
       'Contamos con Oficina Comercial en el Edificio Downtown Greenville (Calle 152 N° 6352, Guillermo E. Hudson) y Planta Industrial en el Parque Industrial y Tecnológico de Florencio Varela (PITEC). Abastecemos de forma directa obras en Hudson, Berazategui, Florencio Varela, Quilmes, La Plata, City Bell, Gonnet, Ensenada, Avellaneda, Lanús, Lomas de Zamora, Almirante Brown y CABA Sur / Puerto Madero.'
   },
   {
     question: '¿Qué ventaja tiene contratar suelo, hormigón y materiales gruesos en un solo proveedor?',
     answer:
-      'Unificar la obra gruesa evita reclamos cruzados entre el suelero, la hormigonera y la bomba, reduce tiempos muertos de cuadrillas gracias a la coordinación logística integrada, simplifica el ingreso a countries o parques industriales con un único legajo de ART y seguros, y permite fijar condiciones comerciales mediante acopio programado por etapas.'
+      'Unificar la obra gruesa evita reclamos cruzados entre el suelero, la hormigonera y la bomba, reduce tiempos muertos de cuadrillas gracias a la coordinación logística integrada, agiliza el ingreso a cualquier obra o parque industrial con flota propia y documentación (ART y seguros) al día, y permite fijar condiciones comerciales mediante acopio programado por etapas.'
   }
 ];
 
@@ -525,7 +527,7 @@ function Home() {
   TU OBRA GRUESA COMPLETA EN UN <span className="text-danger">SOLO PROVEEDOR</span>
 </h1>
                 <p className="hero-subtitle lead mb-4 text-white opacity-90">
-                  Desde el estudio y movimiento de suelos hasta el hormigón elaborado certificado, bombeo y materiales gruesos por volumen para casas desde cero, countries, edificios y naves en Zona Sur GBA y La Plata.
+                  Desde el estudio y movimiento de suelos hasta el hormigón elaborado certificado, bombeo y materiales gruesos por volumen para viviendas desde cero, obras particulares, edificios e industrias en Zona Sur GBA y La Plata.
                 </p>
 
                 {/* CTA Principal: WhatsApp Comercial */}
@@ -664,7 +666,7 @@ function Home() {
                 ¿Por Qué Constructoras, Arquitectos y Propietarios Centralizan su Obra Gruesa en Darom SA?
               </h2>
               <p className="text-muted mb-0">
-                En viviendas desde cero en barrios cerrados, edificios o naves industriales, los mayores sobrecostos nacen de la falta de coordinación entre proveedores fragmentados.
+                En viviendas desde cero, obras particulares, edificios o naves industriales
               </p>
             </Col>
           </Row>
@@ -912,7 +914,7 @@ function Home() {
                 Materiales Gruesos para Obra Completa
               </h2>
               <p className="text-muted small mb-0">
-                Provisión por volumen para viviendas desde cero, countries, edificios y constructoras con marcas líderes de fábrica
+                Provisión por volumen con flota propia de hidrogrúas para viviendas desde cero, obras particulares, edificios y constructoras
               </p>
             </Col>
           </Row>

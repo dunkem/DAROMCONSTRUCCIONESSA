@@ -21,11 +21,11 @@ const ROUTES = [
     htmlContent: `
       <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
         <h1>Darom SA: Proveedor Integral de Obra Gruesa en Zona Sur GBA y Gran La Plata</h1>
-        <p>Más de 45 años abasteciendo casas desde cero en barrios cerrados, edificios y naves industriales desde nuestra planta en PITEC (Florencio Varela) y oficina comercial en Edificio Downtown Greenville (Calle 152 N° 6352, Guillermo E. Hudson).</p>
+        <p>Más de 45 años abasteciendo viviendas desde cero, obras particulares, edificios y naves industriales desde nuestra planta en PITEC (Florencio Varela) y oficina comercial en Edificio Downtown Greenville (Calle 152 N° 6352, Guillermo E. Hudson).</p>
         <h2>Soluciones Integrales de Cota Cero a Estructura</h2>
         <ul>
           <li><a href="/services/hormigon">Hormigón Elaborado y Bombeo</a>: Resistencias H-8 a H-47, RDC y gunitados bajo Reglamento CIRSOC 200-2024 e IRAM 1666, con laboratorio propio DAROM LAB, carga precintada y rastreo GPS.</li>
-          <li><a href="/services/materiales">Materiales Gruesos por Volumen y Acopio</a>: Hierro Acindar, cemento Loma Negra, hidrófugos Sika/Weber, ladrillos Fanelli/Ctibor, mallas, viguetas y áridos. (No comercializamos materiales de terminación).</li>
+          <li><a href="/services/materiales">Corralón Mayorista de Obra Gruesa y Acopio</a>: Loma Negra, Acindar, Acerbrag, Sika, Weber, Tensolite, Mastropor, Legatec, Kartonsec, Fanelli y Ctibor con flota propia de hidrogrúas. (No comercializamos materiales de terminación).</li>
           <li><a href="/services/suelos">Estudio y Movimiento de Suelos</a>: Estudios geotécnicos CIRSOC 401 / SPT IRAM 10517, excavaciones, aporte de tosca y compactación Proctor certificada.</li>
           <li><a href="/services/pisos">Pisos Industriales DRM 360™</a>: Sistema llave en mano 4 en 1 con macrofibra estructural SikaFiber-48, nivelación láser y garantía unificada FullCover™.</li>
         </ul>
@@ -64,9 +64,9 @@ const ROUTES = [
   },
   {
     route: '/services/materiales',
-    title: 'Materiales Gruesos por Volumen y Acopio en Zona Sur GBA | Obras, Countries y Empresas | Darom SA',
-    description:
-      'Abastecimiento por volumen y acopio de materiales gruesos para casas desde cero, barrios cerrados, edificios y naves en Zona Sur GBA. Loma Negra, Red Acindar, Sika, Weber, Fanelli y Ctibor.',
+  title: 'Corralón Mayorista de Obra Gruesa y Acopio en Zona Sur y La Plata | Darom SA',
+  description:
+    'Corralón mayorista de materiales gruesos por volumen y acopio programado en Zona Sur GBA y La Plata. Loma Negra, Acindar, Acerbrag, Sika, Weber, Tensolite, Fanelli y Ctibor con amplia flota propia de hidrogrúas y volcadores para obras, edificios e industrias.',
     ogImage: `${SITE_URL}/portadacoralon.JPG`,
     schema: {
       '@context': 'https://schema.org',
@@ -80,7 +80,7 @@ const ROUTES = [
     htmlContent: `
       <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
         <h1>Abastecimiento de Materiales Gruesos por Volumen y Acopio en Zona Sur GBA</h1>
-        <p>Provisión directa para viviendas completas desde cero en barrios cerrados, constructoras, edificios, desarrolladores y naves industriales en Hudson, Berazategui, Quilmes, Florencio Varela, La Plata y Avellaneda.</p>
+        <p>Provisión directa para viviendas completas desde cero, obras particulares, constructoras, edificios, desarrolladores y naves industriales en Hudson, Berazategui, Quilmes, Florencio Varela, La Plata y Avellaneda.</p>
         <h2>Marcas y Rubros de Obra Gruesa</h2>
         <ul>
           <li>Cementos y cales Loma Negra, hierro estructural ADN 420 y mallas Red Acindar.</li>
@@ -108,7 +108,7 @@ const ROUTES = [
     htmlContent: `
       <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
         <h1>Estudio Geotécnico y Movimiento de Suelos Certificado en Zona Sur</h1>
-        <p>Preparación integral de terrenos para viviendas en countries, edificios y parques industriales bajo Reglamento CIRSOC 401 y normas geotécnicas IRAM.</p>
+        <p>Preparación integral de terrenos para viviendas desde cero, obras particulares, edificios y parques industriales bajo Reglamento CIRSOC 401 y normas geotécnicas IRAM.</p>
         <ul>
           <li>Sondeos SPT (IRAM 10517), estratigrafía, detección de napa freática y cálculo de tensión admisible.</li>
           <li>Excavación hidráulica, desmonte, provisión de suelo seleccionado (tosca), nivelación láser y compactación certificada Proctor Estándar/Modificado (IRAM 10511 / 10512) y densidad en sitio (IRAM 10536).</li>

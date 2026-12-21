@@ -22,7 +22,7 @@ import {
 import './Cart.css';
 
 const CART_PROJECT_TYPES = [
-    { value: 'casa_desde_cero', label: 'Casa desde cero / Barrio Cerrado (Country)' },
+    { value: 'casa_desde_cero', label: 'Casa desde cero / Obra Particular' },
     { value: 'edificio', label: 'Constructora / Edificio / Compra Mayorista' },
     { value: 'nave_industrial', label: 'Nave Logística / Obra Industrial' },
     { value: 'ampliacion_obra', label: 'Ampliación o Etapa de Obra Gruesa' },
@@ -379,7 +379,7 @@ function Cart() {
                                         <Form.Control
                                             as="textarea"
                                             rows={3}
-                                            placeholder="Ej: Necesito descarga con hidrogrúa, horarios de ingreso del country, fecha estimada de obra o ítems adicionales..."
+                                            placeholder="Ej: Descarga con hidrogrúas, localidad de entrega, fecha estimada de obra o ítems adicionales..."
                                             value={observations}
                                             onChange={(e) => setObservations(e.target.value)}
                                             className="observation-textarea border-secondary-subtle"
@@ -430,7 +430,7 @@ function Cart() {
                                         Validamos stock y precios actualizados por volumen para tu etapa de obra gruesa.
                                     </li>
                                     <li className="mb-2">
-                                        Coordinamos ventanas horarias y documentación (ART/seguros) para ingreso a countries o parques industriales.
+                                        Descargas con flota propia de hidrogrúas y documentación (ART, VTV y seguros) al día para ingresar sin trabas a cualquier obra.
                                     </li>
                                     <li className="mb-2">
                                         Si necesitás hormigón elaborado o movimiento de suelo, centralizamos todo en un solo cronograma.

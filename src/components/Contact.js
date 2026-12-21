@@ -226,7 +226,7 @@ function Contact() {
             <Container>
                 <h1 className="section-title">CONTACTO Y PRESUPUESTOS</h1>
                 <p className="section-subtitle">
-                    Asesoramiento técnico y comercial para casas desde cero, countries, edificios y obras industriales en Zona Sur GBA y La Plata
+                 Asesoramiento técnico y comercial por volumen para viviendas desde cero, obras particulares, edificios e industrias en Zona Sur GBA y La Plata
                 </p>
 
                 <Row className="contact-content">

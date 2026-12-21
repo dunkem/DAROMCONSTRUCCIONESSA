@@ -45,20 +45,23 @@ const obras = [
 ];
 
 const suppliers = [
-    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra' },
-    { src: '/LOGOSIKA.png', alt: 'Sika Argentina' },
-    { src: '/logoacindarofi.png', alt: 'Red Acindar' },
-    { src: '/logodafre.jpg', alt: 'Dafre' },
-    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
-    { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
-    { src: '/logoeleprint.png', alt: 'Eleprint' },
-    { src: '/logogoldir.png', alt: 'Goldir' },
-    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones' },
-    { src: '/logoaubasa.png', alt: 'AUBASA' },
-    { src: '/logopfisterer.png', alt: 'Pfisterer' },
-    { src: '/logoweber.png', alt: 'Weber' },
-    { src: '/logofanelli.png', alt: 'Fanelli' },
-    { src: '/logoctibor.png', alt: 'Ctibor' }
+    // Marcas líderes de materiales comercializadas
+    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+
+    // Constructoras y empresas de infraestructura que confían en Darom
+    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const valores = [
@@ -78,7 +81,7 @@ const valores = [
         icon: <FaChartLine size={36} />,
         title: 'Logística e Innovación',
         description:
-            'Flota propia con seguimiento satelital GPS, bombas CIFA, tecnología Sika y programación sincronizada para obras en countries y parques industriales.'
+            'Flota propia con seguimiento satelital GPS, hidrogrúas, bombas CIFA, tecnología Sika y programación sincronizada para obras particulares, civiles e industriales.'
     }
 ];
 
@@ -342,7 +345,7 @@ function About() {
                                     <strong>{SEDES.oficinaComercial.edificio}</strong>, {SEDES.oficinaComercial.calle}, {SEDES.oficinaComercial.codigoPostal} {SEDES.oficinaComercial.localidad}.
                                 </p>
                                 <p className="small text-muted mb-0 mt-auto">
-                                    Atención a arquitectos, constructoras, propietarios de barrios cerrados y gestión de acopios ({CONTACT_INFO.horarioComercial}).
+                                    Atención a arquitectos, constructoras, obras particulares y gestión de acopios ({CONTACT_INFO.horarioComercial}).
                                 </p>
                             </Card>
                         </Col>
@@ -394,9 +397,12 @@ function About() {
             {/* Prueba Social - Empresas y Marcas */}
             <section className="py-5 bg-light border-bottom">
                 <Container>
-                    <h2 className="text-center fw-bold mb-4">
-                        EMPRESAS Y MARCAS QUE <span className="text-danger">CONFÍAN EN NOSOTROS</span>
+                    <h2 className="text-center fw-bold mb-2">
+                        MARCAS LÍDERES Y CONSTRUCTORAS QUE <span className="text-danger">CONFÍAN EN NOSOTROS</span>
                     </h2>
+                    <p className="text-center text-muted small mb-4">
+                        Abastecemos obras con fabricantes de primera línea y acompañamos a empresas constructoras, viales y desarrolladoras en toda la región.
+                    </p>
 
                     <div className="suppliers-carousel-container">
                         <div className="d-none d-md-block">

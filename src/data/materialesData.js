@@ -373,20 +373,23 @@ export const subrubroNames = {
 };
 
 export const suppliers = [
-    { src: '/logolomanegra.png', alt: 'Loma Negra', featured: true },
-    { src: '/LOGOSIKA.png', alt: 'Sika', featured: true },
-    { src: '/logoacindarofi.png', alt: 'Red Acindar', featured: true },
-    { src: '/logoweber.png', alt: 'Weber', featured: true },
-    { src: '/logofanelli.png', alt: 'Fanelli' },
-    { src: '/logoctibor.png', alt: 'Ctibor' },
-    { src: '/logodafre.jpg', alt: 'Dafre' },
-    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia' },
-    { src: '/LOGOTECMA.PNG', alt: 'Tecma' },
-    { src: '/logoeleprint.png', alt: 'Eleprint' },
-    { src: '/logogoldir.png', alt: 'Goldir' },
-    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones' },
-    { src: '/logoaubasa.png', alt: 'AUBASA' },
-    { src: '/logopfisterer.png', alt: 'Pfisterer' }
+    // Marcas líderes de materiales comercializadas
+    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+
+    // Constructoras y empresas de infraestructura que confían en Darom
+    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 export const testimonios = [
