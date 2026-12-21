@@ -76,7 +76,7 @@ const hormigonTechnicalMatrix = [
     slump: 'Asentamiento 8 a 12 cm (Directo)',
     applications:
       'Hormigón de limpieza bajo fundaciones, contrapisos sobre terreno natural, nivelaciones y rellenos no estructurales.',
-    normative: 'IRAM 1666 / CIRSOC 200-2024'
+    normative: 'IRAM 1666 / CIRSOC 200 vigente'
   },
   {
     category: 'H-17 / H-21',
@@ -84,7 +84,7 @@ const hormigonTechnicalMatrix = [
     slump: 'Asentamiento 10 a 18 cm (Directo o Bombeable)',
     applications:
       'Plateas de fundación, zapatas, vigas de encadenado, columnas y losas para viviendas desde cero, obras particulares y obra civil.',
-    normative: 'CIRSOC 200-2024 / CIRSOC 201-2025'
+    normative: 'CIRSOC 200 vigente / IRAM 1666'
   },
   {
     category: 'H-25 / H-30',
@@ -92,7 +92,7 @@ const hormigonTechnicalMatrix = [
     slump: 'Asentamiento 12 a 19 cm (Piedra 6/20 Bombeable)',
     applications:
       'Edificios multifamiliares, vigas aéreas, tabiques, cabezales de pilotes, piscinas, pavimentos urbanos y pisos industriales.',
-    normative: 'CIRSOC 200-2024 / IRAM 1524-1546'
+    normative: 'CIRSOC 200 vigente / IRAM 1524-1546'
   },
   {
     category: 'H-35 / H-38 / H-47',
@@ -100,7 +100,7 @@ const hormigonTechnicalMatrix = [
     slump: 'Diseño reológico con aditivos superfluidificantes',
     applications:
       'Naves logísticas de carga pesada, estructuras pretensadas/postensadas, obras viales, puentes y ambientes de alta agresividad.',
-    normative: 'CIRSOC 200-2024 (Durabilidad)'
+    normative: 'CIRSOC 200 vigente (Durabilidad)'
   },
   {
     category: 'RDC 100 a RDC 300',
@@ -121,23 +121,23 @@ const hormigonTechnicalMatrix = [
 ];
 
 const suppliers = [
-    // Marcas líderes de materiales comercializadas
-    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
-    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
-    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
-    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
-    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
-    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+  // Marcas líderes de materiales comercializadas
+  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+  { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+  { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+  { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+  { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
 
-    // Constructoras y empresas de infraestructura que confían en Darom
-    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
-    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
-    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
-    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
-    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
-    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
-    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
-    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
+  // Constructoras y empresas de infraestructura que confían en Darom
+  { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+  { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+  { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+  { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+  { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+  { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const stats = [
@@ -150,11 +150,11 @@ const stats = [
 const pumpingEquipment = [
   {
     src: '/bombaarrastre.png',
-    alt: 'Bomba estacionaria de arrastre CIFA SP 750 - Darom SA'
+    alt: 'Bomba estacionaria de arrastre CIFA SP 750 - Flota propia de 11 bombas Darom SA'
   },
   {
     src: '/bombapluma.png',
-    alt: 'Camión Bomba Pluma SX36/32 para hormigonado en altura - Darom SA'
+    alt: 'Camión Bomba Pluma SX36/32 para hormigonado en altura - Flota propia Darom SA'
   }
 ];
 
@@ -201,12 +201,12 @@ const hormigonFaqs = [
   {
     question: '¿Qué resistencia de hormigón necesito para una platea, losa o piso industrial?',
     answer:
-      'Como criterio habitual en obra (siempre sujeto al cálculo de tu ingeniero o arquitecto): H-8 o H-13 se emplean en contrapisos y hormigón de limpieza; H-21 es el estándar más utilizado en plateas, encadenados, columnas y losas de viviendas; H-25 y H-30 se especifican en edificios, vigas exigidas, piscinas, pavimentos y pisos industriales; y H-35 a H-47 en infraestructura pesada o ambientes agresivos bajo CIRSOC 200-2024.'
+      'Como criterio habitual en obra (siempre sujeto al cálculo de tu ingeniero o arquitecto): H-8 o H-13 se emplean en contrapisos y hormigón de limpieza; H-21 es el estándar más utilizado en plateas, encadenados, columnas y losas de viviendas; H-25 y H-30 se especifican en edificios, vigas exigidas, piscinas, pavimentos y pisos industriales; y H-35 a H-47 en infraestructura pesada o ambientes agresivos bajo Reglamento CIRSOC 200 vigente.'
   },
   {
     question: '¿Cuándo conviene contratar Bomba Pluma y cuándo Bomba de Arrastre estacionaria?',
     answer:
-      'La Bomba Pluma (SX36/32, hasta 130 m³/h) cuenta con brazo hidráulico articulado ideal para hormigonar losas en altura, edificios y grandes superficies con rapidez. La Bomba Estacionaria de Arrastre (CIFA SP 750, 50-100 m³/h) trabaja mediante tendido de cañerías por suelo, siendo la solución óptima en obras con cables bajos o arboleda, frentes angostos o coladas a gran distancia horizontal hacia el fondo del lote.'
+      'Operamos una flota propia de 11 bombas de hormigón entre equipos pluma y estacionarios. La Bomba Pluma (incluyendo equipos SX36/32 de hasta 130 m³/h) cuenta con brazo hidráulico articulado ideal para hormigonar losas en altura, edificios y grandes superficies con rapidez. La Bomba Estacionaria de Arrastre (incluyendo modelos CIFA SP 750 de 50-100 m³/h) trabaja mediante tendido de cañerías por suelo, siendo la solución óptima en obras con cables bajos o arboleda, frentes angostos o coladas a gran distancia horizontal hacia el fondo del lote.'
   },
   {
     question: '¿Cómo certifica DAROM LAB la resistencia real del hormigón entregado?',
@@ -273,7 +273,7 @@ const hormigonPageSchema = JSON.stringify({
         'Lanús',
         'Zona Sur Gran Buenos Aires'
       ],
-      description: `Producción de hormigón elaborado H-8 a H-47, RDC 100-300 y hormigones especiales bajo Reglamento CIRSOC 200-2024 e IRAM 1666 en planta PITEC Florencio Varela. Control tecnológico propio en DAROM LAB (IRAM 1524/1546 a 7 y 28 días en prensa UTEST UTC-4712) y bombeo con flota CIFA.${
+      description: `Producción de hormigón elaborado H-8 a H-47, RDC 100-300 y hormigones especiales bajo Reglamento CIRSOC 200 vigente e IRAM 1666 en planta PITEC Florencio Varela. Control tecnológico propio en DAROM LAB (IRAM 1524/1546 a 7 y 28 días en prensa UTEST UTC-4712) y servicio de bombeo con flota propia de 11 bombas entre plumas (SX36/32) y estacionarias (CIFA SP 750).${
         ENABLE_ISO_9001_HORMIGON ? ' Gestión de Calidad certificada ISO 9001.' : ''
       }`,
       hasOfferCatalog: {
@@ -362,7 +362,7 @@ const GoogleRatingBadge = ({ className = '' }) => (
 
 const QualityBadges = () => (
   <div className="loma-negra-badge">
-    <p className="badge-label">CALIDAD CIRSOC 200-2024 Y DAROM LAB</p>
+    <p className="badge-label">CALIDAD CIRSOC 200 Y DAROM LAB</p>
     <div className="d-flex align-items-center justify-content-center gap-3">
       <img
         src="/logolomanegra.png"
@@ -825,11 +825,11 @@ function Hormigon() {
         <title>Hormigón Elaborado y Bombeo en Zona Sur | Laboratorio DAROM LAB | Darom SA</title>
         <meta
           name="description"
-          content="Hormigón elaborado certificado H-8 a H-47, RDC y especiales bajo CIRSOC 200-2024 e IRAM 1666 en Hudson, Berazategui, Varela, Quilmes y La Plata. Laboratorio propio DAROM LAB (7 y 28 días) y bombas CIFA."
+          content="Hormigón elaborado certificado H-8 a H-47, RDC y especiales bajo Reglamento CIRSOC 200 vigente e IRAM 1666 en Hudson, Berazategui, Varela, Quilmes y La Plata. Laboratorio propio DAROM LAB (7 y 28 días) y flota propia de 11 bombas (plumas y estacionarias)."
         />
         <meta
           name="keywords"
-          content="hormigón elaborado zona sur, precio m3 hormigón elaborado, bombeo de hormigón, bomba pluma, bomba de arrastre, hormigón H21 H25 H30, RDC relleno densidad controlada, CIRSOC 200-2024, IRAM 1666, Darom SA, Hudson, Florencio Varela, Quilmes, La Plata"
+          content="hormigón elaborado zona sur, precio m3 hormigón elaborado, bombeo de hormigón, bomba pluma, bomba de arrastre, hormigón H21 H25 H30, RDC relleno densidad controlada, CIRSOC 200, IRAM 1666, Darom SA, Hudson, Florencio Varela, Quilmes, La Plata"
         />
         <link rel="canonical" href={`${SITE_URL}/services/hormigon`} />
         <link rel="preload" as="image" href={portada} />
@@ -879,14 +879,14 @@ function Hormigon() {
                   </h1>
 
                   <p className="hormigon-hero-subtitle lead mb-3 text-white">
-                    Planta propia en PITEC (Florencio Varela), cemento <strong>Loma Negra</strong>, laboratorio interno <strong>DAROM LAB</strong> y flota de bombas pluma y arrastre.
+                    Planta propia en PITEC (Florencio Varela), cemento <strong>Loma Negra</strong>, laboratorio interno <strong>DAROM LAB</strong> y flota propia de <strong>11 bombas</strong> (entre plumas y estacionarias).
                   </p>
 
                   <div className="hormigon-benefits-grid mb-4">
                     {[
-                      'Reglamento CIRSOC 200-2024 e IRAM 1666',
+                      'Reglamento CIRSOC 200 vigente e IRAM 1666',
                       'Ensayos a 7 y 28 días en DAROM LAB',
-                      'Bombas Pluma y de Arrastre CIFA propias',
+                      'Flota propia de 11 bombas (plumas y estacionarias)',
                       'Pesada electrónica, precinto y GPS en vivo'
                     ].map((benefit, idx) => (
                       <div key={idx} className="benefit-item">
@@ -942,7 +942,7 @@ function Hormigon() {
               RESISTENCIAS Y TIPOS DE <span className="hormigon-text-red">HORMIGÓN</span>
             </h2>
             <p className="text-muted mx-auto" style={{ maxWidth: '820px' }}>
-              Elaboramos mezclas dosificadas electrónicamente desde <strong>H-8 hasta H-47</strong>, rellenos fluidos autonivelantes (<strong>RDC 100 a 300</strong>), gunitados y formulaciones con aditivos e hidrófugos conforme a la <strong>Norma IRAM 1666</strong> y al <strong>Reglamento CIRSOC 200-2024</strong>.
+              Elaboramos mezclas dosificadas electrónicamente desde <strong>H-8 hasta H-47</strong>, rellenos fluidos autonivelantes (<strong>RDC 100 a 300</strong>), gunitados y formulaciones con aditivos e hidrófugos conforme a la <strong>Norma IRAM 1666</strong> y al <strong>Reglamento CIRSOC 200 vigente</strong>.
             </p>
           </div>
 
@@ -1048,8 +1048,8 @@ function Hormigon() {
 
                 <ul className="list-unstyled small mb-4">
                   <li className="mb-2 pb-2 border-bottom d-flex justify-content-between">
-                    <span className="text-muted">Reglamentos vigentes:</span>
-                    <strong className="text-dark">CIRSOC 200-2024 / 201-2025</strong>
+                    <span className="text-muted">Reglamento vigente:</span>
+                    <strong className="text-dark">Reglamento CIRSOC 200 vigente</strong>
                   </li>
                   <li className="mb-2 pb-2 border-bottom d-flex justify-content-between">
                     <span className="text-muted">Especificación hormigón:</span>
@@ -1113,18 +1113,18 @@ function Hormigon() {
           <Row className="align-items-center g-4">
             <Col lg={6} className="order-lg-2 ps-lg-5">
               <Badge bg="danger" className="mb-2 px-3 py-2">
-                FLOTA PROPIA DE BOMBEO
+                FLOTA PROPIA DE 11 BOMBAS
               </Badge>
               <h2 className="hormigon-section-title mb-3">
                 BOMBEO <span className="hormigon-text-red">PLUMA Y DE ARRASTRE</span>
               </h2>
               <p className="hormigon-section-subtitle mb-4 text-dark">
-                Eliminá el riesgo de desincronización entre una hormigonera y una bomba alquilada a terceros. Coordinamos mixer y bomba desde la misma planta:
+                Eliminá el riesgo de desincronización entre una hormigonera y una bomba alquilada a terceros. Operamos una flota propia de <strong>11 bombas de hormigón</strong> (entre plumas y estacionarias) coordinadas directamente desde nuestra planta:
               </p>
 
               <div className="bg-white p-3 rounded-3 shadow-sm border mb-3">
                 <h3 className="h6 fw-bold text-danger mb-1">
-                  Bombas Estacionarias de Arrastre CIFA SP 750 (50 a 100 m³/h)
+                  Bombas Estacionarias de Arrastre — CIFA SP 750 (50 a 100 m³/h)
                 </h3>
                 <p className="small text-muted mb-0">
                   Ideales para obras en Hudson, Quilmes, Berazategui, Florencio Varela y La Plata con restricción de altura, cableado aéreo, accesos angostos o tendidos largos hacia el fondo del terreno.
@@ -1133,7 +1133,7 @@ function Hormigon() {
 
               <div className="bg-white p-3 rounded-3 shadow-sm border mb-4">
                 <h3 className="h6 fw-bold text-danger mb-1">
-                  Camiones Bomba Pluma SX36/32 (hasta 130 m³/h)
+                  Camiones Bomba Pluma — SX36/32 (hasta 130 m³/h)
                 </h3>
                 <p className="small text-muted mb-0">
                   Brazo hidráulico articulado de gran alcance vertical y horizontal para losas en altura, edificios, plateas continuas y pavimentos industriales de alto rendimiento horario.
@@ -1387,7 +1387,7 @@ function Hormigon() {
               </p>
               <div className="hormigon-features-grid mb-4">
                 {[
-                  'Elaboración certificada bajo CIRSOC 200-2024 e IRAM 1666',
+                  'Elaboración certificada bajo Reglamento CIRSOC 200 vigente e IRAM 1666',
                   'Planta dosificadora automatizada de alta capacidad horaria',
                   'Laboratorio propio DAROM LAB con prensa calibrada',
                   `Atención comercial directa por WhatsApp: ${CONTACT_INFO.whatsappDisplay}`

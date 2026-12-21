@@ -95,23 +95,23 @@ const GoogleRatingBadge = () => (
 // 2. DATOS TÉCNICOS Y COMERCIALES (GEO / SEO)
 // --------------------------------------------------------
 const suppliers = [
-    // Marcas líderes de materiales comercializadas
-    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
-    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
-    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
-    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
-    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
-    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+  // Marcas líderes de materiales comercializadas
+  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+  { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+  { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+  { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+  { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
 
-    // Constructoras y empresas de infraestructura que confían en Darom
-    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
-    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
-    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
-    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
-    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
-    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
-    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
-    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
+  // Constructoras y empresas de infraestructura que confían en Darom
+  { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+  { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+  { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+  { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+  { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+  { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const testimonios = [
@@ -166,55 +166,53 @@ const fasesEstudio = [
   {
     step: '01',
     title: 'Relevamiento del Lote',
-    text: 'Evaluación topográfica inicial, verificación de niveles de calle/escurrimiento y planificación de puntos de sondeo.'
+    text: 'Evaluación inicial del terreno, planificación de puntos de sondeo y gestión de documentación completa para el permiso de acceso.'
   },
   {
     step: '02',
     title: 'Perforaciones y SPT',
-    text: 'Sondeos con conteo de golpes por metro (Ensayo de Penetración Estándar IRAM 10517) y registro de nivel freático.'
+    text: 'Ensayo Normal de Penetración SPT (Norma ASTM D 1586) con cuchara Modificada de Terzaghi a -0,50 m, -1,00 m y cada metro, muestras en PVC hermético y medición piezométrica de napa freática.'
   },
   {
     step: '03',
     title: 'Ensayos de Laboratorio',
-    text: 'Determinación de humedad natural, granulometría, límites de Atterberg (IRAM 10501/10507) y clasificación de arcillas expansivas.'
+    text: 'Determinación de contenido natural de humedad, límite líquido, límite plástico, granulometría por lavado sobre tamiz Nº 200 y clasificación por Sistema Unificado de Casagrande.'
   },
   {
     step: '04',
     title: 'Informe CIRSOC 401',
-    text: 'Memoria técnica con perfil estratigráfico, tensiones admisibles, cota de fundación y paquete de suelo seleccionado recomendado.'
+    text: 'Memoria técnica con croquis de sondeos, perfiles estratigráficos, tensiones admisibles, sistemas de fundación factibles y recomendaciones para pileta, arcillas expansivas y movimiento de suelos.'
   }
 ];
 
 const geotechnicalMatrix = [
   {
-    assay: 'Estudio Geotécnico con Sondeos SPT',
-    norm: 'CIRSOC 401 · IRAM 10517',
-    purpose: 'Determina perfil de estratos, presencia de napas freáticas, potencial expansivo de arcillas y tensión admisible del terreno.',
-    application: 'Viviendas desde cero en barrios cerrados, edificios y naves industriales.'
+    assay: 'Perforaciones y Ensayo SPT',
+    norm: 'CIRSOC 401 · ASTM D 1586',
+    purpose:
+      'Ejecución con cuchara Modificada de Terzaghi (-0,50 m, -1,00 m y cada metro), muestras selladas en tubos de PVC herméticos y medición precisa de nivel freático.',
+    application: 'Viviendas desde cero en barrios cerrados, piletas, edificios y naves industriales.'
   },
   {
-    assay: 'Identificación y Límites de Atterberg',
-    norm: 'IRAM 10501 · IRAM 10507',
-    purpose: 'Clasifica suelos pampeanos y costeros (Sistema Unificado SUCS) evaluando plasticidad y estabilidad frente a variaciones de humedad.',
-    application: 'Prevención de fisuras en plateas y fundaciones sobre terrenos arcillosos de Zona Sur.'
+    assay: 'Ensayos Físicos y Clasificación',
+    norm: 'Tamiz Nº 200 · Sistema Unificado de Casagrande',
+    purpose:
+      'Contenido natural de humedad, límite líquido, límite plástico, fracción de limo más arcilla por lavado sobre tamiz Nº 200 y clasificación de todos los estratos.',
+    application: 'Prevención de patologías en plateas y tratamiento de arcillas expansivas de Zona Sur.'
   },
   {
-    assay: 'Ensayo Proctor Estándar',
-    norm: 'IRAM 10511 · ASTM D698',
-    purpose: 'Define la densidad seca máxima y humedad óptima de compactación para capas de suelo seleccionado (tosca calcárea).',
-    application: 'Plateas residenciales, viviendas en countries y rellenos estructurales livianos.'
+    assay: 'Muestras Clase 2 y Memoria Técnica',
+    norm: 'CIRSOC 401 (Punto 4.4.2, Tablas 4.1 y 4.2)',
+    purpose:
+      'Determinación indirecta de parámetros de corte a partir de propiedades índices y SPT, perfiles estratigráficos, tensiones admisibles y sistemas de fundación factibles.',
+    application: 'Cálculo estructural, presentaciones municipales y requisitos de barrios cerrados.'
   },
   {
-    assay: 'Ensayo Proctor Modificado',
-    norm: 'IRAM 10512 · ASTM D1557',
-    purpose: 'Compactación de alta energía exigida para subbases sometidas a cargas pesadas y tránsito repetitivo (>13 t por eje).',
-    application: 'Naves industriales, centros logísticos, playas de maniobras y pavimentos rígidos.'
-  },
-  {
-    assay: 'Control de Densidad In Situ',
-    norm: 'IRAM 10536 (Cono de Arena)',
-    purpose: 'Verifica directamente en obra el grado de compactación alcanzado (≥95%–98% del Proctor) antes de hormigonar.',
-    application: 'Liberación certificada de cancha para plateas, bases y pisos industriales DRM 360™.'
+    assay: 'Movimiento de Suelos y Aporte de Tosca',
+    norm: 'Ejecución según recomendaciones geotécnicas',
+    purpose:
+      'Destape de suelo vegetal, apertura de caja, aporte de suelo seleccionado (tosca), nivelación topográfica láser y compactación mecánica controlada por capas.',
+    application: 'Preparación de base para plateas residenciales, obras civiles y pisos industriales DRM 360™.'
   }
 ];
 
@@ -244,8 +242,8 @@ const garantiasData = [
   },
   {
     icon: <FaCompressArrowsAlt />,
-    title: 'Compactación Certificada ≥95%–98%',
-    text: 'Verificación de densidad en obra (IRAM 10536) sobre Proctor Estándar (IRAM 10511) o Modificado (IRAM 10512).'
+    title: 'Compactación Mecánica Controlada',
+    text: 'Aporte de suelo seleccionado (tosca) por capas y compactación con rodillo vibratorio pesado de 13 toneladas según las recomendaciones geotécnicas.'
   },
   {
     icon: <FaShieldAlt />,
@@ -254,8 +252,8 @@ const garantiasData = [
   },
   {
     icon: <FaClipboardCheck />,
-    title: 'Legajo Único de Ingreso',
-    text: 'Documentación corporativa de maquinaria, choferes, ART y seguros lista para countries y parques industriales.'
+    title: 'Documentación Completa de Ingreso',
+    text: 'Nómina de perforistas, seguro de accidentes personales con cláusula de no repetición, antecedentes penales, seguros del vehículo y legajo rubricado por Ing. en Seguridad e Higiene.'
   },
   {
     icon: <FaTruck />,
@@ -265,7 +263,7 @@ const garantiasData = [
   {
     icon: <FaUsers />,
     title: 'Continuidad sin Culpa Cruzada',
-    text: 'Integrá suelo compactado + hormigón elaborado de platea + hierro y mallas bajo un único respaldo técnico.'
+    text: 'Integrá estudio geotécnico + movimiento de suelos + hormigón elaborado de platea + hierro y mallas bajo un único respaldo técnico.'
   }
 ];
 
@@ -273,17 +271,17 @@ const suelosFaqs = [
   {
     question: '¿Por qué es clave hacer un estudio geotécnico antes de construir en Hudson, Berazategui, Quilmes o La Plata?',
     answer:
-      'En el corredor Sur del Gran Buenos Aires y Gran La Plata predominan suelos pampeanos con arcillas expansivas (que se hinchan con lluvia y se contraen en sequía) y zonas bajas o costeras con napas freáticas cercanas a la superficie. Un estudio bajo Reglamento CIRSOC 401 con sondeos SPT (IRAM 10517) permite definir con precisión si tu terreno requiere platea sobre tosca compactada, zapatas o pilotes, evitando grietas estructurales y sobrecostos.'
+      'En el corredor Sur del Gran Buenos Aires y Gran La Plata predominan suelos pampeanos con arcillas expansivas (que se hinchan con lluvia y se contraen en sequía) y zonas bajas o costeras con napas freáticas cercanas a la superficie. Un estudio bajo Reglamento CIRSOC 401 con sondeos SPT (Norma ASTM D 1586) permite definir con precisión los sistemas de fundación factibles, las profundidades de cimentación y sus tensiones admisibles, evitando grietas estructurales y sobrecostos.'
   },
   {
-    question: '¿Cuál es la diferencia entre Proctor Estándar (IRAM 10511) y Proctor Modificado (IRAM 10512)?',
+    question: '¿Qué incluye el Estudio de Suelos (DAROM GEO) y cuál es el plazo estimado?',
     answer:
-      'Ambos ensayos determinan la humedad óptima y densidad máxima del suelo seleccionado, pero aplican distinta energía de compactación. El Proctor Estándar (ASTM D698 / IRAM 10511) se utiliza habitualmente en viviendas unifamiliares, plateas residenciales y rellenos generales; el Proctor Modificado (ASTM D1557 / IRAM 10512) exige mayor energía de compactación para soportar tránsito pesado, racks y cargas por eje en naves industriales y playas logísticas.'
+      'Incluye trabajos de campaña con perforaciones y Ensayo Normal de Penetración SPT (Norma ASTM D 1586) con cuchara Modificada de Terzaghi, recuperación de muestras Clase 2 en tubos de PVC herméticos, medición de nivel freático, ensayos de laboratorio (contenido natural de humedad, límite líquido, límite plástico, análisis granulométrico por lavado sobre tamiz Nº 200 y clasificación por Sistema Unificado de Casagrande) e informe técnico bajo Reglamento CIRSOC 401 con croquis de sondeos, perfiles estratigráficos, tensiones admisibles y recomendaciones para fundación, pileta, arcillas expansivas y movimiento de suelos. El plazo previsto es de 12 días desde el inicio de campaña.'
   },
   {
-    question: '¿En qué consiste el aporte de suelo seleccionado (tosca) y cómo se verifica la compactación?',
+    question: '¿En qué consiste el movimiento de suelos con aporte de suelo seleccionado (tosca)?',
     answer:
-      'Luego del destape de la tierra vegetal orgánica y la apertura de caja, el relleno se ejecuta por capas controladas de tosca calcárea, humectadas a humedad óptima y compactadas con rodillo vibratorio pesado de 13 toneladas. Finalmente, el grado de compactación se valida mediante ensayos de densidad in situ (IRAM 10536) para certificar valores ≥95% a 98% antes de armar la platea o el pavimento.'
+      'Luego del destape de la tierra vegetal orgánica y la apertura de caja, el relleno se ejecuta por capas controladas de tosca calcárea, perfiladas con nivelación topográfica láser y compactadas mecánicamente con rodillo vibratorio pesado de 13 toneladas, siguiendo las recomendaciones geotécnicas del estudio previo antes de armar la platea o el pavimento.'
   },
   {
     question: '¿Puedo contratar el estudio y movimiento de suelos junto con el hormigón de platea y materiales gruesos?',
@@ -301,7 +299,7 @@ const suelosPageSchema = JSON.stringify({
       name: 'Estudio Geotécnico y Movimiento de Suelos Darom',
       url: `${SITE_URL}/services/suelos`,
       provider: { '@id': `${SITE_URL}/#organization` },
-      serviceType: 'Ingeniería Geotécnica, Excavación, Aporte de Tosca y Compactación de Suelos',
+      serviceType: 'Ingeniería Geotécnica, Excavación, Aporte de Tosca y Movimiento de Suelos',
       areaServed: [
         'Guillermo Enrique Hudson',
         'Berazategui',
@@ -313,7 +311,7 @@ const suelosPageSchema = JSON.stringify({
         'Zona Sur Gran Buenos Aires'
       ],
       description:
-        'Estudios de suelos bajo Reglamento CIRSOC 401 (SPT IRAM 10517, Atterberg IRAM 10501/10507) y movimiento de suelos con maquinaria propia, aporte de tosca, nivelación láser y compactación certificada Proctor Estándar/Modificado (IRAM 10511/10512) y densidad in situ (IRAM 10536).',
+        'Estudios de suelos bajo Reglamento CIRSOC 401 (SPT Norma ASTM D 1586, humedad natural, límites líquido y plástico, lavado sobre tamiz Nº 200 y clasificación por Sistema Unificado de Casagrande) y movimiento de suelos con maquinaria propia, aporte de tosca, nivelación láser y compactación mecánica controlada.',
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Paquetes de Estudio y Movimiento de Suelos Darom SA',
@@ -324,7 +322,7 @@ const suelosPageSchema = JSON.stringify({
               '@type': 'Service',
               name: 'Estudio Básico SUELODRM™',
               description:
-                'Estudio geotécnico bajo CIRSOC 401 con 3 perforaciones SPT (hasta 5 m), ensayos de clasificación y recomendación de fundación para viviendas unifamiliares.'
+                'Estudio geotécnico bajo Reglamento CIRSOC 401 (SPT ASTM D 1586) con 2 perforaciones de 6 m en el sector vivienda y 1 perforación de 3 m en el sector pileta, ensayos de laboratorio (Casagrande) y recomendación de fundación.'
             }
           },
           {
@@ -333,7 +331,7 @@ const suelosPageSchema = JSON.stringify({
               '@type': 'Service',
               name: 'Estudio INDUSTRIALDRM™',
               description:
-                'Análisis geotécnico de alta exigencia con 6 perforaciones SPT (hasta 10 m), detección de napa freática y parámetros para naves industriales y edificios.'
+                'Análisis geotécnico bajo Reglamento CIRSOC 401 con perforaciones SPT (ASTM D 1586) dimensionadas según proyecto, detección de napa freática y parámetros de fundación para naves industriales y edificios.'
             }
           },
           {
@@ -342,7 +340,7 @@ const suelosPageSchema = JSON.stringify({
               '@type': 'Service',
               name: 'Solución Integral SUELO360™',
               description:
-                'Estudio geotécnico + excavación, aporte de tosca, nivelación láser, compactación Proctor certificada e informe de densidad in situ.'
+                'Estudio geotécnico CIRSOC 401 + excavación, aporte de tosca, nivelación láser y compactación mecánica controlada.'
             }
           }
         ]
@@ -373,19 +371,19 @@ function Suelos() {
   return (
     <div className="darom-body suelos-page">
       <Helmet>
-        <title>Estudio y Movimiento de Suelos en Zona Sur GBA | Compactación Certificada | Darom SA</title>
+        <title>Estudio y Movimiento de Suelos en Zona Sur GBA | CIRSOC 401 y ASTM D 1586 | Darom SA</title>
         <meta
           name="description"
-          content="Estudios geotécnicos bajo CIRSOC 401 (SPT IRAM 10517) y movimiento de suelos con maquinaria propia, aporte de tosca, nivelación láser y compactación Proctor certificada en Hudson, Berazategui, Varela, Quilmes y La Plata."
+          content="Estudios geotécnicos bajo Reglamento CIRSOC 401 (SPT Norma ASTM D 1586 y clasificación Casagrande) y movimiento de suelos con maquinaria propia, aporte de tosca, nivelación láser y compactación mecánica controlada en Hudson, Berazategui, Varela, Quilmes y La Plata."
         />
         <meta
           name="keywords"
-          content="estudio de suelos zona sur, estudio geotécnico CIRSOC 401, sondeos SPT IRAM 10517, movimiento de suelos hudson berazategui la plata, aporte de tosca compactada, ensayo proctor estandar modificado, compactación de plateas, Darom SA"
+          content="estudio de suelos zona sur, estudio geotécnico CIRSOC 401, sondeos SPT ASTM D 1586, movimiento de suelos hudson berazategui la plata, aporte de tosca, clasificación Casagrande, preparación de plateas, Darom SA"
         />
-        <meta property="og:title" content="Estudio y Movimiento de Suelos Certificado | Darom SA" />
+        <meta property="og:title" content="Estudio Geotécnico CIRSOC 401 y Movimiento de Suelos | Darom SA" />
         <meta
           property="og:description"
-          content="Ingeniería geotécnica CIRSOC 401 y movimiento de suelos con flota pesada propia y compactación Proctor certificada en Zona Sur GBA y La Plata."
+          content="Ingeniería geotécnica bajo Reglamento CIRSOC 401 (SPT ASTM D 1586) y movimiento de suelos con flota pesada propia en Zona Sur GBA y La Plata."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/services/suelos`} />
@@ -419,7 +417,7 @@ function Suelos() {
             <Row className="justify-content-center">
               <Col lg={10} className="text-center">
                 <Badge bg="danger" className="mb-3 px-3 py-2 text-uppercase">
-                  ESTUDIO Y MOVIMIENTO DE SUELOS DAROM · ZONA SUR Y LA PLATA
+                  DAROM GEO · ESTUDIO Y MOVIMIENTO DE SUELOS · ZONA SUR Y LA PLATA
                 </Badge>
 
                 <h1 className="text-white display-4 fw-bold mb-3">
@@ -428,7 +426,7 @@ function Suelos() {
                 </h1>
 
                 <p className="text-white lead fs-4 mb-4">
-                  Preparamos la base exacta para casas desde cero en countries, edificios y naves industriales bajo <strong>Reglamento CIRSOC 401</strong> y compactación <strong>Proctor certificada</strong>.
+                  Preparamos la base exacta para casas desde cero en countries, edificios y naves industriales bajo <strong>Reglamento CIRSOC 401</strong>, sondeos <strong>SPT (ASTM D 1586)</strong> y movimiento de suelos con flota propia.
                 </p>
 
                 <div
@@ -443,19 +441,19 @@ function Suelos() {
                   <ul className="list-unstyled fs-6 row g-3 text-start mb-0">
                     <li className="col-md-6 d-flex align-items-start text-white">
                       <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
-                      <span>Sondeos SPT (IRAM 10517), estratigrafía y detección de napa freática</span>
+                      <span>Sondeos SPT (Norma ASTM D 1586), estratigrafía y medición de nivel freático</span>
                     </li>
                     <li className="col-md-6 d-flex align-items-start text-white">
                       <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
-                      <span>Excavación, desmonte, aporte de tosca y nivelación láser</span>
+                      <span>Excavación, desmonte, aporte de tosca y nivelación topográfica láser</span>
                     </li>
                     <li className="col-md-6 d-flex align-items-start text-white">
                       <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
-                      <span>Compactación Proctor Estándar/Modificado y densidad in situ (IRAM 10536)</span>
+                      <span>Ensayos de laboratorio, clasificación Casagrande y compactación mecánica controlada</span>
                     </li>
                     <li className="col-md-6 d-flex align-items-start text-white">
                       <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
-                      <span>Integrable con hormigón elaborado y materiales gruesos en 1 proveedor</span>
+                      <span>Legajo completo de ingreso e integración con hormigón y materiales gruesos</span>
                     </li>
                   </ul>
                 </div>
@@ -555,7 +553,7 @@ function Suelos() {
               PREVENCIÓN ESTRUCTURAL
             </Badge>
             <h2 className="darom-section-title text-white fw-bold mb-2">
-              RIESGOS DE CONSTRUIR SIN ESTUDIO Y COMPACTACIÓN CERTIFICADA
+              RIESGOS DE CONSTRUIR SIN ESTUDIO GEOTÉCNICO Y PREPARACIÓN CONTROLADA
             </h2>
             <p className="text-light opacity-75 mx-auto mb-0" style={{ maxWidth: '780px' }}>
               En Hudson, Berazategui, Quilmes, Florencio Varela y La Plata, la presencia de arcillas expansivas pampeanas y napas altas vuelve crítica la validación previa del terreno.
@@ -592,37 +590,37 @@ function Suelos() {
           <Row className="align-items-center g-4">
             <Col md={6}>
               <Badge bg="danger" className="mb-2 px-3 py-2">
-                INGENIERÍA GEOTÉCNICA
+                INGENIERÍA GEOTÉCNICA · DAROM GEO
               </Badge>
               <h2 className="fw-bold mb-3 text-dark">
                 ESTUDIO DE SUELOS BAJO <span className="text-danger">REGLAMENTO CIRSOC 401</span>
               </h2>
               <p className="text-muted mb-3">
-                Relevamos el comportamiento real de cada estrato del terreno para que tu ingeniero calculista o arquitecto dimensione la fundación exacta con seguridad y economía:
+                Relevamos las características físicas y mecánicas de cada estrato del terreno para que tu ingeniero calculista o arquitecto dimensione la fundación exacta con seguridad y economía:
               </p>
               <ul className="mb-4 list-unstyled">
                 <li className="mb-2 d-flex align-items-start">
                   <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
                   <span>
-                    <strong>Reglamento CIRSOC 401:</strong> Cumplimiento integral de la normativa argentina vigente de Estudios Geotécnicos.
+                    <strong>Reglamento CIRSOC 401:</strong> Cumplimiento integral de la normativa argentina vigente, encuadrando los testigos recuperados como Muestras Clase 2 (punto 4.4.2, Tablas 4.1 y 4.2).
                   </span>
                 </li>
                 <li className="mb-2 d-flex align-items-start">
                   <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
                   <span>
-                    <strong>Sondeos SPT (IRAM 10517):</strong> Conteo de golpes metro a metro, extracción de muestras y perfil estratigráfico.
+                    <strong>Sondeos SPT (Norma ASTM D 1586):</strong> Ensayo Normal de Penetración con cuchara Modificada de Terzaghi, muestras en tubos de PVC herméticos y medición piezométrica de napa freática.
                   </span>
                 </li>
                 <li className="mb-2 d-flex align-items-start">
                   <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
                   <span>
-                    <strong>Ensayos de Laboratorio (IRAM 10501 / 10507):</strong> Humedad natural, granulometría, límites líquido/plástico y potencial de hinchamiento.
+                    <strong>Ensayos de Laboratorio (Casagrande):</strong> Contenido natural de humedad, límite líquido, límite plástico, granulometría por lavado sobre tamiz Nº 200 y clasificación por Sistema Unificado de Casagrande.
                   </span>
                 </li>
                 <li className="d-flex align-items-start">
                   <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
                   <span>
-                    <strong>Recomendación de Cimentación:</strong> Tensión admisible, cota de apoyo segura, nivel de napa y paquete de suelo seleccionado.
+                    <strong>Informe y Memoria Técnica:</strong> Croquis de sondeos, perfiles estratigráficos, tensiones admisibles, sistemas de fundación factibles y recomendaciones para pileta, arcillas expansivas y movimiento de suelos.
                   </span>
                 </li>
               </ul>
@@ -635,7 +633,7 @@ function Suelos() {
             <Col md={6}>
               <img
                 src="/estudiosuelo.jpg"
-                alt="Perforación geotécnica SPT bajo Reglamento CIRSOC 401 en Zona Sur - Darom SA"
+                alt="Perforación geotécnica SPT (ASTM D 1586) bajo Reglamento CIRSOC 401 en Zona Sur - Darom SA"
                 className="img-fluid rounded-4 shadow-lg w-100"
                 loading="lazy"
                 decoding="async"
@@ -650,13 +648,13 @@ function Suelos() {
         <Container>
           <div className="text-center mb-4">
             <Badge bg="dark" className="mb-2 px-3 py-2">
-              PROTOCOLO NORMATIVO IRAM / CIRSOC
+              PROTOCOLO NORMATIVO CIRSOC 401 / ASTM D 1586
             </Badge>
             <h2 className="darom-section-title fw-bold mb-2">
-              ENSAYOS GEOTÉCNICOS Y DE <span className="text-danger">COMPACTACIÓN CERTIFICADA</span>
+              ENSAYOS GEOTÉCNICOS Y <span className="text-danger">PREPARACIÓN DEL TERRENO</span>
             </h2>
             <p className="text-muted mx-auto mb-0" style={{ maxWidth: '820px' }}>
-              Cada ensayo responde a una exigencia constructiva concreta, diferenciando fundaciones residenciales de pavimentos y naves industriales de carga pesada.
+              Cada etapa de campaña, laboratorio y movimiento de tierras responde a criterios técnicos verificables para viviendas, edificios y naves industriales.
             </p>
           </div>
 
@@ -664,9 +662,9 @@ function Suelos() {
             <Table hover className="mb-0 align-middle">
               <thead className="table-dark">
                 <tr>
-                  <th className="py-3 px-3">Ensayo / Control</th>
-                  <th className="py-3 px-3">Normativa Aplicable</th>
-                  <th className="py-3 px-3">Qué Evalúa Técnicamente</th>
+                  <th className="py-3 px-3">Ensayo / Etapa</th>
+                  <th className="py-3 px-3">Normativa / Referencia</th>
+                  <th className="py-3 px-3">Qué Evalúa o Ejecuta</th>
                   <th className="py-3 px-3">Aplicación en Obra</th>
                 </tr>
               </thead>
@@ -722,7 +720,7 @@ function Suelos() {
                 MOVIMIENTO DE SUELOS Y <span className="text-danger">TOSCA COMPACTADA</span>
               </h2>
               <p className="text-light opacity-90 mb-4">
-                Ejecutamos la preparación integral del terreno con maquinaria vial propia, evitando demoras de subcontratistas y asegurando la capacidad portante antes de hormigonar:
+                Ejecutamos la preparación integral del terreno con maquinaria vial propia, evitando demoras de subcontratistas y preparando la base según el estudio geotécnico antes de hormigonar:
               </p>
               <ul className="mb-4 list-unstyled">
                 <li className="mb-2 d-flex align-items-start">
@@ -739,7 +737,7 @@ function Suelos() {
                 </li>
                 <li className="d-flex align-items-start">
                   <FaCheck className="text-danger mt-1 me-2 flex-shrink-0" />
-                  <span>Compactación mecánica con rodillo vibratorio de 13 tn y verificación de densidad</span>
+                  <span>Compactación mecánica controlada por capas con rodillo vibratorio pesado de 13 toneladas</span>
                 </li>
               </ul>
               <ContactButton
@@ -840,16 +838,16 @@ function Suelos() {
                 </p>
                 <ul className="mb-4 flex-grow-1 list-unstyled text-muted small">
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />3 sondeos SPT estándar (hasta 5 m de profundidad)
+                    <FaCheck className="text-danger me-2" />2 sondeos SPT de 6 m en vivienda + 1 de 3 m en pileta (ASTM D 1586)
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Ensayos de humedad, granulometría y Atterberg
+                    <FaCheck className="text-danger me-2" />Humedad natural, límites líquido/plástico, tamiz Nº 200 y Casagrande
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Detección de napa y cota de fundación recomendada
+                    <FaCheck className="text-danger me-2" />Medición de nivel freático, perfiles estratigráficos y tensiones admisibles
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Informe técnico apto para cálculo y presentación municipal
+                    <FaCheck className="text-danger me-2" />Informe técnico CIRSOC 401 y documentación de ingreso (plazo: 12 días)
                   </li>
                 </ul>
                 <div className="mt-auto">
@@ -878,16 +876,16 @@ function Suelos() {
                 </p>
                 <ul className="mb-4 flex-grow-1 list-unstyled text-muted small">
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />6 perforaciones SPT (hasta 10 m o rechazo)
+                    <FaCheck className="text-danger me-2" />Perforaciones SPT (ASTM D 1586) dimensionadas según proyecto
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Evaluación de resistencia, módulo de balasto y consolidación
+                    <FaCheck className="text-danger me-2" />Ensayos físicos de laboratorio y clasificación por Sistema Unificado de Casagrande
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Relevamiento detallado de napas freáticas y agresividad
+                    <FaCheck className="text-danger me-2" />Medición piezométrica de napas freáticas y parámetros de corte
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Documentación para parques industriales y grandes estructuras
+                    <FaCheck className="text-danger me-2" />Informe bajo Reglamento CIRSOC 401 y legajo rubricado de Seguridad e Higiene
                   </li>
                 </ul>
                 <div className="mt-auto">
@@ -909,17 +907,17 @@ function Suelos() {
               <div className="darom-package-card bg-dark text-white border border-danger p-4 rounded-4 shadow-lg h-100 d-flex flex-column">
                 <h3 className="h4 fw-bold text-white mb-2">3. SOLUCIÓN SUELO360™</h3>
                 <p className="fw-bold text-danger small mb-3">
-                  Estudio Geotécnico + Movimiento + Compactación Certificada
+                  Estudio Geotécnico + Movimiento de Suelos y Aporte de Tosca
                 </p>
                 <ul className="mb-4 flex-grow-1 list-unstyled text-light opacity-90 small">
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Estudio geotécnico completo bajo Reglamento CIRSOC 401
+                    <FaCheck className="text-danger me-2" />Estudio geotécnico completo bajo Reglamento CIRSOC 401 (SPT ASTM D 1586)
                   </li>
                   <li className="mb-2">
                     <FaCheck className="text-danger me-2" />Excavación, aporte de tosca y nivelación topográfica láser
                   </li>
                   <li className="mb-2">
-                    <FaCheck className="text-danger me-2" />Compactación mecánica y certificado de densidad in situ (IRAM 10536)
+                    <FaCheck className="text-danger me-2" />Compactación mecánica controlada por capas con rodillo vibratorio de 13 tn
                   </li>
                   <li className="mb-2">
                     <FaCheck className="text-danger me-2" />Responsabilidad técnica unificada y coordinación directa con platea
@@ -933,7 +931,7 @@ function Suelos() {
                     text="COTIZAR SUELO360™"
                     sourceComponent="suelos_pkg_360"
                     projectType="nave_industrial"
-                    message="Hola Darom SA, quiero cotizar la Solución Integral SUELO360™ (Estudio + Movimiento + Compactación certificada)."
+                    message="Hola Darom SA, quiero cotizar la Solución Integral SUELO360™ (Estudio CIRSOC 401 + Movimiento de Suelos y Tosca)."
                     className="w-100"
                   />
                 </div>
@@ -952,7 +950,7 @@ function Suelos() {
                       ¿Seguís con la Platea, la Estructura o un Piso Industrial?
                     </h3>
                     <p className="small text-muted mb-0">
-                      Evitá reclamos cruzados entre el suelero y la hormigonera. En Darom SA conectamos tu terreno compactado directamente con el hormigón elaborado de planta PITEC, los materiales gruesos o nuestro sistema de pisos industriales.
+                      Evitá reclamos cruzados entre el suelero y la hormigonera. En Darom SA conectamos tu terreno preparado directamente con el hormigón elaborado de planta PITEC, los materiales gruesos o nuestro sistema de pisos industriales.
                     </p>
                   </div>
                 </div>

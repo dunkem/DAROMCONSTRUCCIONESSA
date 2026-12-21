@@ -103,23 +103,23 @@ const CheckListItem = ({ text }) => (
 // 2. DATOS TÉCNICOS Y COMERCIALES (GEO / SEO)
 // --------------------------------------------------------
 const suppliers = [
-    // Marcas líderes de materiales comercializadas
-    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
-    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
-    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
-    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
-    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
-    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+  // Marcas líderes de materiales comercializadas
+  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+  { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+  { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+  { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+  { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
 
-    // Constructoras y empresas de infraestructura que confían en Darom
-    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
-    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
-    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
-    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
-    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
-    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
-    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
-    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
+  // Constructoras y empresas de infraestructura que confían en Darom
+  { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+  { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+  { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+  { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+  { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+  { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const testimonios = [
@@ -181,14 +181,14 @@ const obras = [
 
 const drm360TechSpecs = [
   {
-    layer: '1. Base y Compactación',
-    spec: 'Estudio Geotécnico (CIRSOC 401) + aporte de tosca y compactación Proctor Modificado (≥98%).',
-    control: 'IRAM 10512 / ASTM D1557 + Densidad in situ IRAM 10536'
+    layer: '1. Base y Movimiento de Suelos',
+    spec: 'Estudio Geotécnico (CIRSOC 401) + aporte de tosca, nivelación láser y compactación mecánica controlada.',
+    control: 'Reglamento CIRSOC 401 · SPT Norma ASTM D 1586 · Clasificación Casagrande'
   },
   {
     layer: '2. Hormigón Estructural',
     spec: 'Hormigón H-25, H-30 o H-35 de baja retracción con Cemento Loma Negra y aditivos Sika.',
-    control: 'CIRSOC 200-2024 + Ensayos 7 y 28 días en DAROM LAB (UTEST UTC-4712)'
+    control: 'Reglamento CIRSOC 200 vigente · IRAM 1666 + Ensayos 7 y 28 días en DAROM LAB (UTEST UTC-4712)'
   },
   {
     layer: '3. Refuerzo Estructural',
@@ -197,7 +197,7 @@ const drm360TechSpecs = [
   },
   {
     layer: '4. Colocación y Nivelación',
-    spec: 'Bombeo propio (Pluma / Arrastre CIFA), regla vibratoria y nivelación láser de alta precisión.',
+    spec: 'Bombeo propio (flota de 11 bombas entre plumas SX36/32 y estacionarias CIFA SP 750), regla vibratoria y nivelación láser de alta precisión.',
     control: 'Control de planicidad superficial y pendientes de escurrimiento'
   },
   {
@@ -211,15 +211,15 @@ const paquetesData = [
   {
     id: 'base',
     title: 'OFERTA 1 — PAQUETE BASE',
-    subtitle: 'Diagnóstico preciso y subbase compactada lista para hormigonar',
+    subtitle: 'Diagnóstico preciso y subbase preparada según estudio geotécnico, lista para hormigonar',
     features: [
       'Relevamiento topográfico técnico del predio',
-      'Estudio geotécnico certificado bajo CIRSOC 401',
-      'Excavación, aporte de tosca y nivelación láser',
-      'Ensayos de compactación Proctor y densidad in situ'
+      'Estudio geotécnico bajo Reglamento CIRSOC 401 (SPT ASTM D 1586)',
+      'Excavación, aporte de tosca y nivelación topográfica láser',
+      'Compactación mecánica controlada por capas con rodillo vibratorio pesado'
     ],
-    garantia: 'Compactación Certificada: base aprobada por norma antes de colar',
-    message: 'Hola Darom SA, quiero cotizar la Oferta 1 (Paquete Base: Estudio + Movimiento y Compactación) para un piso industrial.',
+    garantia: 'Base Técnica Controlada: terreno preparado según las recomendaciones geotécnicas antes de colar',
+    message: 'Hola Darom SA, quiero cotizar la Oferta 1 (Paquete Base: Estudio CIRSOC 401 + Movimiento y Compactación de Suelos) para un piso industrial.',
     premium: false
   },
   {
@@ -230,7 +230,7 @@ const paquetesData = [
       'Todo lo del Paquete Base +',
       'Hormigón H-25/H-30 con Macrofibra SikaFiber®-48',
       'Control de calidad en planta y obra (DAROM LAB)',
-      'Bombeo propio y llaneado mecánico con nivelación láser'
+      'Bombeo con flota propia de 11 bombas y llaneado mecánico con nivelación láser'
     ],
     garantia: 'Garantía Escrita FullCover™ 5 Años en una sola firma',
     message: 'Hola Darom SA, quiero cotizar la Oferta 2 (Solución Industrial DRM 360™ llave en mano) para mi nave / depósito.',
@@ -264,9 +264,9 @@ const pisosFaqs = [
       'La dosificación homogénea de macrofibra sintética estructural en planta aporta refuerzo tridimensional en toda la masa del hormigón, controla la retracción plástica y el agrietamiento temprano, resiste impactos y corrosión, y acelera los tiempos de ejecución al reducir o complementar armaduras tradicionales según el cálculo estructural de cargas.'
   },
   {
-    question: '¿Qué resistencia de hormigón y compactación se requiere para depósitos con racks y autoelevadores?',
+    question: '¿Qué resistencia de hormigón y preparación de subbase se requiere para depósitos con racks y autoelevadores?',
     answer:
-      'La especificación depende de la carga puntual por pata de rack, peso por eje de autoelevadores y tipo de suelo. Como referencia técnica habitual en naves logísticas de Zona Sur, se trabaja con subbase compactada a Proctor Modificado (IRAM 10512, ≥98%) verificada in situ (IRAM 10536) y hormigones estructurales H-25, H-30 o H-35 ensayados a 7 y 28 días en nuestro laboratorio propio DAROM LAB.'
+      'La especificación depende de la carga puntual por pata de rack, peso por eje de autoelevadores y tipo de suelo. Como referencia técnica habitual en naves logísticas de Zona Sur, se parte de un estudio geotécnico bajo Reglamento CIRSOC 401 (SPT Norma ASTM D 1586 y clasificación Casagrande), preparación de subbase con aporte de tosca y compactación mecánica controlada, y hormigones estructurales H-25, H-30 o H-35 ensayados a 7 y 28 días en nuestro laboratorio propio DAROM LAB (IRAM 1524 / 1546).'
   },
   {
     question: '¿En qué parques industriales y zonas ejecutan pisos industriales DRM 360™?',
@@ -295,7 +295,7 @@ const pisosPageSchema = JSON.stringify({
         'Avellaneda',
         'Zona Sur Gran Buenos Aires'
       ],
-      description: `Construcción llave en mano 4-en-1 de pisos industriales de hormigón armado y fibrado (SikaFiber-48) en Zona Sur GBA y La Plata: estudio geotécnico CIRSOC 401, movimiento y compactación Proctor Modificado (IRAM 10512/10536), hormigón elaborado certificado en DAROM LAB (CIRSOC 200-2024), bombeo propio, llaneado mecánico con nivelación láser y garantía unificada FullCover™.${
+      description: `Construcción llave en mano 4-en-1 de pisos industriales de hormigón armado y fibrado (SikaFiber-48) en Zona Sur GBA y La Plata: estudio geotécnico CIRSOC 401 (SPT ASTM D 1586), movimiento de suelos con aporte de tosca y compactación mecánica controlada, hormigón elaborado certificado en DAROM LAB (Reglamento CIRSOC 200 vigente e IRAM 1666), bombeo con flota propia de 11 bombas, llaneado mecánico con nivelación láser y garantía unificada FullCover™.${
         ENABLE_ISO_9001_HORMIGON ? ' Producción bajo Gestión de Calidad ISO 9001.' : ''
       }`,
       hasOfferCatalog: {
@@ -375,7 +375,7 @@ function Pisos() {
         <title>Pisos Industriales Llave en Mano DRM 360™ en Zona Sur | Tecnología Sika | Darom SA</title>
         <meta
           name="description"
-          content="Construí tu piso industrial sin contratar múltiples proveedores: sistema 4-en-1 DRM 360™ (Estudio CIRSOC 401 + Movimiento y Proctor + Hormigón SikaFiber-48 controlado en DAROM LAB + Llaneado Láser + Garantía FullCover™) en Zona Sur GBA y La Plata."
+          content="Construí tu piso industrial sin contratar múltiples proveedores: sistema 4-en-1 DRM 360™ (Estudio CIRSOC 401 + Movimiento y Compactación de Suelos + Hormigón SikaFiber-48 controlado en DAROM LAB + Bombeo con 11 bombas propias + Llaneado Láser + Garantía FullCover™) en Zona Sur GBA y La Plata."
         />
         <meta
           name="keywords"
@@ -384,7 +384,7 @@ function Pisos() {
         <meta property="og:title" content="Pisos Industriales Llave en Mano DRM 360™ | Darom SA" />
         <meta
           property="og:description"
-          content="4 servicios en 1 firma con garantía unificada FullCover™: suelo compactado, hormigón certificado con macrofibra Sika, bombeo y llaneado mecánico láser."
+          content="4 servicios en 1 firma con garantía unificada FullCover™: estudio y movimiento de suelos, hormigón certificado con macrofibra Sika, flota propia de 11 bombas y llaneado mecánico láser."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={`${SITE_URL}/services/pisos`} />
@@ -684,17 +684,17 @@ function Pisos() {
               {
                 num: '1',
                 title: 'Estudio Geotécnico',
-                desc: 'Sondeos SPT y topografía láser bajo CIRSOC 401 para definir la capacidad portante real.'
+                desc: 'Sondeos SPT (Norma ASTM D 1586) y perfiles estratigráficos bajo CIRSOC 401 para definir la capacidad portante real.'
               },
               {
                 num: '2',
                 title: 'Movimiento y Compactación',
-                desc: 'Aporte de tosca calcárea y compactación Proctor Modificado certificada in situ.'
+                desc: 'Aporte de tosca calcárea, nivelación topográfica láser y compactación mecánica controlada por capas.'
               },
               {
                 num: '3',
                 title: 'Hormigón Sika + Bombeo',
-                desc: 'Dosificación con macrofibra SikaFiber®-48, DAROM LAB, pesada electrónica y GPS.'
+                desc: 'Dosificación con macrofibra SikaFiber®-48, DAROM LAB, flota propia de 11 bombas, pesada electrónica y GPS.'
               },
               {
                 num: '4',
@@ -719,7 +719,7 @@ function Pisos() {
 
           <div className="mt-5">
             <img
-              src="/Gemini_Generated_Image_9jdci99jdci99jdc.png"
+              src="/Gemini_Generated_Image_9jdci99jdci99jdc.jpeg"
               alt="Esquema del proceso integral DRM 360 para pisos industriales Darom SA"
               className="img-fluid rounded-4 shadow"
               loading="lazy"

@@ -81,7 +81,7 @@ const valores = [
         icon: <FaChartLine size={36} />,
         title: 'Logística e Innovación',
         description:
-            'Flota propia con seguimiento satelital GPS, hidrogrúas, bombas CIFA, tecnología Sika y programación sincronizada para obras particulares, civiles e industriales.'
+            'Flota propia con seguimiento satelital GPS, hidrogrúas, 11 bombas de hormigón (plumas y estacionarias), tecnología Sika y programación sincronizada para obras particulares, civiles e industriales.'
     }
 ];
 
@@ -99,12 +99,12 @@ const timelineMilestones = [
     {
         year: '2010',
         title: 'Modernización Industrial y Flota Propia',
-        text: 'Incorporamos dosificación automatizada, flota propia de mixers, bombas pluma y de arrastre CIFA, y maquinaria pesada para movimiento de suelos.'
+        text: 'Incorporamos dosificación automatizada, flota propia de mixers, bombas pluma y estacionarias, y maquinaria pesada para movimiento de suelos.'
     },
     {
         year: 'Actualidad',
         title: 'Integración 360° en Obra Gruesa',
-        text: `Consolidados con Planta Industrial en PITEC (Florencio Varela), Oficina Comercial en Downtown Greenville (Hudson), laboratorio propio DAROM LAB, membresía CADHE y el sistema llave en mano DRM 360™.${
+        text: `Consolidados con Planta Industrial en PITEC (Florencio Varela), Oficina Comercial en Downtown Greenville (Hudson), flota propia de 11 bombas (plumas y estacionarias), laboratorio propio DAROM LAB, membresía CADHE y el sistema llave en mano DRM 360™.${
             ENABLE_ISO_9001_HORMIGON ? ' Operación bajo Sistema de Gestión de Calidad ISO 9001.' : ''
         }`
     }
@@ -113,7 +113,7 @@ const timelineMilestones = [
 const businessUnits = [
     {
         title: 'Hormigón Elaborado y Bombeo',
-        desc: 'Mezclas H-8 a H-47, RDC y especiales bajo CIRSOC 200-2024 e IRAM 1666 con ensayos en DAROM LAB.',
+        desc: 'Mezclas H-8 a H-47, RDC y especiales bajo Reglamento CIRSOC 200 vigente e IRAM 1666, con ensayos en DAROM LAB y flota propia de 11 bombas.',
         link: '/services/hormigon'
     },
     {
@@ -123,7 +123,7 @@ const businessUnits = [
     },
     {
         title: 'Estudio y Movimiento de Suelos',
-        desc: 'Geotecnia CIRSOC 401 (SPT IRAM 10517), aporte de tosca, nivelación láser y Proctor certificado.',
+        desc: 'Geotecnia CIRSOC 401 (SPT ASTM D 1586 y clasificación Casagrande), aporte de tosca, nivelación láser y compactación mecánica controlada.',
         link: '/services/suelos'
     },
     {
@@ -383,7 +383,7 @@ function About() {
                                     </div>
                                 </div>
                                 <p className="small text-light opacity-90 mb-3">
-                                    Muestreo en planta y obra bajo normas <strong>IRAM 1524 / 1546</strong> y <strong>CIRSOC 200-2024</strong>, con rotura de probetas a 7 y 28 días en prensa calibrada <strong>UTEST UTC-4712</strong>.
+                                    Muestreo en planta y obra bajo normas <strong>IRAM 1524 / 1546</strong> y <strong>Reglamento CIRSOC 200 vigente</strong>, con rotura de probetas a 7 y 28 días en prensa calibrada <strong>UTEST UTC-4712</strong>.
                                 </p>
                                 <p className="small text-light opacity-75 mb-0 mt-auto">
                                     Miembro activo de <strong>CADHE</strong> y aliado estratégico de <strong>Loma Negra</strong>, <strong>Sika</strong> y <strong>Red Acindar</strong>.

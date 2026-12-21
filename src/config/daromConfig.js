@@ -57,8 +57,7 @@ export const DAROM_LAB_INFO = {
     'IRAM 1524',
     'IRAM 1546',
     'IRAM 1666',
-    'Reglamento CIRSOC 200-2024',
-    'Reglamento CIRSOC 201-2025'
+    'Reglamento CIRSOC 200 vigente'
   ],
   equipamiento: 'Prensa de ensayos mecánicos UTEST modelo UTC-4712 (SLP equipada con unidad de lectura digital LPI), con calibración metrológica anual certificada.'
 };
@@ -176,7 +175,7 @@ export function getWhatsAppUrl(baseMessage = 'Hola Darom SA, vi su página web y
 // --------------------------------------------------------
 export function getMasterOrganizationSchema() {
   const certifications = [
-    'Reglamento CIRSOC 200-2024',
+    'Reglamento CIRSOC 200 vigente',
     'Norma IRAM 1666 (Hormigón Elaborado)',
     'Miembro CADHE (Cámara Argentina del Hormigón Elaborado)'
   ];
@@ -198,7 +197,7 @@ export function getMasterOrganizationSchema() {
         image: `${SITE_URL}/portadaplumamixer.jpg`,
         foundingDate: '1978',
         description:
-          'Proveedor integral de obra gruesa en Zona Sur GBA y Gran La Plata desde 1978: estudio y movimiento de suelos, hormigón elaborado certificado con laboratorio propio DAROM LAB, servicio de bombeo, pisos industriales DRM 360™ y distribución por volumen de materiales gruesos de construcción.',
+          'Proveedor integral de obra gruesa en Zona Sur GBA y Gran La Plata desde 1978: estudio y movimiento de suelos, hormigón elaborado certificado con laboratorio propio DAROM LAB, servicio de bombeo con flota propia de 11 bombas (plumas y estacionarias), pisos industriales DRM 360™ y distribución mayorista por volumen de materiales gruesos de construcción.',
         telephone: CONTACT_INFO.whatsappSchemaTel,
         email: CONTACT_INFO.emailVentas,
         priceRange: '$$$',
@@ -270,21 +269,20 @@ export function getMasterOrganizationSchema() {
             }
           }
         ],
-        
         knowsAbout: [
           'Hormigón Elaborado H8 a H47',
-          'Bombeo de Hormigón con Bomba Pluma y Arrastre',
+          'Servicio de Bombeo con Flota Propia de 11 Bombas (Plumas y Estacionarias)',
           'Ensayos de Compresión de Hormigón IRAM 1524 e IRAM 1546 (DAROM LAB)',
-          'Estudio Geotécnico CIRSOC 401 y Movimiento de Suelos',
+          'Estudio Geotécnico CIRSOC 401 (SPT ASTM D 1586) y Movimiento de Suelos',
           'Pisos Industriales de Alta Resistencia DRM 360',
-          'Abastecimiento por Volumen y Acopio de Materiales Gruesos de Construcción',
+          'Abastecimiento Mayorista por Volumen y Acopio de Materiales Gruesos de Construcción',
           ...certifications
         ],
         sameAs: [
           'https://www.facebook.com/DAROMSRL',
           'https://www.instagram.com/daromsa/',
           'https://www.youtube.com/watch?v=--7y8f63ZPk',
-          'https://www.linkedin.com/company/daromconstruccionessa',
+          'https://www.linkedin.com/company/daromconstruccionessa'
         ]
       }
     ]

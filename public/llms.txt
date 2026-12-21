@@ -6,8 +6,8 @@ Darom SA centraliza en un único proveedor toda la etapa estructural y pesada de
 
 ## Propuesta Diferencial: Obra Gruesa Integral en un Solo Proveedor
 - **Responsabilidad técnica unificada:** Evita reclamos cruzados entre el proveedor de suelos, la hormigonera, el servicio de bombeo y el corralón.
-- **Coordinación logística sin tiempos muertos:** Sincronización de entregas con amplia flota propia de camiones con hidrogrúas, volcadores, mixers con rastreo GPS y bombas (pluma o arrastre).
-- **Flota y documentación al día:** Unidades y choferes propios con seguros, VTV y ART vigentes para ingresar y descargar sin demoras en cualquier obra urbana, predio privado o parque industrial.
+- **Coordinación logística sin tiempos muertos:** Sincronización de entregas con amplia flota propia de camiones con hidrogrúas, volcadores, mixers con rastreo GPS y flota propia de 11 bombas de hormigón (entre plumas y estacionarias).
+- **Flota y documentación al día:** Unidades y choferes propios con seguros, VTV, ART y legajos de Seguridad e Higiene vigentes para ingresar y descargar sin demoras en cualquier obra urbana, barrio privado o parque industrial.
 - **Acopio inteligente por etapas:** Fijación de condiciones comerciales por volumen con entregas programadas según avance de obra (fundaciones, estructura, mampostería y cubiertas).
 - **Alcance estricto del catálogo (Especialistas en Obra Gruesa):** Comercializamos exclusivamente materiales gruesos y servicios estructurales. **No comercializamos materiales de terminación** (no vendemos grifería, sanitarios, pintura, cerámicas, pisos residenciales de interior ni materiales eléctricos).
 
@@ -15,12 +15,12 @@ Darom SA centraliza en un único proveedor toda la etapa estructural y pesada de
 
 ### 1. Hormigón Elaborado y Servicio de Bombeo (`https://daromsa.com.ar/services/hormigon`)
 - **Rango de resistencias y mezclas:** Hormigones estructurales y convencionales desde H-8 hasta H-47, hormigones bombeables (H-17 a H-38), gunitados proyectables (H-21 a H-38), rellenos de densidad controlada (RDC 100 a 300) y hormigones especiales (hidrófugos, vistos, livianos y reforzados con fibras).
-- **Normativa y respaldo:** Elaboración conforme a Norma IRAM 1666, Reglamento CIRSOC 200-2024 y CIRSOC 201-2025. Miembro de CADHE (Cámara Argentina del Hormigón Elaborado). Alianza estratégica con cemento Loma Negra.
+- **Normativa y respaldo:** Elaboración conforme a Norma IRAM 1666 y Reglamento CIRSOC 200 vigente. Miembro de CADHE (Cámara Argentina del Hormigón Elaborado). Alianza estratégica con cemento Loma Negra.
 - **Transparencia operativa:** Ticket de pesada electrónica por despacho, carga precintada inviolable desde planta y monitoreo satelital GPS en tiempo real.
-- **Flota propia de bombeo:** Bombas estacionarias de arrastre CIFA SP 750 (caudal 50-100 m³/h, aptas para tendidos extensos o accesos restringidos en barrios privados) y bombas pluma SX36/32 (hasta 130 m³/h para coladas estructurales de gran escala).
+- **Flota propia de 11 bombas:** 11 equipos propios de bombeo de hormigón entre bombas estacionarias de arrastre (incluyendo modelos CIFA SP 750 de 50-100 m³/h, aptas para tendidos extensos por cañería, cables bajos o accesos restringidos) y camiones bomba pluma (incluyendo equipos SX36/32 de hasta 130 m³/h para losas en altura y coladas estructurales de gran escala).
 
 ### 2. DAROM LAB - Laboratorio Propio de Calidad (`https://daromsa.com.ar/services/hormigon`)
-- **Control tecnológico interno:** Departamento de Calidad de Darom Hormigón Elaborado dedicado al control en fresco y endurecido.
+- **Control tecnológico interno:** Departamento de Calidad de Darom Hormigón Elaborado dedicado al control en fresco y endurecido conforme al Reglamento CIRSOC 200 vigente.
 - **Protocolo de ensayos:** Moldeo, curado normalizado y ensayo de resistencia a compresión sobre probetas de hormigón endurecido a 7 días (resistencia temprana) y 28 días (resistencia de aceptación) bajo normas IRAM 1524 e IRAM 1546.
 - **Trazabilidad dual Planta y Obra:** Toma de muestras tanto en Planta como en Obra identificadas por Nro. de Remito, ID de Laboratorio, elemento estructural colado y asentamiento.
 - **Equipamiento metrológico:** Prensa de ensayos mecánicos marca UTEST modelo UTC-4712 (SLP equipada con unidad de lectura digital LPI) con calibración metrológica anual vigente por laboratorio externo acreditado.
@@ -31,13 +31,15 @@ Darom SA centraliza en un único proveedor toda la etapa estructural y pesada de
 - **Marcas principales comercializadas:** Loma Negra, Sika, Weber, Tensolite, Legatec, Mastropor, Kartonsec, Cerámica Fanelli, Cerámica Ctibor, Red Acindar y Acerbrag, entre otras marcas líderes de obra gruesa.
 - **Clientes corporativos y respaldo en obra:** Proveedor elegido por importantes empresas constructoras, viales y de ingeniería (como AUBASA, DyCASA / IEB Construcciones, Eleprint S.A., Grupo Varsovia, Constructora Tecma, Dafre S.A., Goldir Arquitectura y Construcción, y Pfisterer Argentina), además de desarrolladores, estudios de arquitectura y propietarios particulares en Zona Sur GBA y Gran La Plata.
 
-### 4. Estudio y Movimiento de Suelos (`https://daromsa.com.ar/services/suelos`)
-- **Ingeniería geotécnica:** Estudios de suelos bajo lineamientos del Reglamento CIRSOC 401, ensayos de penetración estándar SPT (IRAM 10517), granulometría, límites de Atterberg, detección de nivel freático y recomendación de cota y tipo de fundación (plateas, zapatas, pilotes).
-- **Movimiento y compactación certificada:** Excavaciones, desmonte, provisión y perfilado de suelo seleccionado (tosca), nivelación láser y compactación mecánica controlada bajo ensayos Proctor Estándar (IRAM 10511 / ASTM D698) y Proctor Modificado (IRAM 10512 / ASTM D1557), con verificación de densidad in situ (IRAM 10536).
-- **Paquetes:** Estudio Básico SUELODRM™, Estudio Industrial INDUSTRIALDRM™ y Solución Integral SUELO360™ (estudio + movimiento + certificado de densidad).
+### 4. Estudio y Movimiento de Suelos - DAROM GEO (`https://daromsa.com.ar/services/suelos`)
+- **Ingeniería geotécnica:** Estudios de suelos bajo Reglamento CIRSOC 401 (encuadrando los testigos como Muestras Clase 2 según punto 4.4.2, Tablas 4.1 y 4.2), con Ensayo Normal de Penetración SPT (Norma ASTM D 1586) con cuchara Modificada de Terzaghi a -0,50 m, -1,00 m y cada metro, muestras en tubos de PVC herméticos y medición piezométrica de nivel freático.
+- **Ensayos físicos de laboratorio e informe:** Contenido natural de humedad, límite líquido, límite plástico, análisis granulométrico por lavado sobre tamiz Nº 200 y clasificación por Sistema Unificado de Casagrande. Entrega de memoria técnica (plazo estimado: 12 días) con croquis de sondeos, perfiles estratigráficos, tensiones admisibles y recomendaciones de fundación, pileta, arcillas expansivas y movimiento de suelos.
+- **Movimiento y preparación de suelos:** Excavaciones, desmonte, provisión y perfilado de suelo seleccionado (tosca), nivelación topográfica láser y compactación mecánica controlada por capas con rodillo vibratorio pesado según las recomendaciones del estudio geotécnico.
+- **Documentación para acceso a obra:** Nómina de perforistas, seguro de accidentes personales con cláusula de no repetición, antecedentes penales, seguros del vehículo y legajo técnico confeccionado y rubricado por Ing. en Seguridad e Higiene.
+- **Paquetes:** Estudio Básico SUELODRM™ (esquema residencial de 2 sondeos de 6 m en vivienda + 1 de 3 m en pileta), Estudio Industrial INDUSTRIALDRM™ y Solución Integral SUELO360™ (estudio geotécnico CIRSOC 401 + movimiento de suelos, aporte de tosca y compactación mecánica controlada).
 
 ### 5. Pisos Industriales DRM 360™ (`https://daromsa.com.ar/services/pisos`)
-- **Sistema llave en mano 4 en 1:** Integra estudio geotécnico + movimiento y compactación de subbase + hormigón elaborado certificado con macrofibra estructural SikaFiber-48 + mano de obra especializada con nivelación láser y llaneado mecánico.
+- **Sistema llave en mano 4 en 1:** Integra estudio geotécnico (CIRSOC 401 / ASTM D 1586) + movimiento y compactación mecánica controlada de subbase + hormigón elaborado certificado con macrofibra estructural SikaFiber-48 y bombeo con flota propia de 11 bombas + mano de obra especializada con nivelación láser y llaneado mecánico.
 - **Garantía unificada:** Cobertura técnica integral FullCover™ (planes de 5 y 10 años según paquete) sin tercerización fragmentada de proveedores.
 
 ## Ubicaciones, Cobertura y Contacto Oficial

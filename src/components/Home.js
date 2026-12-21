@@ -51,10 +51,10 @@ const services = [
     src: '/portadaplumamixer.jpg',
     title: 'HORMIGÓN ELABORADO Y BOMBEO',
     description:
-      'Hormigones H-8 a H-47, RDC y especiales bajo CIRSOC 200-2024 e IRAM 1666. Control en laboratorio propio DAROM LAB y bombeo con flota CIFA.',
+      'Hormigones H-8 a H-47, RDC y especiales bajo Reglamento CIRSOC 200 vigente e IRAM 1666. Control en laboratorio propio DAROM LAB y servicio de bombeo con flota propia de 11 bombas.',
     features: [
       'Laboratorio propio DAROM LAB (7 y 28 días)',
-      'Bombas pluma y de arrastre CIFA',
+      'Flota propia de 11 bombas (plumas y estacionarias)',
       'Pesada electrónica, precinto y GPS',
       'Cemento Loma Negra y respaldo CADHE'
     ],
@@ -80,9 +80,9 @@ const services = [
     description:
       'Ingeniería geotécnica bajo CIRSOC 401 y preparación integral del terreno con maquinaria pesada propia, aporte de tosca y nivelación láser.',
     features: [
-      'Sondeos SPT (IRAM 10517) y cota segura',
+      'Sondeos SPT (ASTM D 1586) y cota segura',
       'Excavación, desmonte y suelo seleccionado',
-      'Compactación Proctor certificada en pista',
+      'Aporte de tosca y compactación mecánica controlada',
       'Nivelación topográfica láser'
     ],
     link: '/services/suelos'
@@ -162,23 +162,23 @@ const featuredProducts = [
 ];
 
 const suppliers = [
-    // Marcas líderes de materiales comercializadas
-    { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
-    { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
-    { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
-    { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
-    { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
-    { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
+  // Marcas líderes de materiales comercializadas
+  { src: '/logolomanegra.png', alt: 'Cemento Loma Negra - Marca comercializada' },
+  { src: '/LOGOSIKA.png', alt: 'Sika Argentina - Aditivos e impermeabilizantes' },
+  { src: '/logoacindarofi.png', alt: 'Red Acindar - Hierros y aceros estructurales' },
+  { src: '/logoweber.png', alt: 'Weber Saint-Gobain - Morteros y revoques' },
+  { src: '/logofanelli.png', alt: 'Cerámica Fanelli - Ladrillos cerámicos' },
+  { src: '/logoctibor.png', alt: 'Cerámica Ctibor - Ladrillos cerámicos' },
 
-    // Constructoras y empresas de infraestructura que confían en Darom
-    { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
-    { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
-    { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
-    { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
-    { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
-    { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
-    { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
-    { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
+  // Constructoras y empresas de infraestructura que confían en Darom
+  { src: '/logoaubasa.png', alt: 'AUBASA Autopistas de Buenos Aires - Cliente infraestructura' },
+  { src: '/dycasalogo.jpg', alt: 'DyCASA / IEB Construcciones - Empresa constructora' },
+  { src: '/logoeleprint.png', alt: 'Constructora Eleprint S.A.' },
+  { src: '/logo varsovia.jpg', alt: 'Grupo Varsovia - Infraestructura y obra civil' },
+  { src: '/LOGOTECMA.PNG', alt: 'Constructora Tecma' },
+  { src: '/logodafre.jpg', alt: 'Constructora Dafre S.A.' },
+  { src: '/logogoldir.png', alt: 'Goldir Arquitectura y Construcción' },
+  { src: '/logopfisterer.png', alt: 'Pfisterer Argentina - Ingeniería y obras civiles' }
 ];
 
 const testimonios = [
@@ -261,7 +261,7 @@ const homeFaqs = [
   {
     question: '¿Qué etapas de una obra resuelve Darom SA como proveedor integral?',
     answer:
-      'Cubrimos toda la etapa pesada y estructural desde cota cero con infraestructura propia: 1) Estudio geotécnico (CIRSOC 401) y movimiento/compactación de suelos con aporte de tosca; 2) Hormigón elaborado certificado (H-8 a H-47, RDC y especiales) con servicio de bombeo pluma o arrastre; 3) Materiales gruesos de construcción por volumen con acopio programado (hierro Acindar, cemento Loma Negra, hidrófugos Sika/Weber, ladrillos cerámicos, mallas, viguetas y áridos); y 4) Pisos industriales llave en mano DRM 360™.'
+      'Cubrimos toda la etapa pesada y estructural desde cota cero con infraestructura propia: 1) Estudio geotécnico (CIRSOC 401, SPT Norma ASTM D 1586) y movimiento de suelos con aporte de tosca y compactación mecánica controlada; 2) Hormigón elaborado certificado (H-8 a H-47, RDC y especiales) con servicio de bombeo con flota propia de 11 bombas (plumas y estacionarias); 3) Materiales gruesos de construcción por volumen con acopio programado (hierro Acindar, cemento Loma Negra, hidrófugos Sika/Weber, ladrillos cerámicos, mallas, viguetas y áridos); y 4) Pisos industriales llave en mano DRM 360™.'
   },
   {
     question: '¿Comercializan materiales de terminación como grifería, sanitarios, pintura o electricidad?',
@@ -294,7 +294,7 @@ const homePageSchema = JSON.stringify({
       url: `${SITE_URL}/`,
       name: 'Darom SA | Hormigón Elaborado, Suelos, Pisos Industriales y Materiales en Zona Sur',
       description:
-        'Proveedor integral de obra gruesa en Zona Sur GBA y La Plata desde 1978: estudio y movimiento de suelos, hormigón elaborado certificado (DAROM LAB), bombeo, pisos industriales DRM 360™ y materiales por volumen.',
+        'Proveedor integral de obra gruesa en Zona Sur GBA y La Plata desde 1978: estudio y movimiento de suelos, hormigón elaborado certificado (DAROM LAB), flota propia de 11 bombas, pisos industriales DRM 360™ y materiales por volumen.',
       about: { '@id': `${SITE_URL}/#organization` }
     },
     {
@@ -501,11 +501,11 @@ function Home() {
         <title>Darom SA | Hormigón Elaborado, Suelos, Pisos Industriales y Materiales en Zona Sur</title>
         <meta
           name="description"
-          content="Tu obra gruesa completa en un solo proveedor desde 1978 en Zona Sur GBA y La Plata: estudio y movimiento de suelos, hormigón elaborado certificado (DAROM LAB), bombeo, pisos industriales DRM 360™ y materiales por volumen."
+          content="Tu obra gruesa completa en un solo proveedor desde 1978 en Zona Sur GBA y La Plata: estudio y movimiento de suelos, hormigón elaborado certificado (DAROM LAB), flota propia de 11 bombas, pisos industriales DRM 360™ y materiales por volumen."
         />
         <meta
           name="keywords"
-          content="hormigón elaborado zona sur, materiales gruesos construcción por volumen, acopio materiales obra, estudio y movimiento de suelos, pisos industriales, Darom SA, Hudson, Florencio Varela, Berazategui, Quilmes, La Plata, CIRSOC 200-2024"
+          content="hormigón elaborado zona sur, materiales gruesos construcción por volumen, acopio materiales obra, estudio y movimiento de suelos, pisos industriales, Darom SA, Hudson, Florencio Varela, Berazategui, Quilmes, La Plata, CIRSOC 200"
         />
         <link rel="canonical" href={`${SITE_URL}/`} />
         <link rel="preload" as="image" href={portada} />
@@ -524,10 +524,10 @@ function Home() {
                   INFRAESTRUCTURA PROPIA DESDE 1978
                 </Badge>
                 <h1 className="hero-title mb-3 text-white fw-bold">
-  TU OBRA GRUESA COMPLETA EN UN <span className="text-danger">SOLO PROVEEDOR</span>
-</h1>
+                  TU OBRA GRUESA COMPLETA EN UN <span className="text-danger">SOLO PROVEEDOR</span>
+                </h1>
                 <p className="hero-subtitle lead mb-4 text-white opacity-90">
-                  Desde el estudio y movimiento de suelos hasta el hormigón elaborado certificado, bombeo y materiales gruesos por volumen para viviendas desde cero, obras particulares, edificios e industrias en Zona Sur GBA y La Plata.
+                  Desde el estudio y movimiento de suelos hasta el hormigón elaborado certificado, bombeo con 11 bombas propias y materiales gruesos por volumen para viviendas desde cero, obras particulares, edificios e industrias en Zona Sur GBA y La Plata.
                 </p>
 
                 {/* CTA Principal: WhatsApp Comercial */}
@@ -601,7 +601,7 @@ function Home() {
                     />
                   </div>
                   <p className="text-white mt-2 small mb-0 opacity-75">
-                    Elaboración bajo Reglamento CIRSOC 200-2024, IRAM 1666 y control en laboratorio propio DAROM LAB.
+                    Elaboración bajo Reglamento CIRSOC 200 vigente, IRAM 1666 y control en laboratorio propio DAROM LAB.
                     {ENABLE_ISO_9001_HORMIGON ? ' Gestión de Calidad ISO 9001.' : ''}
                   </p>
                 </div>
@@ -775,7 +775,7 @@ function Home() {
                     </div>
                     <div>
                       <h3 className="h5 fw-bold mb-1">
-                        Cumplimiento CIRSOC 200-2024 e IRAM 1666
+                        Cumplimiento Reglamento CIRSOC 200 vigente e IRAM 1666
                         {ENABLE_ISO_9001_HORMIGON ? ' + ISO 9001' : ''}
                       </h3>
                       <p className="small text-muted mb-0">
@@ -791,7 +791,7 @@ function Home() {
                     <div>
                       <h3 className="h5 fw-bold mb-1">Asesoramiento Técnico en Obra</h3>
                       <p className="small text-muted mb-0">
-                        Acompañamiento para definir resistencias, alcance de bombas pluma o de arrastre, cotas de fundación y cómputo de materiales gruesos.
+                        Acompañamiento para definir resistencias, alcance de nuestra flota de 11 bombas (plumas o estacionarias), cotas de fundación y cómputo de materiales gruesos.
                       </p>
                     </div>
                   </div>
@@ -1002,7 +1002,7 @@ function Home() {
                   <div>
                     <strong className="text-white fs-5">Flota Pesada con Rastreo GPS</strong>
                     <div className="text-light small mt-1">
-                      Mixers, bombas pluma y de arrastre, camiones volcadores, hidrogrúas y maquinaria vial propia.
+                      Mixers, flota propia de 11 bombas (plumas y estacionarias), camiones volcadores, hidrogrúas y maquinaria vial.
                     </div>
                   </div>
                 </div>
@@ -1010,17 +1010,17 @@ function Home() {
             </Col>
 
             <Col lg={6}>
-  <div className="coverage-map-container position-relative bg-transparent">
-    <Image
-      src="/mapaoficial.png"
-      alt="Mapa de cobertura logística de Darom SA en Hudson, Berazategui, Florencio Varela, Quilmes, La Plata y Zona Sur GBA"
-      fluid
-      className="coverage-map-sm w-100 bg-transparent"
-      loading="lazy"
-      decoding="async"
-    />
-  </div>
-</Col>
+              <div className="coverage-map-container position-relative bg-transparent">
+                <Image
+                  src="/mapaoficial.png"
+                  alt="Mapa de cobertura logística de Darom SA en Hudson, Berazategui, Florencio Varela, Quilmes, La Plata y Zona Sur GBA"
+                  fluid
+                  className="coverage-map-sm w-100 bg-transparent"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </Col>
           </Row>
         </Container>
       </section>
