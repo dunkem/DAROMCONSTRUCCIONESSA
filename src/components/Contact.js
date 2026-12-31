@@ -46,7 +46,7 @@ const contactPageSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     '@id': `${SITE_URL}/contact#contactpage`,
-    url: `${SITE_URL}/contact`,
+    url: `${SITE_URL}/contact/`,
     name: 'Contacto y Presupuestos de Obra | Darom SA',
     description:
         'Solicitá cotización de hormigón elaborado, bombeo, materiales gruesos por volumen, estudio y movimiento de suelos o pisos industriales en Zona Sur GBA y La Plata.',
@@ -219,7 +219,7 @@ function Contact() {
                     name="description"
                     content="Solicitá presupuesto de hormigón elaborado, bombeo, materiales gruesos por volumen, estudio de suelos o pisos industriales. WhatsApp Comercial +54 221 573-9000. Sedes en Downtown Greenville Hudson y PITEC Florencio Varela."
                 />
-                <link rel="canonical" href={`${SITE_URL}/contact`} />
+                <link rel="canonical" href={`${SITE_URL}/contact/`} />
                 <script type="application/ld+json">{contactPageSchema}</script>
             </Helmet>
 

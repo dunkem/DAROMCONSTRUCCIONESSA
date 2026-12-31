@@ -44,12 +44,13 @@ function App() {
 
     const masterSchema = useMemo(() => JSON.stringify(getMasterOrganizationSchema()), []);
 
+    const cleanPathname = location.pathname.replace(/\/+$/, '') || '/';
     const floatingWhatsappMessage =
-        ROUTE_WHATSAPP_MESSAGES[location.pathname] || ROUTE_WHATSAPP_MESSAGES.default;
+        ROUTE_WHATSAPP_MESSAGES[cleanPathname] || ROUTE_WHATSAPP_MESSAGES.default;
 
     const handleFloatingWhatsAppClick = () => {
         trackLeadConversion({
-            service: location.pathname.replace('/services/', '') || 'home',
+            service: cleanPathname.replace('/services/', '').replace(/^\//, '') || 'home',
             sourceComponent: 'whatsapp_floating_button'
         });
     };
@@ -85,12 +86,12 @@ function App() {
 
                         <Navbar.Collapse id="main-navbar">
                             <Nav className="mx-auto flex-wrap justify-content-center">
-                                <Nav.Link as={Link} to="/services/hormigon" onClick={() => setExpanded(false)} className="nav-item-custom">Hormigón Elaborado</Nav.Link>
-                                <Nav.Link as={Link} to="/services/materiales" onClick={() => setExpanded(false)} className="nav-item-custom">Materiales</Nav.Link>
-                                <Nav.Link as={Link} to="/services/suelos" onClick={() => setExpanded(false)} className="nav-item-custom">Estudio y Movimiento de Suelos</Nav.Link>
-                                <Nav.Link as={Link} to="/services/pisos" onClick={() => setExpanded(false)} className="nav-item-custom">Pisos Industriales</Nav.Link>
-                                <Nav.Link as={Link} to="/about" onClick={() => setExpanded(false)} className="nav-item-custom">La Empresa</Nav.Link>
-                                <Nav.Link as={Link} to="/contact" onClick={() => setExpanded(false)} className="nav-item-custom">Contacto</Nav.Link>
+                                <Nav.Link as={Link} to="/services/hormigon/" onClick={() => setExpanded(false)} className="nav-item-custom">Hormigón Elaborado</Nav.Link>
+                                <Nav.Link as={Link} to="/services/materiales/" onClick={() => setExpanded(false)} className="nav-item-custom">Materiales</Nav.Link>
+                                <Nav.Link as={Link} to="/services/suelos/" onClick={() => setExpanded(false)} className="nav-item-custom">Estudio y Movimiento de Suelos</Nav.Link>
+                                <Nav.Link as={Link} to="/services/pisos/" onClick={() => setExpanded(false)} className="nav-item-custom">Pisos Industriales</Nav.Link>
+                                <Nav.Link as={Link} to="/about/" onClick={() => setExpanded(false)} className="nav-item-custom">La Empresa</Nav.Link>
+                                <Nav.Link as={Link} to="/contact/" onClick={() => setExpanded(false)} className="nav-item-custom">Contacto</Nav.Link>
                             </Nav>
                             <div className="navbar-extra d-flex align-items-center">
                                 <div className="social-links d-flex">

@@ -258,7 +258,7 @@ function Cart() {
                                         <Col md={5} className="d-flex flex-wrap justify-content-md-end gap-2">
                                             <Button
                                                 as={Link}
-                                                to="/services/materiales"
+                                                to="/services/materiales/"
                                                 variant="outline-dark"
                                                 size="sm"
                                                 className="fw-semibold"
@@ -455,7 +455,7 @@ function Cart() {
                                         Sumá cemento, hierro, mallas, ladrillos, hidrófugos o áridos desde nuestro catálogo de obra gruesa para recibir tu presupuesto.
                                     </p>
                                     <Link
-                                        to="/services/materiales"
+                                        to="/services/materiales/"
                                         className="btn btn-danger btn-lg fw-bold px-5 py-3 shadow-sm"
                                     >
                                         Explorar Catálogo de Materiales

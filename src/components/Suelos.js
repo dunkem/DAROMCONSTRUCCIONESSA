@@ -297,7 +297,7 @@ const suelosPageSchema = JSON.stringify({
       '@type': 'Service',
       '@id': `${SITE_URL}/services/suelos#service`,
       name: 'Estudio Geotécnico y Movimiento de Suelos Darom',
-      url: `${SITE_URL}/services/suelos`,
+      url: `${SITE_URL}/services/suelos/`,
       provider: { '@id': `${SITE_URL}/#organization` },
       serviceType: 'Ingeniería Geotécnica, Excavación, Aporte de Tosca y Movimiento de Suelos',
       areaServed: [
@@ -386,9 +386,9 @@ function Suelos() {
           content="Ingeniería geotécnica bajo Reglamento CIRSOC 401 (SPT ASTM D 1586) y movimiento de suelos con flota pesada propia en Zona Sur GBA y La Plata."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/services/suelos`} />
+        <meta property="og:url" content={`${SITE_URL}/services/suelos/`} />
         <meta property="og:image" content={`${SITE_URL}/portadamov1.jpg`} />
-        <link rel="canonical" href={`${SITE_URL}/services/suelos`} />
+        <link rel="canonical" href={`${SITE_URL}/services/suelos/`} />
         <link rel="preload" as="image" href="/portadamov1.jpg" />
         <script type="application/ld+json">{suelosPageSchema}</script>
       </Helmet>
@@ -956,13 +956,13 @@ function Suelos() {
                 </div>
               </Col>
               <Col lg={5} className="d-flex flex-wrap justify-content-lg-end gap-2">
-                <Button as={Link} to="/services/hormigon" variant="outline-dark" size="sm" className="fw-bold">
+                <Button as={Link} to="/services/hormigon/" variant="outline-dark" size="sm" className="fw-bold">
                   Hormigón y Bombeo <FaArrowRight className="ms-1" size={11} />
                 </Button>
-                <Button as={Link} to="/services/materiales" variant="outline-dark" size="sm" className="fw-bold">
+                <Button as={Link} to="/services/materiales/" variant="outline-dark" size="sm" className="fw-bold">
                   Materiales Gruesos <FaArrowRight className="ms-1" size={11} />
                 </Button>
-                <Button as={Link} to="/services/pisos" variant="outline-danger" size="sm" className="fw-bold">
+                <Button as={Link} to="/services/pisos/" variant="outline-danger" size="sm" className="fw-bold">
                   Pisos DRM 360™ <FaArrowRight className="ms-1" size={11} />
                 </Button>
               </Col>

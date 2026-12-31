@@ -282,7 +282,7 @@ const pisosPageSchema = JSON.stringify({
       '@type': 'Service',
       '@id': `${SITE_URL}/services/pisos#service`,
       name: 'Pisos Industriales Llave en Mano DRM 360™',
-      url: `${SITE_URL}/services/pisos`,
+      url: `${SITE_URL}/services/pisos/`,
       provider: { '@id': `${SITE_URL}/#organization` },
       serviceType: 'Construcción Integral de Pisos y Pavimentos Industriales de Hormigón',
       areaServed: [
@@ -387,9 +387,9 @@ function Pisos() {
           content="4 servicios en 1 firma con garantía unificada FullCover™: estudio y movimiento de suelos, hormigón certificado con macrofibra Sika, flota propia de 11 bombas y llaneado mecánico láser."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content={`${SITE_URL}/services/pisos`} />
+        <meta property="og:url" content={`${SITE_URL}/services/pisos/`} />
         <meta property="og:image" content={`${SITE_URL}/portadapisosindustriales.png`} />
-        <link rel="canonical" href={`${SITE_URL}/services/pisos`} />
+        <link rel="canonical" href={`${SITE_URL}/services/pisos/`} />
         <link rel="preload" as="image" href="/portadapisosindustriales.png" />
         <script type="application/ld+json">{pisosPageSchema}</script>
       </Helmet>
@@ -595,10 +595,10 @@ function Pisos() {
               </div>
             </div>
             <div className="d-flex flex-wrap gap-2 flex-shrink-0">
-              <Button as={Link} to="/services/suelos" variant="outline-dark" size="sm" className="fw-bold">
+              <Button as={Link} to="/services/suelos/" variant="outline-dark" size="sm" className="fw-bold">
                 Ver Suelos CIRSOC 401 <FaArrowRight className="ms-1" size={11} />
               </Button>
-              <Button as={Link} to="/services/hormigon" variant="outline-dark" size="sm" className="fw-bold">
+              <Button as={Link} to="/services/hormigon/" variant="outline-dark" size="sm" className="fw-bold">
                 Ver DAROM LAB y Bombeo <FaArrowRight className="ms-1" size={11} />
               </Button>
             </div>

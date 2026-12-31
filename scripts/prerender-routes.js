@@ -24,10 +24,10 @@ const ROUTES = [
         <p>Más de 45 años abasteciendo viviendas desde cero, obras particulares, edificios y naves industriales desde nuestra planta en PITEC (Florencio Varela) y oficina comercial en Edificio Downtown Greenville (Calle 152 N° 6352, Guillermo E. Hudson).</p>
         <h2>Soluciones Integrales de Cota Cero a Estructura</h2>
         <ul>
-          <li><a href="/services/hormigon">Hormigón Elaborado y Bombeo</a>: Resistencias H-8 a H-47, RDC y gunitados bajo Reglamento CIRSOC 200 vigente e IRAM 1666, con laboratorio propio DAROM LAB, flota propia de 11 bombas (plumas y estacionarias), carga precintada y rastreo GPS.</li>
-          <li><a href="/services/materiales">Corralón Mayorista de Obra Gruesa y Acopio</a>: Loma Negra, Acindar, Acerbrag, Sika, Weber, Tensolite, Mastropor, Legatec, Kartonsec, Fanelli y Ctibor con flota propia de hidrogrúas. (No comercializamos materiales de terminación).</li>
-          <li><a href="/services/suelos">Estudio y Movimiento de Suelos</a>: Estudios geotécnicos bajo Reglamento CIRSOC 401 y SPT Norma ASTM D 1586 (clasificación Casagrande), excavaciones, aporte de tosca, nivelación láser y compactación mecánica controlada.</li>
-          <li><a href="/services/pisos">Pisos Industriales DRM 360™</a>: Sistema llave en mano 4 en 1 con macrofibra estructural SikaFiber-48, nivelación láser y garantía unificada FullCover™.</li>
+          <li><a href="/services/hormigon/">Hormigón Elaborado y Bombeo</a>: Resistencias H-8 a H-47, RDC y gunitados bajo Reglamento CIRSOC 200 vigente e IRAM 1666, con laboratorio propio DAROM LAB, flota propia de 11 bombas (plumas y estacionarias), carga precintada y rastreo GPS.</li>
+          <li><a href="/services/materiales/">Corralón Mayorista de Obra Gruesa y Acopio</a>: Loma Negra, Acindar, Acerbrag, Sika, Weber, Tensolite, Mastropor, Legatec, Kartonsec, Fanelli y Ctibor con flota propia de hidrogrúas. (No comercializamos materiales de terminación).</li>
+          <li><a href="/services/suelos/">Estudio y Movimiento de Suelos</a>: Estudios geotécnicos bajo Reglamento CIRSOC 401 y SPT Norma ASTM D 1586 (clasificación Casagrande), excavaciones, aporte de tosca, nivelación láser y compactación mecánica controlada.</li>
+          <li><a href="/services/pisos/">Pisos Industriales DRM 360™</a>: Sistema llave en mano 4 en 1 con macrofibra estructural SikaFiber-48, nivelación láser y garantía unificada FullCover™.</li>
         </ul>
         <p>WhatsApp Comercial y Presupuestos: <strong>+54 221 573-9000</strong> | Línea Institucional: 0810-333-4567 | Calificación verificada: 4.7/5 (+145 opiniones en Google Maps).</p>
       </main>`
@@ -148,7 +148,7 @@ const ROUTES = [
       '@context': 'https://schema.org',
       '@type': 'AboutPage',
       name: 'Sobre Darom Construcciones S.A.',
-      url: `${SITE_URL}/about`
+      url: `${SITE_URL}/about/`
     },
     htmlContent: `
       <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
@@ -166,7 +166,7 @@ const ROUTES = [
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
       name: 'Contacto Darom SA',
-      url: `${SITE_URL}/contact`
+      url: `${SITE_URL}/contact/`
     },
     htmlContent: `
       <main style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:system-ui,sans-serif;">
@@ -193,7 +193,7 @@ function runPrerender() {
   const baseHtml = fs.readFileSync(templatePath, 'utf8');
 
   ROUTES.forEach(({ route, title, description, ogImage, schema, htmlContent }) => {
-    const canonicalUrl = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route}`;
+    const canonicalUrl = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.replace(/\/+$/, '')}/`;
     let pageHtml = baseHtml;
 
     pageHtml = pageHtml.replace(

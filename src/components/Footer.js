@@ -99,25 +99,25 @@ const Footer = () => {
                         <h5 className="footer-heading">Soluciones en Obra</h5>
                         <ul className="footer-nav-list">
                             <li>
-                                <Link to="/services/hormigon" className="footer-nav-link">
+                                <Link to="/services/hormigon/" className="footer-nav-link">
                                     <FaArrowRight className="nav-icon" />
                                     Hormigón Elaborado y Bombeo
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/services/materiales" className="footer-nav-link">
+                                <Link to="/services/materiales/" className="footer-nav-link">
                                     <FaArrowRight className="nav-icon" />
                                     Materiales Gruesos y Acopio
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/services/suelos" className="footer-nav-link">
+                                <Link to="/services/suelos/" className="footer-nav-link">
                                     <FaArrowRight className="nav-icon" />
                                     Estudio y Movimiento de Suelos
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/services/pisos" className="footer-nav-link">
+                                <Link to="/services/pisos/" className="footer-nav-link">
                                     <FaArrowRight className="nav-icon" />
                                     Pisos Industriales DRM 360™
                                 </Link>
@@ -136,13 +136,13 @@ const Footer = () => {
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/about" className="footer-nav-link">
+                                <Link to="/about/" className="footer-nav-link">
                                     <FaArrowRight className="nav-icon" />
                                     Sobre Nosotros
                                 </Link>
                             </li>
                             <li>
-                                <Link to="/contact" className="footer-nav-link">
+                                <Link to="/contact/" className="footer-nav-link">
                                     <FaArrowRight className="nav-icon" />
                                     Contáctanos
                                 </Link>

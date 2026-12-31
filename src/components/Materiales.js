@@ -186,7 +186,7 @@ const materialesPageSchema = JSON.stringify({
             '@type': 'Service',
             '@id': `${SITE_URL}/services/materiales#service`,
             name: 'Corralón Mayorista de Obra Gruesa: Materiales por Volumen y Acopio',
-            url: `${SITE_URL}/services/materiales`,
+            url: `${SITE_URL}/services/materiales/`,
             provider: { '@id': `${SITE_URL}/#organization` },
             serviceType: 'Corralón Mayorista y Acopio de Materiales de Obra Gruesa',
             areaServed: zonasCobertura,
@@ -432,7 +432,7 @@ function Materiales() {
                     name="description"
                     content="Corralón mayorista de materiales gruesos por volumen y acopio programado en Zona Sur GBA y La Plata. Loma Negra, Acindar, Acerbrag, Sika, Weber, Tensolite, Fanelli y Ctibor con amplia flota propia de hidrogrúas y volcadores para obras, edificios e industrias."
                 />
-                <link rel="canonical" href={`${SITE_URL}/services/materiales`} />
+                <link rel="canonical" href={`${SITE_URL}/services/materiales/`} />
                 <link rel="preload" as="image" href="/portadacoralon.JPG" />
                 <script type="application/ld+json">{materialesPageSchema}</script>
             </Helmet>
@@ -627,7 +627,7 @@ function Materiales() {
                         <div className="d-flex flex-wrap gap-2 flex-shrink-0">
                             <Button
                                 as={Link}
-                                to="/services/hormigon"
+                                to="/services/hormigon/"
                                 variant="outline-dark"
                                 size="sm"
                                 className="fw-bold"
@@ -636,7 +636,7 @@ function Materiales() {
                             </Button>
                             <Button
                                 as={Link}
-                                to="/services/suelos"
+                                to="/services/suelos/"
                                 variant="outline-dark"
                                 size="sm"
                                 className="fw-bold"
@@ -645,7 +645,7 @@ function Materiales() {
                             </Button>
                             <Button
                                 as={Link}
-                                to="/services/pisos"
+                                to="/services/pisos/"
                                 variant="outline-dark"
                                 size="sm"
                                 className="fw-bold"

@@ -59,7 +59,7 @@ const services = [
       'Cemento Loma Negra y respaldo CADHE'
     ],
     backup: { text: 'ALIADO ESTRATÉGICO', logo: '/logolomanegra.png' },
-    link: '/services/hormigon'
+    link: '/services/hormigon/'
   },
   {
     src: '/portadacoralon.JPG',
@@ -72,7 +72,7 @@ const services = [
       'Acopio programado por etapa de obra',
       'Entregas con flota propia y seguimiento'
     ],
-    link: '/services/materiales'
+    link: '/services/materiales/'
   },
   {
     src: '/portadamovofi.jpg',
@@ -85,7 +85,7 @@ const services = [
       'Aporte de tosca y compactación mecánica controlada',
       'Nivelación topográfica láser'
     ],
-    link: '/services/suelos'
+    link: '/services/suelos/'
   },
   {
     src: '/portadapisosindustriales.png',
@@ -99,7 +99,7 @@ const services = [
       'Garantía escrita unificada FullCover™'
     ],
     backup: { text: 'TECNOLOGÍA SIKA', logo: '/LOGOSIKA.png' },
-    link: '/services/pisos'
+    link: '/services/pisos/'
   }
 ];
 
@@ -136,28 +136,28 @@ const featuredProducts = [
     name: 'Hidrófugo Sika 20 Lts',
     category: 'Impermeabilizantes',
     price: 'Consultar por volumen',
-    link: '/services/materiales'
+    link: '/services/materiales/'
   },
   {
     src: '/matlad12.jpg',
     name: 'Ladrillo Hueco 12x18x33',
     category: 'Mampostería',
     price: 'Consultar por pallet',
-    link: '/services/materiales'
+    link: '/services/materiales/'
   },
   {
     src: '/matbolsonarena.jpg',
     name: 'Arena / Áridos en Bolsón o Granel',
     category: 'Áridos',
     price: 'Consultar por obra',
-    link: '/services/materiales'
+    link: '/services/materiales/'
   },
   {
     src: '/matcementoloma50kg.jpg',
     name: 'Cemento Loma Negra 50 kg',
     category: 'Cementos',
     price: 'Consultar por volumen',
-    link: '/services/materiales'
+    link: '/services/materiales/'
   }
 ];
 
@@ -305,25 +305,25 @@ const homePageSchema = JSON.stringify({
           '@type': 'ListItem',
           position: 1,
           name: 'Hormigón Elaborado Certificado y Servicio de Bombeo',
-          url: `${SITE_URL}/services/hormigon`
+          url: `${SITE_URL}/services/hormigon/`
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Abastecimiento por Volumen y Acopio de Materiales Gruesos',
-          url: `${SITE_URL}/services/materiales`
+          url: `${SITE_URL}/services/materiales/`
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: 'Estudio Geotécnico y Movimiento de Suelos',
-          url: `${SITE_URL}/services/suelos`
+          url: `${SITE_URL}/services/suelos/`
         },
         {
           '@type': 'ListItem',
           position: 4,
           name: 'Pisos Industriales Llave en Mano DRM 360™',
-          url: `${SITE_URL}/services/pisos`
+          url: `${SITE_URL}/services/pisos/`
         }
       ]
     },
@@ -929,7 +929,7 @@ function Home() {
 
           <Row>
             <Col className="text-center">
-              <Link to="/services/materiales">
+              <Link to="/services/materiales/">
                 <Button variant="danger" size="lg" className="fw-bold px-5 py-3 shadow-sm">
                   VER CATÁLOGO DE OBRA GRUESA
                 </Button>

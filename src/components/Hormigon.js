@@ -260,7 +260,7 @@ const hormigonPageSchema = JSON.stringify({
       '@type': 'Service',
       '@id': `${SITE_URL}/services/hormigon#service`,
       name: 'Hormigón Elaborado Certificado y Servicio de Bombeo',
-      url: `${SITE_URL}/services/hormigon`,
+      url: `${SITE_URL}/services/hormigon/`,
       provider: { '@id': `${SITE_URL}/#organization` },
       serviceType: 'Elaboración y Bombeo de Hormigón Estructural',
       areaServed: [
@@ -831,7 +831,7 @@ function Hormigon() {
           name="keywords"
           content="hormigón elaborado zona sur, precio m3 hormigón elaborado, bombeo de hormigón, bomba pluma, bomba de arrastre, hormigón H21 H25 H30, RDC relleno densidad controlada, CIRSOC 200, IRAM 1666, Darom SA, Hudson, Florencio Varela, Quilmes, La Plata"
         />
-        <link rel="canonical" href={`${SITE_URL}/services/hormigon`} />
+        <link rel="canonical" href={`${SITE_URL}/services/hormigon/`} />
         <link rel="preload" as="image" href={portada} />
         <script type="application/ld+json">{hormigonPageSchema}</script>
       </Helmet>
@@ -1187,7 +1187,7 @@ function Hormigon() {
 
               <div className="d-flex flex-column gap-2 mb-4">
                 <Link
-                  to="/services/suelos"
+                  to="/services/suelos/"
                   className="text-decoration-none p-3 rounded-3 bg-white bg-opacity-10 text-white d-flex align-items-center justify-content-between border border-white border-opacity-10"
                 >
                   <span>
@@ -1198,7 +1198,7 @@ function Hormigon() {
                 </Link>
 
                 <Link
-                  to="/services/materiales"
+                  to="/services/materiales/"
                   className="text-decoration-none p-3 rounded-3 bg-white bg-opacity-10 text-white d-flex align-items-center justify-content-between border border-white border-opacity-10"
                 >
                   <span>
@@ -1209,7 +1209,7 @@ function Hormigon() {
                 </Link>
 
                 <Link
-                  to="/services/pisos"
+                  to="/services/pisos/"
                   className="text-decoration-none p-3 rounded-3 bg-white bg-opacity-10 text-white d-flex align-items-center justify-content-between border border-white border-opacity-10"
                 >
                   <span>

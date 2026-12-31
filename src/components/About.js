@@ -114,22 +114,22 @@ const businessUnits = [
     {
         title: 'Hormigón Elaborado y Bombeo',
         desc: 'Mezclas H-8 a H-47, RDC y especiales bajo Reglamento CIRSOC 200 vigente e IRAM 1666, con ensayos en DAROM LAB y flota propia de 11 bombas.',
-        link: '/services/hormigon'
+        link: '/services/hormigon/'
     },
     {
         title: 'Materiales Gruesos y Acopio',
         desc: 'Hierro Acindar, cemento Loma Negra, Sika, Weber, ladrillos y áridos por volumen (sin terminaciones).',
-        link: '/services/materiales'
+        link: '/services/materiales/'
     },
     {
         title: 'Estudio y Movimiento de Suelos',
         desc: 'Geotecnia CIRSOC 401 (SPT ASTM D 1586 y clasificación Casagrande), aporte de tosca, nivelación láser y compactación mecánica controlada.',
-        link: '/services/suelos'
+        link: '/services/suelos/'
     },
     {
         title: 'Pisos Industriales DRM 360™',
         desc: 'Sistema 4-en-1 llave en mano con macrofibra SikaFiber®-48 y garantía escrita FullCover™.',
-        link: '/services/pisos'
+        link: '/services/pisos/'
     }
 ];
 
@@ -149,7 +149,7 @@ const aboutPageSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'AboutPage',
     '@id': `${SITE_URL}/about#aboutpage`,
-    url: `${SITE_URL}/about`,
+    url: `${SITE_URL}/about/`,
     name: 'Sobre Darom Construcciones S.A. | Trayectoria desde 1978',
     description:
         'Más de 45 años liderando el abastecimiento integral de obra gruesa en Zona Sur GBA y La Plata: planta en PITEC Florencio Varela, oficina comercial en Downtown Greenville Hudson y laboratorio propio DAROM LAB.',
@@ -200,9 +200,9 @@ function About() {
                     content="Más de 45 años y +3.000 obras abastecidas con planta propia, flota pesada y laboratorio de ensayos DAROM LAB."
                 />
                 <meta property="og:type" content="website" />
-                <meta property="og:url" content={`${SITE_URL}/about`} />
+                <meta property="og:url" content={`${SITE_URL}/about/`} />
                 <meta property="og:image" content={`${SITE_URL}/obra50.png`} />
-                <link rel="canonical" href={`${SITE_URL}/about`} />
+                <link rel="canonical" href={`${SITE_URL}/about/`} />
                 <link rel="preload" as="image" href="/obra50.png" />
                 <script type="application/ld+json">{aboutPageSchema}</script>
             </Helmet>
@@ -679,7 +679,7 @@ function About() {
                                 </Button>
                                 <Button
                                     as={Link}
-                                    to="/contact"
+                                    to="/contact/"
                                     variant="outline-dark"
                                     size="lg"
                                     className="px-4 py-3 fw-bold"
