@@ -191,6 +191,14 @@ function runPrerender() {
   }
 
   const baseHtml = fs.readFileSync(templatePath, 'utf8');
+  const mediaDir = path.join(buildDir, 'static', 'media');
+  const portadaMedia = fs.existsSync(mediaDir) ? fs.readdirSync(mediaDir).find((f) => /^portada\..*\.webp$/i.test(f)) : null;
+  const HERO_PRELOADS = {
+    '/': portadaMedia ? `/static/media/${portadaMedia}` : null,
+    '/services/suelos': '/portadamov1.jpg',
+    '/services/pisos': '/portadapisosindustriales.png',
+    '/about': '/obra50.png'
+  };
 
   ROUTES.forEach(({ route, title, description, ogImage, schema, htmlContent }) => {
     const canonicalUrl = route === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.replace(/\/+$/, '')}/`;
@@ -228,7 +236,9 @@ function runPrerender() {
       `<meta property="og:image" content="${ogImage}">`
     );
 
-    const jsonLdTag = `<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`;
+    const preloadHref = HERO_PRELOADS[route];
+    const preloadTag = preloadHref ? `<link rel="preload" as="image" href="${preloadHref}" fetchpriority="high" data-react-helmet="true" />` : '';
+    const jsonLdTag = `${preloadTag}<script type="application/ld+json">${JSON.stringify(schema)}</script></head>`;
     pageHtml = pageHtml.replace(/<\/head>/i, jsonLdTag);
 
     pageHtml = pageHtml.replace(

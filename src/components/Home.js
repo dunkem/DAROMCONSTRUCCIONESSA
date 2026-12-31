@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Container,
   Row,
@@ -30,7 +30,8 @@ import {
   FaShieldAlt,
   FaClipboardCheck,
   FaClock,
-  FaInfoCircle
+  FaInfoCircle,
+  FaPlay
 } from 'react-icons/fa';
 import {
   CONTACT_INFO,
@@ -48,7 +49,7 @@ import portada from './portada.webp';
 // --------------------------------------------------------
 const services = [
   {
-    src: '/portadaplumamixer.jpg',
+    src: '/card-hormigon.webp',
     title: 'HORMIGÓN ELABORADO Y BOMBEO',
     description:
       'Hormigones H-8 a H-47, RDC y especiales bajo Reglamento CIRSOC 200 vigente e IRAM 1666. Control en laboratorio propio DAROM LAB y servicio de bombeo con flota propia de 11 bombas.',
@@ -62,7 +63,7 @@ const services = [
     link: '/services/hormigon/'
   },
   {
-    src: '/portadacoralon.JPG',
+    src: '/card-materiales.webp',
     title: 'MATERIALES GRUESOS Y ACOPIO',
     description:
       'Corralón mayorista con precios por volumen, acopio programado y flota propia de hidrogrúas para viviendas desde cero, obras particulares, edificios e industrias en Zona Sur y La Plata.',
@@ -75,7 +76,7 @@ const services = [
     link: '/services/materiales/'
   },
   {
-    src: '/portadamovofi.jpg',
+    src: '/card-suelos.webp',
     title: 'ESTUDIO Y MOVIMIENTO DE SUELOS',
     description:
       'Ingeniería geotécnica bajo CIRSOC 401 y preparación integral del terreno con maquinaria pesada propia, aporte de tosca y nivelación láser.',
@@ -88,7 +89,7 @@ const services = [
     link: '/services/suelos/'
   },
   {
-    src: '/portadapisosindustriales.png',
+    src: '/card-pisos.webp',
     title: 'PISOS INDUSTRIALES DRM 360™',
     description:
       'Sistema llave en mano 4 en 1 para naves y centros logísticos: unificamos suelo, hormigón con macrofibra SikaFiber-48 y llaneado mecánico.',
@@ -371,6 +372,8 @@ const ServiceCard = ({ service }) => (
       <Card.Img
         variant="top"
         src={service.src}
+        width="680"
+        height="380"
         alt={service.title}
         loading="lazy"
         decoding="async"
@@ -383,6 +386,8 @@ const ServiceCard = ({ service }) => (
           </small>
           <img
             src={service.backup.logo}
+            width="90"
+            height="25"
             alt={service.backup.text}
             loading="lazy"
             decoding="async"
@@ -424,6 +429,8 @@ const ProductCard = ({ product }) => (
       <Card.Img
         variant="top"
         src={product.src}
+        width="300"
+        height="300"
         alt={`${product.name} - Abastecimiento de obra Darom SA`}
         loading="lazy"
         decoding="async"
@@ -467,6 +474,8 @@ const StatsCard = ({ stat }) => {
 // COMPONENTE PRINCIPAL (HOME)
 // --------------------------------------------------------
 function Home() {
+  const [showVideo, setShowVideo] = useState(false);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -508,7 +517,7 @@ function Home() {
           content="hormigón elaborado zona sur, materiales gruesos construcción por volumen, acopio materiales obra, estudio y movimiento de suelos, pisos industriales, Darom SA, Hudson, Florencio Varela, Berazategui, Quilmes, La Plata, CIRSOC 200"
         />
         <link rel="canonical" href={`${SITE_URL}/`} />
-        <link rel="preload" as="image" href={portada} />
+        <link rel="preload" as="image" href={portada} fetchpriority="high" />
         <script type="application/ld+json">{homePageSchema}</script>
       </Helmet>
 
@@ -587,17 +596,19 @@ function Home() {
                     <img
                       src="/logolomanegra.png"
                       alt="Cemento Loma Negra"
+                      width="91"
+                      height="90"
                       className="img-fluid"
-                      style={{ maxHeight: '90px', objectFit: 'contain' }}
-                      decoding="async"
+                      style={{ height: '90px', width: 'auto', objectFit: 'contain' }}
                     />
                     <div className="vr text-white opacity-25" style={{ minHeight: '60px' }}></div>
                     <img
                       src="/CADHE-Logo.png"
                       alt="Miembro CADHE - Cámara Argentina del Hormigón Elaborado"
+                      width="153"
+                      height="95"
                       className="img-fluid"
-                      style={{ maxHeight: '95px', objectFit: 'contain' }}
-                      decoding="async"
+                      style={{ height: '95px', width: 'auto', objectFit: 'contain' }}
                     />
                   </div>
                   <p className="text-white mt-2 small mb-0 opacity-75">
@@ -732,13 +743,40 @@ function Home() {
           <Row className="align-items-center">
             <Col md={6} className="mb-4 mb-md-0">
               <div className="ratio ratio-16x9 rounded overflow-hidden shadow-lg border border-light border-4">
-                <iframe
-                  src="https://www.youtube.com/embed/--7y8f63ZPk"
-                  title="Planta Hormigonera y Procesos de Calidad Darom SA en PITEC Florencio Varela"
-                  allowFullScreen
-                  loading="lazy"
-                  className="video-embed"
-                ></iframe>
+                {showVideo ? (
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/--7y8f63ZPk?autoplay=1"
+                    title="Planta Hormigonera y Procesos de Calidad Darom SA en PITEC Florencio Varela"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="video-embed"
+                  ></iframe>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowVideo(true)}
+                    aria-label="Reproducir video de Planta Hormigonera y Procesos de Calidad Darom SA"
+                    className="w-100 h-100 border-0 p-0 bg-dark d-flex align-items-center justify-content-center"
+                    style={{ cursor: 'pointer' }}
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/--7y8f63ZPk/hqdefault.jpg"
+                      alt="Vista previa Planta Hormigonera Darom SA en PITEC Florencio Varela"
+                      width="480"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-100 h-100"
+                      style={{ objectFit: 'cover', opacity: 0.88 }}
+                    />
+                    <span
+                      className="position-absolute bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow-lg"
+                      style={{ width: '68px', height: '68px' }}
+                    >
+                      <FaPlay size={24} className="ms-1" />
+                    </span>
+                  </button>
+                )}
               </div>
               <div className="text-center mt-3">
                 <small className="text-muted fw-bold">
@@ -831,6 +869,8 @@ function Home() {
                 <div className="bg-white p-3 rounded-3 shadow-sm border border-light h-100 d-flex align-items-center justify-content-center">
                   <img
                     src={supplier.src}
+                    width="120"
+                    height="60"
                     alt={supplier.alt}
                     className="img-fluid opacity-75 hover-opacity-100 transition-all"
                     loading="lazy"
@@ -1013,6 +1053,8 @@ function Home() {
               <div className="coverage-map-container position-relative bg-transparent">
                 <Image
                   src="/mapaoficial.png"
+                  width="800"
+                  height="600"
                   alt="Mapa de cobertura logística de Darom SA en Hudson, Berazategui, Florencio Varela, Quilmes, La Plata y Zona Sur GBA"
                   fluid
                   className="coverage-map-sm w-100 bg-transparent"
